@@ -200,6 +200,7 @@ body.dark .site-header .btn.dark,body.dark .actionbar .btn.dark{background:#fafa
 
 /* small signs */
 .ic{width:16px;height:16px;flex:none;color:var(--blue);opacity:.85}
+.ic.mark{width:56px;height:56px;stroke-width:1;opacity:.5}
 .site-footer .cols .li{display:flex;align-items:center;gap:10px}
 .site-footer .cols .li.up{align-items:flex-start}
 .site-footer .cols .li.up .ic{margin-top:5px}

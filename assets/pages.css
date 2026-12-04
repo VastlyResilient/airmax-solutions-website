@@ -55,7 +55,7 @@ body.dark .signs .idx{color:#9a9cbd}
 
 /* ---------- WHAT YOU GET + REVIEW ---------- */
 .pair{display:grid;grid-template-columns:repeat(3,minmax(1px,1fr));gap:10px}
-.pair>div{border-radius:4px;padding:40px}
+.pair>div,.pair>figure{border-radius:4px;padding:40px}
 .getp{grid-column:span 2;background:var(--panel);color:var(--navy);display:flex;flex-direction:column;gap:48px;min-height:400px}
 .pair.solo .getp{grid-column:1/-1;min-height:0}
 .getp h2{font-size:32px;line-height:35.2px;letter-spacing:-.96px;margin-top:14px}
@@ -201,7 +201,7 @@ html:not(.js) .gcat+.gcat{margin-top:96px}
   .signs li{padding:0 4px 4px 12px;min-height:128px;gap:20px}
   .signs p{font-size:17px;line-height:22px;letter-spacing:-.34px}
   .pair{grid-template-columns:1fr}
-  .pair>div{padding:24px}
+  .pair>div,.pair>figure{padding:24px}
   .getp{grid-column:auto;min-height:0;gap:28px}
   .getp h2{font-size:28px;line-height:31px;letter-spacing:-.84px}
   .getp li{font-size:16px;line-height:22px}
@@ -263,3 +263,11 @@ html:not(.js) .gcat+.gcat{margin-top:96px}
 @media (max-width:809px){.svc-rows .t{gap:10px}.svc-rows .t .ic{width:17px;height:17px}}
 .facts dt .ic{opacity:.6}
 @media (max-width:809px){.svc-rows .t{align-items:flex-start}.svc-rows .t .ic{align-self:flex-start;margin-top:4px}}
+.split .side .ic.mark{display:block;margin-top:36px;width:64px;height:64px}
+body.dark .split .side .ic.mark{color:#7fd0f0}
+.next .nx{display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;gap:20px}
+.next .nx .ic{width:22px;height:22px;margin:0;stroke-width:1.25;opacity:.75}
+@media (max-width:809px){.split .side{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;column-gap:16px}.split .side .eyebrow{width:100%}.split .side .ic.mark{margin:0;width:34px;height:34px;stroke-width:1.25}
+  .next .nx{flex-direction:row;align-items:center;justify-content:flex-start;gap:12px}.next .nx .ic{width:18px;height:18px}}
+.pair>figure{margin:0;border-radius:4px}
+@media (max-width:809px){.split .side{width:100%}.split .side .ic.mark{margin-left:auto}}

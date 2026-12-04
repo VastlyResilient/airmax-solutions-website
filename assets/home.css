@@ -219,3 +219,14 @@
 .stab span .ic{display:inline-block;vertical-align:-3px;margin-right:9px;color:currentColor;opacity:.8}
 .places li .ic{margin-top:4px;width:17px;height:17px}
 @media (max-width:809px){.svc .chead .ic{margin-right:10px;opacity:.45}.svc.open .chead .ic{color:var(--navy);opacity:.7}}
+.met{position:relative}
+.met>.ic{position:absolute;top:2px;right:0;width:20px;height:20px;opacity:.7}
+.bento .figs.row .met>.ic{right:28px}
+.sdesc .ic.mark{display:block;margin-bottom:32px;color:#7fd0f0;opacity:0}
+.sdesc>div.on .ic.mark{opacity:.6}
+@media (min-width:810px){.svc .tx{position:relative}.svc .tx .ic.mark{position:absolute;top:36px;right:36px;width:64px;height:64px;opacity:.45}}
+@media (max-width:809px){.svc .tx .ic.mark,.sdesc .ic.mark{display:none}.bento .figs.row .met>.ic{right:0}}
+.pairm{position:absolute;top:40px;left:40px;display:flex;gap:18px}
+.pairm .ic.mark{width:44px;height:44px;opacity:.45}
+@media (max-width:1199px){.met:has(.fig.sm)>.ic{display:none}}
+@media (max-width:809px){.pairm{display:none}}
