@@ -198,6 +198,13 @@ body.dark .site-header .btn.dark,body.dark .actionbar .btn.dark{background:#fafa
   .site-footer .cols{grid-template-columns:1fr;gap:28px;margin-top:48px}
 }
 
+/* small signs */
+.ic{width:16px;height:16px;flex:none;color:var(--blue);opacity:.85}
+.site-footer .cols .li{display:flex;align-items:center;gap:10px}
+.site-footer .cols .li.up{align-items:flex-start}
+.site-footer .cols .li.up .ic{margin-top:5px}
+.site-footer .ic{width:15px;height:15px;color:rgba(250,250,250,.5);opacity:1}
+
 /* chat_pass.py: Ask AirMax (website chat) */
 .assist button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .assist-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

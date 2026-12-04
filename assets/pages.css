@@ -252,3 +252,14 @@ html:not(.js) .gcat+.gcat{margin-top:96px}
 }
 
 .nw{white-space:nowrap}
+
+/* small signs */
+.svc-rows .t{display:flex;align-items:center;gap:14px}
+.svc-rows .t .ic{width:19px;height:19px;align-self:center;transform:none;opacity:.8}
+.facts dt{display:flex;align-items:center;gap:9px}
+.facts dt .ic{width:15px;height:15px}
+.ways .lab .ic{width:14px;height:14px;margin-right:2px}
+.ways .b .lab .ic{color:currentColor}
+@media (max-width:809px){.svc-rows .t{gap:10px}.svc-rows .t .ic{width:17px;height:17px}}
+.facts dt .ic{opacity:.6}
+@media (max-width:809px){.svc-rows .t{align-items:flex-start}.svc-rows .t .ic{align-self:flex-start;margin-top:4px}}

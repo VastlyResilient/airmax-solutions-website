@@ -210,3 +210,12 @@
   .amap{width:100%;flex:none}
   .amap .pin text{font-size:46px;stroke-width:9px}.am-minor text{display:none}.amap .pin .dot{r:11px}.amap .pin .halo{r:30px}.am-minor circle{r:6px}.am-line{stroke-width:5}
 }
+
+/* small signs */
+.svc-i button .ic{margin-left:auto;margin-top:4px;width:17px;height:17px;color:var(--navy);opacity:.55;transition:color .45s var(--ease-out),opacity .45s var(--ease-out)}
+.svc-i.active button .ic{color:var(--blue);opacity:1}
+.svc .chead .ic{margin-top:4px;width:17px;height:17px;color:var(--navy);opacity:.6}
+.svc.open .chead .ic{color:var(--blue);opacity:1}
+.stab span .ic{display:inline-block;vertical-align:-3px;margin-right:9px;color:currentColor;opacity:.8}
+.places li .ic{margin-top:4px;width:17px;height:17px}
+@media (max-width:809px){.svc .chead .ic{margin-right:10px;opacity:.45}.svc.open .chead .ic{color:var(--navy);opacity:.7}}
