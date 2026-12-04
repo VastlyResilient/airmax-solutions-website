@@ -1,0 +1,25 @@
+# AirMax Solutions
+
+> Family-owned heating and air conditioning company in Milford, Connecticut, run by Victor Rios Jr. Homes and businesses. Spanish and English spoken.
+
+- Phone: (203) 675-1656
+- Email: info@airmax-solutions.com
+- Hours: Monday to Friday, 8:00 AM to 4:30 PM
+- Google rating: 4.9 from 47 reviews (read 3 December 2026). BBB rating: A+ (not accredited).
+- Not published: prices, licence number, a list of towns, financing, warranties, brands. Call to ask.
+- The Book online page is a demo and is not connected to a calendar yet. To arrange a visit, call.
+
+## Pages
+- [A family company from Milford](https://vastlyresilient.github.io/airmax-solutions-website/about/): AirMax Solutions is Victor Rios Jr.'s family-owned heating and air conditioning company in Milford, Connecticut, for homes and businesses.
+- [Book a visit](https://vastlyresilient.github.io/airmax-solutions-website/book/): Book a heating or cooling visit with AirMax Solutions in five short steps. This booking page is a demo: no calendar is connected yet and nothing is sent.
+- [Call, or pick a time](https://vastlyresilient.github.io/airmax-solutions-website/contact/): Call AirMax Solutions on (203) 675-1656 or book a visit online. Open Monday to Friday, 8:00 AM to 4:30 PM, in Milford, Connecticut. Hablamos español.
+- [The work, job by job](https://vastlyresilient.github.io/airmax-solutions-website/gallery/): Photos of AirMax Solutions jobs: condensers and heat pumps, furnaces and water heaters, and rooftop units and duct runs for businesses.
+- [Fixed first. Replaced only when it has to be.](https://vastlyresilient.github.io/airmax-solutions-website/): AirMax Solutions is a family-owned heating and cooling company in Milford, Connecticut, for homes and businesses. Hablamos español.
+- [What customers wrote on Google](https://vastlyresilient.github.io/airmax-solutions-website/reviews/): Google reviews of AirMax Solutions in Milford, Connecticut, copied word for word. Rated 4.9 from 47 reviews, checked 3 December 2026.
+- [Air conditioning repair](https://vastlyresilient.github.io/airmax-solutions-website/services/ac-repair/): Air conditioning repair from AirMax Solutions in Milford, Connecticut. The fault is found and explained first, and repaired wherever a repair will hold.
+- [Commercial heating and cooling](https://vastlyresilient.github.io/airmax-solutions-website/services/commercial-heating-and-cooling/): Rooftop units and commercial ductwork from AirMax Solutions in Milford, Connecticut, for shops, restaurants and offices. Planned with you before a date is set.
+- [Heat pumps and mini-splits](https://vastlyresilient.github.io/airmax-solutions-website/services/heat-pumps-and-mini-splits/): Heat pump and ductless mini-split installation and service from AirMax Solutions in Milford, Connecticut, for single rooms and whole homes.
+- [Heating repair and tune-ups](https://vastlyresilient.github.io/airmax-solutions-website/services/heating-repair-and-tune-ups/): Furnace and oil burner repair and yearly tune-ups from AirMax Solutions in Milford, Connecticut. Opened, cleaned, measured and explained.
+- [Services](https://vastlyresilient.github.io/airmax-solutions-website/services/): The six kinds of heating and cooling work AirMax Solutions does for homes and businesses from Milford, Connecticut. Each one starts with a diagnosis.
+- [New systems and replacements](https://vastlyresilient.github.io/airmax-solutions-website/services/new-systems-and-replacements/): New central air, gas heating and ductwork from AirMax Solutions in Milford, Connecticut. Replacement comes after a diagnosis, never before it.
+- [Water heaters](https://vastlyresilient.github.io/airmax-solutions-website/services/water-heaters/): Heat-pump water heater installation from AirMax Solutions in Milford, Connecticut. A standard-looking tank that makes hot water with much less electricity.
