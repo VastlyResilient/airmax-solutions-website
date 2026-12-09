@@ -206,6 +206,54 @@ body.dark .site-header .btn.dark,body.dark .actionbar .btn.dark{background:#fafa
 .site-footer .cols .li.up .ic{margin-top:5px}
 .site-footer .ic{width:15px;height:15px;color:rgba(250,250,250,.5);opacity:1}
 
+/* ---------- CINEMATIC FRAMES (generated scenes; one shared system, driven by site.js) ----------
+   <figure class="cine [band|lead|sm]"><div class="cine-f"><div class="cine-d"><img></div></div><figcaption class="cine-c cine-t">…</figcaption></figure>
+   .cine-f is the frame (same 4px radius and grey ground as every other photo here). .cine-d is 10% taller than the frame and
+   site.js slides it up to 5% either way while the frame crosses the screen. The img settles from 1.12 to 1 as the frame opens.
+   .cine-t: its children rise in one after another. --pd / --pp: which part of the picture is kept on desktop / phone. */
+.cine{margin:0;min-width:0}
+.cine-f{position:relative;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#dcdcda}
+.cine.band .cine-f{aspect-ratio:2.2}
+.cine.sm .cine-f{aspect-ratio:3/2}
+.cine-d{position:absolute;left:0;right:0;top:-5%;bottom:-5%}
+.cine-f.live .cine-d{will-change:transform}
+.cine-d img{width:100%;height:100%;object-fit:cover;object-position:var(--pd,50% 50%)}
+.cine-c{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-top:16px}
+.cine.sm .cine-c{flex-direction:column;gap:6px}
+.cine.sm .cine-c .small{text-align:left}
+.cine-c .small{text-align:right;transition:color .4s var(--ease-theme)}
+.cine-line{font:400 26px/31.2px var(--sans);letter-spacing:-1.04px;color:var(--navy);max-width:380px;margin-top:14px;text-wrap:balance;transition:color .4s var(--ease-theme)}
+.cine-sec{padding:96px 0 0}
+.cine-sec.flush{padding:0}
+.cine.lead{margin-top:48px}
+body.dark .cine-line{color:var(--snow)}
+body.dark .cine-c .small{color:#b4b6cf}
+body.dark .cine-c .eyebrow,body.dark .cine-t .eyebrow{color:#9a9cbd}
+/* reveal: the frame opens like a letterbox and fades up, the picture settles, the words rise (only hidden when the script is running) */
+.js .cine-f{opacity:.001;clip-path:inset(22% 0 round 4px);transition:opacity .7s var(--ease-out),clip-path 1s var(--ease-out)}
+.js .cine-d img{transform:scale(1.12);transition:transform 1s var(--ease-out)}
+.js .cine.in .cine-f{opacity:1;clip-path:inset(0 round 4px)}
+.js .cine.in .cine-d img{transform:none}
+.js .cine-t>*{opacity:0;transform:translateY(16px);transition:opacity .8s var(--spring),transform .8s var(--spring),color .4s var(--ease-theme)}
+.js .cine-t.in>*{opacity:1;transform:none}
+.cine-t>:nth-child(2){transition-delay:.08s}.cine-t>:nth-child(3){transition-delay:.16s}.cine-t>:nth-child(4){transition-delay:.24s}
+@media (max-width:809.98px){
+  .cine-f,.cine.band .cine-f,.cine.sm .cine-f{aspect-ratio:3/2}
+  .cine-d img{object-position:var(--pp,50% 50%)}
+  .cine-c{margin-top:12px;flex-direction:column;gap:4px}
+  .cine-c .small{text-align:left}
+  .cine-line{font-size:22px;line-height:26.4px;letter-spacing:-.88px;max-width:none;margin-top:10px}
+  .cine-sec{padding-top:56px}
+  .cine.lead{margin-top:32px}
+}
+/* Reduce Motion: the picture simply fades in, nothing opens, settles or drifts (site.js also stops the drift) */
+@media (prefers-reduced-motion:reduce){
+  .js .cine-f,.js .cine.in .cine-f{clip-path:none;transition:opacity .6s linear}
+  .js .cine-d img{transform:none;transition:none}
+  .cine-d{top:0;bottom:0;transform:none!important}
+  .js .cine-t>*{transform:none;transition:opacity .6s linear}
+}
+
 /* chat_pass.py: Ask AirMax (website chat) */
 .assist button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .assist-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

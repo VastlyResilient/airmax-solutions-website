@@ -1,4 +1,4 @@
-/* AirMax Solutions: shared behaviour. Theme flip (also sets the header and action-bar tone), phone menu, reveals, FAQ accordion. */
+/* AirMax Solutions: shared behaviour. Theme flip (also sets the header and action-bar tone), phone menu, reveals, cinematic frames, FAQ accordion. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const root = document.documentElement;
@@ -20,6 +20,26 @@
   once($$('.fade'), 'in', .25);
   once($$('.words'), 'in', 0);
   once($$('.sec-head'), 'seen', .2);
+
+  /* cinematic frames (.cine): the frame opens once as it enters; the words beside it (.cine-t) rise in.
+     Drift: while a frame is on screen, each scroll or resize asks for ONE animation frame that slides the picture
+     up to 5% of the frame's height either way (2D translate). Nothing runs when the page is still, when no frame
+     is on screen, or with Reduce Motion on. */
+  const cines = $$('.cine');
+  once(cines, 'in', .2);
+  once($$('.cine-t'), 'in', .15);
+  if (cines.length) {
+    const still = matchMedia('(prefers-reduced-motion: reduce)'), live = new Set();
+    let queued = false;
+    const drift = () => { queued = false; if (still.matches) return;
+      const vh = innerHeight, rects = [...live].map(f => [f, f.getBoundingClientRect()]);
+      rects.forEach(([f, r]) => { const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+        f.firstElementChild.style.transform = `translateY(${((p - .5) * r.height * .1).toFixed(1)}px)`; }); };
+    const ask = () => { if (!queued && live.size) { queued = true; requestAnimationFrame(drift); } };
+    const io = new IntersectionObserver(es => { es.forEach(e => { e.isIntersecting ? live.add(e.target) : live.delete(e.target); e.target.classList.toggle('live', e.isIntersecting); }); ask(); });
+    $$('.cine-f').forEach(f => io.observe(f));
+    addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
+  }
 
   /* theme flip: the last [data-theme-target] section whose top has passed its data-offset decides the page theme.
      A 0.4s tween fires when the line is crossed, in both directions. body.dark also tones the header and action bar.

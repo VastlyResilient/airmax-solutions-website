@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AirMax gallery options</title>
+<link rel="icon" href="../media/favicon.png">
+<style>
+  :root { --navy:#283088; --ink:#14173d; --paper:#f3f2ee; --line:#d9d7cf; --orange:#f05820; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:48px 16px 64px; }
+  h1 { font-size:clamp(28px,5vw,44px); line-height:1.1; margin:0 0 8px; color:var(--navy); text-wrap:balance; }
+  .lead { max-width:60ch; margin:0 0 32px; color:#4a4d68; }
+  .grid { display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); }
+  a.card { display:block; text-decoration:none; color:inherit; background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; transition:transform .25s, box-shadow .25s; }
+  a.card:hover { transform:translateY(-3px); box-shadow:0 12px 30px rgba(20,23,61,.12); }
+  a.card img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top; }
+  .body { padding:16px 18px 20px; }
+  .tag { font:600 12px/1 ui-monospace, Menlo, monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--orange); }
+  h2 { margin:8px 0 6px; font-size:22px; color:var(--navy); }
+  p { margin:0; color:#4a4d68; }
+  .now { margin-top:28px; }
+  .now a { color:var(--navy); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Three options for the AirMax gallery</h1>
+  <p class="lead">Same ten job photos, same captions, same Call and Book buttons. Only the design changes. Open each one and scroll.</p>
+  <div class="grid">
+    <a class="card" href="a-royal/">
+      <img src="thumbs/a.jpg" alt="Option A: a full-screen photo of six condensers with a caption at the bottom left">
+      <div class="body"><span class="tag">Option A · Royal</span><h2>Full-screen photo pages</h2><p>Each job fills the screen and slides up over the last one, like turning pages of a photo book.</p></div>
+    </a>
+    <a class="card" href="b-windsor/">
+      <img src="thumbs/b.jpg" alt="Option B: a pinned photo of six condensers with white caption cards settled over it">
+      <div class="body"><span class="tag">Option B · Windsor</span><h2>Cards that grow into photos</h2><p>Caption cards settle over a slowly zooming photo, then a sideways run of cards where each small photo grows to fill its card.</p></div>
+    </a>
+    <a class="card" href="c-design-co/">
+      <img src="thumbs/c.jpg" alt="Option C: a job photo shown like a framed print on a navy band">
+      <div class="body"><span class="tag">Option C · Design &amp; Co</span><h2>A quiet framed gallery</h2><p>The featured job sits like a framed print, with the other jobs in a clean grid. Photos ease into place as you scroll.</p></div>
+    </a>
+  </div>
+  <p class="now">For comparison: <a href="../gallery/">the gallery as it is now</a>.</p>
+</main>
+</body>
+</html>

@@ -230,3 +230,22 @@
 .pairm .ic.mark{width:44px;height:44px;opacity:.45}
 @media (max-width:1199px){.met:has(.fig.sm)>.ic{display:none}}
 @media (max-width:809px){.pairm{display:none}}
+
+/* cinematic frames on the home page (the shared system is in site.css) */
+.home-band{padding:48px 0}
+.cine.under{margin-top:10px}
+.about .acol{width:851px;flex:none}
+.about .acol .big{width:auto}
+.about .acol .cine{margin-top:48px}
+.area-l{flex:1 0 0;max-width:33%;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.area-l .places{flex:none;max-width:none}
+@media (min-width:1200px){.about .side{position:sticky;top:100px}}
+@media (max-width:1199.98px){.about .acol{width:auto;flex:2 1 0;min-width:0}}
+@media (max-width:809.98px){
+  .home-band{padding:0 0 16px}
+  .about .acol{display:contents}
+  .about .acol .cine{order:3;margin-top:28px;align-self:stretch}
+  .about .ph{order:4;margin-top:10px}
+  .area-l{display:contents}
+  .area-l .cine{order:3}
+}
