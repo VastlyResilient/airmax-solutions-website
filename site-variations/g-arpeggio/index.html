@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AirMax Solutions | Heating and air conditioning in Milford, Connecticut</title>
+<meta name="description" content="Family-owned heating and air conditioning in Milford, Connecticut. 4.9 on Google from 47 reviews. Call (203) 675-1656 or book online.">
+<!-- Variation g: recreates the Arpeggio reference (framer33-arpeggio) - black + one hot orange, Inter Display + Playfair. -->
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Playfair+Display:wght@400..600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../shared/media/cine-dusk.webp">
+<style>
+:root{
+  --orange:#ff4400;   /* Arpeggio accent, token d8014220 */
+  --black:#000;
+  --white:#fff;
+  --grey:#6f6f75;     /* secondary copy on white */
+  --ink:#333336;      /* body ink on white */
+  --mist:#e6e6e6;     /* big numbers on black */
+  --paper:#f6f6f6;    /* light card fill */
+  --silver:#c0c0c0;   /* grey copy on black */
+  --pad:40px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--black);color:var(--white)}
+html{overflow-x:clip}
+body{overflow-x:clip;font-family:"Inter",system-ui,sans-serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;letter-spacing:-.04em}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+img{display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter-spacing:inherit}
+.serif{font-family:"Playfair Display",Georgia,serif;font-weight:400;letter-spacing:-.03em}
+
+/* ---------- shutter preloader: 10 bars up (phone 6 down) */
+#shutter{position:fixed;inset:0;z-index:100;display:flex;pointer-events:none}
+#shutter i{flex:1;background:#000;margin-right:-1px}
+#shutter:empty{background:#000}
+#shutter.done{display:none}
+
+/* ---------- header: no bar, orange text links + burger */
+.hdr{position:fixed;left:0;right:0;top:0;height:70px;z-index:40;pointer-events:none}
+.links{position:absolute;left:40px;top:22px;display:flex;gap:24px;pointer-events:auto}
+.links a{font-size:19px;font-weight:500;line-height:26.6px;letter-spacing:-.76px;color:var(--orange);text-transform:uppercase;white-space:nowrap}
+.links a:hover,.mlinks a:hover{text-decoration:underline;text-underline-offset:4px}
+.mlinks{display:none}
+.burger{position:absolute;right:40px;top:20px;width:80px;height:30px;pointer-events:auto}
+.burger i{position:absolute;left:0;width:80px;height:3px;background:var(--orange);transition:transform .45s cubic-bezier(.16,1,.3,1),top .45s cubic-bezier(.16,1,.3,1)}
+.burger i:nth-child(1){top:10px}.burger i:nth-child(2){top:18px}
+.menu-open .burger i:nth-child(1){top:14px;transform:rotate(14deg) scaleX(.6)}
+.menu-open .burger i:nth-child(2){top:14px;transform:rotate(-14deg) scaleX(.6)}
+.blurstrip{position:fixed;left:0;right:0;top:0;height:90px;z-index:39;pointer-events:none;opacity:0;transition:opacity .4s;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);background:rgba(0,0,0,.18);
+  -webkit-mask-image:linear-gradient(#000 0%,rgba(0,0,0,.6) 45%,transparent 100%);mask-image:linear-gradient(#000 0%,rgba(0,0,0,.6) 45%,transparent 100%)}
+.blurstrip.on{opacity:1}
+#logo{position:fixed;z-index:41;left:40px;top:528px;width:1360px;transform-origin:0 0;display:block}
+#logo svg{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 100%}
+#logo text{fill:var(--orange);font-family:"Inter",system-ui,sans-serif;font-weight:800;letter-spacing:-.04em}
+#logo.min:hover svg{transform:scale(1.12);transition:transform .25s}
+
+/* ---------- menu overlay */
+.menu{position:fixed;inset:0;z-index:38;display:none;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:140px 40px 40px;justify-content:space-between;gap:40px}
+.menu-open .menu{display:flex}
+.menu .l{max-width:620px}
+.menu .l img{width:120px;height:auto;margin-bottom:48px}
+.menu .l h3{font-size:56px;font-weight:600;line-height:1.1}
+.menu .l h3 em{font-style:normal;color:var(--orange)}
+.menu .l .clock{margin-top:48px;font-size:80px;font-weight:500;line-height:1;color:var(--mist)}
+.menu .l small{display:block;margin-top:12px;font-size:15px;text-transform:uppercase;letter-spacing:-.02em;color:var(--silver)}
+.menu nav{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.menu nav a{font-size:84px;font-weight:600;line-height:1;letter-spacing:-3.36px}
+.menu nav a:hover{color:var(--orange)}
+.menu nav .s{font-size:28px;font-weight:500;letter-spacing:-1.12px;color:var(--silver);margin-top:24px}
+
+/* ---------- cursor: orange 24px dot, VIEW variant over work cards */
+#cursor{position:fixed;left:0;top:0;z-index:60;pointer-events:none;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--orange);opacity:0;
+  display:flex;align-items:center;justify-content:center;transition:width .55s cubic-bezier(.3,1.35,.5,1),height .55s cubic-bezier(.3,1.35,.5,1),margin .55s cubic-bezier(.3,1.35,.5,1),background-color .3s,opacity .3s}
+#cursor.on{opacity:1}
+#cursor span{font-size:24px;font-weight:500;letter-spacing:-1px;color:#000;opacity:0;transition:opacity .2s}
+#cursor.visit{width:120px;height:120px;margin:-60px 0 0 -60px;background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#cursor.visit span{opacity:1}
+@media (hover:none),(pointer:coarse){#cursor{display:none}}
+
+/* ---------- hero */
+.hero{position:relative;height:100vh;min-height:560px;background:#000}
+.hero-inner{position:absolute;inset:0;overflow:hidden;transform-origin:50% 50%}
+/* photo lifted 18% so the van's lettering sits above the wordmark; its dark driveway fades into the black page */
+.hero-img{position:absolute;left:0;top:-18%;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+/* reference's own grading: photo dimmed where type sits on it (no panel) */
+.hero-inner:after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.12) 24%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 60%,rgba(0,0,0,.75) 74%,#000 81%)}
+.plusbars{position:absolute;left:40px;right:40px;top:80px;bottom:80px;display:flex;justify-content:space-between;pointer-events:none}
+.plusbar{width:20px;display:flex;flex-direction:column;justify-content:space-between}
+.plus{width:20px;height:20px;position:relative}
+.plus:before,.plus:after{content:"";position:absolute;background:rgba(255,255,255,.9)}
+.plus:before{left:9.5px;top:2px;width:1.3px;height:16px}.plus:after{top:9.5px;left:2px;height:1.3px;width:16px}
+.hc{position:absolute;left:100px;top:112px;width:760px}
+.headline h1{font-size:54px;font-weight:500;line-height:1.12;letter-spacing:-.04em;text-shadow:0 1px 24px rgba(0,0,0,.25)}
+.agency{position:absolute;right:100px;top:96px;text-align:right}
+.agency p{font-size:58px;line-height:.98;color:#fff;text-shadow:0 1px 20px rgba(0,0,0,.25)}
+.agency p span{display:block;padding-right:0}
+.agency p span+span{padding-left:80px}
+.subtitle{position:absolute;right:100px;top:232px;text-align:right}
+.subtitle p{padding-left:40px;white-space:nowrap;font-size:28px;font-weight:500;line-height:33.6px;letter-spacing:-1.12px}
+.motif{position:absolute;left:0;top:5px;width:24px;height:24px;border-radius:50%;border:6px solid var(--orange);background:rgba(255,68,0,.35)}
+
+/* ---------- intro (pinned statement + shrinking frame) + scrolling image pairs + work stack */
+.intro-wrap{position:relative}
+.intro{position:sticky;top:0;height:100vh;background:#000;overflow:hidden}
+.promo{position:absolute;left:50%;top:50px;width:1120px;height:800px;max-height:calc(100vh - 100px);margin-left:-560px;z-index:1;transform-origin:50% 50%;overflow:hidden;background:#111}
+.promo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.promo img.on{opacity:1}
+.statement{position:absolute;left:50%;top:50%;width:1200px;margin-left:-600px;text-align:center;z-index:2;transform-origin:50% 50%}
+.statement p{font-size:130px;font-weight:800;line-height:1em;letter-spacing:-.04em;color:#fff;white-space:nowrap}
+.pairs{position:relative;z-index:3;padding:0 40px 120px;overflow:hidden}
+.pair{position:relative;height:740px;display:flex}
+.cell{width:50%;height:740px;position:relative}
+.cell img{position:absolute;width:350px;height:540px;object-fit:cover}
+.cell.l img{left:0;top:0}
+.cell.r img{right:0;top:200px}
+
+.projects{position:relative;z-index:4}
+.card{display:block;position:sticky;top:0;height:100vh;overflow:hidden;background:#000}
+.card .bg{position:absolute;inset:0;overflow:hidden}
+.card .bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.7);transform-origin:50% 50%}
+.card .meta{position:relative;padding:100px 24px 0;display:flex;flex-direction:column;gap:12px}
+.card .row{display:flex;align-items:center;gap:24px}
+.card h3{font-size:72px;font-weight:600;line-height:79.2px;letter-spacing:-2.88px;white-space:nowrap}
+.card .line{flex:1;height:1px;background:rgba(255,255,255,.35)}
+.card .client{font-size:21px;font-weight:500;line-height:27.3px;letter-spacing:-.84px;white-space:nowrap}
+.card .role{font-size:28px;font-weight:500;line-height:33.6px;letter-spacing:-1.12px}
+.card .go{position:absolute;left:24px;bottom:40px;font-size:21px;font-weight:500;letter-spacing:-.84px;border-bottom:2px solid var(--orange);padding-bottom:4px}
+.card .idx{position:absolute;right:24px;bottom:40px;font-size:19px;font-weight:500;color:var(--orange)}
+
+/* ---------- labels (orange ring + grey tag), shared */
+.lbl{display:flex;align-items:center;gap:16px;border-bottom:1px solid #222;padding-bottom:22px}
+.lbl b{font-size:35px;font-weight:500;line-height:42px;letter-spacing:-1.4px;color:var(--silver);position:relative;padding-left:20px}
+.lbl b:before{content:"";position:absolute;left:0;top:4px;width:9px;height:9px;border-radius:50%;border:2px solid var(--orange)}
+.lbl span{font-size:17px;color:var(--grey);border-left:1px solid #333;padding-left:16px;letter-spacing:-.02em}
+.light .lbl{border-color:#e6e6e6}
+.light .lbl b{color:var(--ink)}
+.light .lbl span{border-color:#ddd}
+
+/* ---------- proof (Achievements) */
+.ach{position:relative;background:#000;padding:240px 40px 200px}
+.ach h2{margin-top:100px;font-size:72px;font-weight:600;line-height:79.2px;letter-spacing:-2.88px;color:var(--paper);max-width:980px}
+.ach .sub{margin-top:24px;font-size:35px;font-weight:500;line-height:42px;letter-spacing:-1.4px;color:var(--silver);max-width:900px}
+.reel{margin-top:120px;display:grid;grid-template-columns:680px 1fr;gap:60px;align-items:end}
+.reel figure{position:relative;height:440px;overflow:hidden}
+.reel figure img{width:100%;height:100%;object-fit:cover;filter:brightness(.82)}
+.reel figcaption{position:absolute;left:24px;bottom:20px;font-size:40px;font-weight:600;letter-spacing:-1.6px}
+.reel .t small{display:block;font-size:15px;text-transform:uppercase;letter-spacing:-.02em;color:var(--silver);margin-bottom:18px}
+.reel .t h3{font-size:35px;font-weight:500;line-height:42px;letter-spacing:-1.4px}
+.reel .t p{margin-top:18px;font-size:21px;line-height:29.4px;letter-spacing:-.84px;color:var(--silver);max-width:520px}
+.tlink{display:inline-block;margin-top:28px;font-size:21px;font-weight:500;letter-spacing:-.84px;position:relative;padding-bottom:6px}
+.tlink:after{content:"";position:absolute;left:0;bottom:0;width:28px;height:2px;background:var(--orange);transition:width .35s cubic-bezier(.16,1,.3,1)}
+.tlink:hover:after{width:100%}
+.stats{margin-top:140px;display:grid;grid-template-columns:repeat(5,1fr);text-align:center}
+.stats div{border-right:1px solid #222;padding:0 10px}.stats div:last-child{border:0}
+.stats small{display:block;font-size:16px;line-height:19.2px;text-transform:uppercase;color:var(--silver);letter-spacing:-.32px;max-width:170px;margin:0 auto}
+.stats strong{display:block;margin-top:22px;font-size:80px;font-weight:500;line-height:80px;letter-spacing:-3.2px;color:var(--mist)}
+.plats{margin-top:100px;display:flex;gap:60px;flex-wrap:wrap;align-items:center;color:var(--silver);font-size:16px;text-transform:uppercase;letter-spacing:-.02em}
+.plats span{display:flex;align-items:center;gap:12px}
+.plats i{width:22px;height:22px;border-radius:50%;background:var(--orange);clip-path:polygon(0 0,100% 0,100% 30%,50% 50%,100% 70%,100% 100%,0 100%)}
+.plats b{color:#fff;font-weight:500}
+
+/* ---------- services: white dot bloom */
+.services{position:relative;z-index:5;background:#000;padding-bottom:160px}
+.dotclip{position:absolute;left:0;right:0;top:-2000px;bottom:0;overflow:hidden;pointer-events:none}
+.dot{position:absolute;left:50%;top:2023px;width:500px;height:500px;margin-left:-250px;border-radius:50%;background:#fff;transform:scale(0)}
+.wwd{position:relative;padding:47px 40px 0;z-index:2;text-align:center}
+.wwd h2,.wwd p{transform-origin:50% 50%}
+.wwd h2{display:inline-block;font-weight:800;line-height:1em;letter-spacing:-.04em;color:#000;white-space:nowrap}
+.wwd p{margin:10px auto 0;font-size:72px;font-weight:600;line-height:79.2px;letter-spacing:-2.88px;color:var(--grey);max-width:1360px;text-align:left}
+.svc{position:relative;z-index:2;margin:120px 40px 0;color:#000}
+.svc .r{display:grid;grid-template-columns:533px 1fr 360px;padding:34px 0;border-top:1px solid #e6e6e6}
+.svc .r:last-child{border-bottom:1px solid #e6e6e6}
+.svc .t{display:flex;gap:8px;align-items:flex-start}.svc .t em{font-style:normal;font-size:19px;font-weight:500;color:var(--orange);letter-spacing:-.5px}
+.svc .t b{font-size:44px;font-weight:500;line-height:52px;letter-spacing:-1.8px}
+.svc .d{font-size:21px;font-weight:500;line-height:27.3px;letter-spacing:-.84px;color:var(--grey);max-width:440px;padding-top:6px}
+.svc ul{list-style:none;text-align:right;font-size:21px;line-height:29.4px;letter-spacing:-.84px;color:var(--ink);padding-top:4px}
+.svc ul li{margin-bottom:4px}
+.svc .more{margin-top:28px;font-size:17px;color:var(--grey);letter-spacing:-.02em}
+
+/* ---------- white half */
+.light{background:#fff;color:#000}
+.sec{position:relative;padding:200px 40px 0}
+.sec h2{margin-top:100px;font-size:72px;font-weight:600;line-height:79.2px;letter-spacing:-2.88px;max-width:1100px}
+.sec .sub{margin-top:20px;font-size:28px;font-weight:500;line-height:33.6px;letter-spacing:-1.12px;color:var(--grey);max-width:760px}
+
+/* benefits bento */
+.bento{margin-top:90px;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:300px;gap:16px}
+.bx{position:relative;background:var(--paper);padding:28px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.bx small{font-size:15px;text-transform:uppercase;letter-spacing:-.02em;color:var(--grey)}
+.bx h4{font-size:35px;font-weight:600;line-height:1.1;letter-spacing:-1.4px}
+.bx p{font-size:19px;line-height:26px;letter-spacing:-.6px;color:var(--ink)}
+.bx.o{background:var(--orange);color:#fff;grid-column:span 2;grid-row:span 2}
+.bx.o small{color:rgba(255,255,255,.8)}
+.bx.o h4{font-size:96px;line-height:.95;letter-spacing:-4px}
+.bx.o p{color:#fff;font-size:24px;line-height:30px;max-width:440px}
+.bx.ph{padding:0}
+.bx.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bx.ph span{position:absolute;left:20px;bottom:18px;color:#fff;font-size:17px;font-weight:500;letter-spacing:-.5px}
+.bx.ph.tall{grid-row:span 2}
+.bx.wide{grid-column:span 2}
+.bx .big{font-size:80px;font-weight:500;line-height:1;letter-spacing:-3.2px;color:#000}
+.bx .big.or{color:var(--orange)}
+
+/* faq */
+.faqgrid{margin-top:90px;display:grid;grid-template-columns:1fr 440px;gap:60px;align-items:start}
+.faq details{border-top:1px solid #e6e6e6;padding:30px 0}
+.faq details:last-child{border-bottom:1px solid #e6e6e6}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;font-size:28px;font-weight:500;line-height:33.6px;letter-spacing:-1.12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;position:relative;width:32px;height:32px}
+.faq summary i:before,.faq summary i:after{content:"";position:absolute;left:4px;right:4px;height:2px;background:var(--orange);top:11px}
+.faq summary i:after{top:19px}
+.faq details[open] summary i:before{top:15px;transform:rotate(45deg)}
+.faq details[open] summary i:after{top:15px;transform:rotate(-45deg)}
+.faq details p{margin-top:16px;font-size:21px;line-height:29.4px;letter-spacing:-.84px;color:var(--grey);max-width:720px}
+.askcard{position:relative;height:560px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:28px}
+.askcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62)}
+.askcard > *{position:relative}
+.askcard h4{font-size:35px;font-weight:600;line-height:1.1;letter-spacing:-1.4px}
+.askcard .tlink{color:#fff}
+.anything{margin-top:120px;display:flex;align-items:baseline;justify-content:center;gap:28px;flex-wrap:wrap}
+.anything .serif{font-size:32px;color:#000}
+.anything a{font-size:21px;font-weight:500;letter-spacing:-.84px;border-bottom:2px solid var(--orange);padding-bottom:3px}
+
+/* client stories */
+.stories{margin-top:90px;display:grid;grid-template-columns:420px 1fr;gap:60px}
+.score{background:var(--orange);color:#fff;padding:32px;display:flex;flex-direction:column;justify-content:space-between;min-height:520px}
+.score strong{font-size:180px;font-weight:600;line-height:.9;letter-spacing:-8px}
+.score p{font-size:24px;line-height:30px;font-weight:500;letter-spacing:-.9px}
+.score small{font-size:15px;text-transform:uppercase;letter-spacing:-.02em;opacity:.85}
+.feat blockquote{font-size:44px;font-weight:500;line-height:1.15;letter-spacing:-1.8px;max-width:900px}
+.feat cite,.cols cite{display:block;margin-top:20px;font-style:normal;font-size:17px;color:var(--grey);letter-spacing:-.4px}
+.feat cite b,.cols cite b{color:#000;font-weight:500}
+.cols{margin-top:70px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.cols div{border-top:1px solid #e6e6e6;padding-top:24px}
+.cols p{font-size:19px;line-height:27px;letter-spacing:-.6px;color:var(--ink)}
+
+/* where we work (journal shape) */
+.where{margin-top:90px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mapcard{position:relative;grid-row:span 2;min-height:640px;overflow:hidden;background:#0b0f0a}
+.mapcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mapcard span{position:absolute;left:24px;top:22px;color:#fff;font-size:21px;font-weight:500;letter-spacing:-.8px}
+.wcard{background:var(--paper);padding:28px;display:flex;flex-direction:column;justify-content:space-between;min-height:312px}
+.wcard h4{font-size:35px;font-weight:600;line-height:1.1;letter-spacing:-1.4px}
+.wcard p{font-size:19px;line-height:26px;letter-spacing:-.6px;color:var(--ink);max-width:480px}
+.endpad{height:200px}
+
+/* ---------- contact pin + footer curtain */
+.end{position:relative}
+.contact{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:0 40px}
+.contact .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.42) saturate(.9)}
+.contact > *{position:relative}
+.contact img.lg{width:110px;height:auto;margin-bottom:40px}
+.contact h2{font-size:130px;font-weight:800;line-height:1;letter-spacing:-.04em}
+.contact h2 span{display:block;color:var(--orange)}
+.contact .ctas{margin-top:48px;display:flex;gap:40px;flex-wrap:wrap}
+.contact .ctas a{font-size:28px;font-weight:500;letter-spacing:-1.12px;border-bottom:2px solid var(--orange);padding-bottom:4px}
+.footer{position:relative;z-index:2;background:#fff;color:#000}
+.ftop{display:grid;grid-template-columns:1fr 360px;gap:40px;padding:40px 40px 50px;border-bottom:1px solid #e6e6e6}
+.fwm text{fill:var(--orange);font-family:"Inter",system-ui,sans-serif;font-weight:800;letter-spacing:-.04em}
+.fwm svg{display:block;width:100%;height:auto;overflow:visible}
+.ftop .serif{font-size:46px;line-height:1;text-align:right;color:#000;margin-top:16px}
+.ftop .serif span{display:block}
+.ftop .based{font-size:28px;font-weight:500;line-height:33.6px;letter-spacing:-1.12px}
+.ftop .based em{font-style:normal;color:var(--orange)}
+.ftop .clock{margin-top:22px;font-size:72px;font-weight:600;line-height:1;letter-spacing:-2.88px}
+.ftop small{display:block;margin-top:10px;font-size:15px;color:var(--grey);letter-spacing:-.02em;text-transform:uppercase}
+.fmid{display:grid;grid-template-columns:1fr 1fr 1.3fr;border-bottom:1px solid #e6e6e6}
+.fmid > div{padding:40px}
+.fmid > div+div{border-left:1px solid #e6e6e6}
+.fmid nav a{display:table;font-size:28px;font-weight:500;line-height:1.3;letter-spacing:-1.12px;margin-bottom:10px;position:relative}
+.fmid nav a:after{content:"";position:absolute;left:0;bottom:-2px;width:14px;height:2px;background:var(--orange)}
+.fmid .cta-col{background:var(--paper)}
+.fmid h4{font-size:44px;font-weight:600;line-height:1.1;letter-spacing:-1.8px}
+.fmid .cta-col p{margin-top:14px;font-size:19px;line-height:26px;letter-spacing:-.6px;color:var(--ink);max-width:420px}
+.fbot{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;padding:36px 40px 40px;flex-wrap:wrap}
+.fbot .ph{font-size:40px;font-weight:600;letter-spacing:-1.6px}
+.fbot p{font-size:16px;color:var(--ink);letter-spacing:-.3px;line-height:1.5}
+.fbot img{height:48px;width:auto}
+
+/* ---------- reveals (in view, once) */
+.rv{opacity:.001;transform:translateY(18px);transition:opacity 1s cubic-bezier(.48,0,.17,.96),transform 1s cubic-bezier(.48,0,.17,.96)}
+.rv.in{opacity:1;transform:none}
+.w{display:inline-block;opacity:.001;transform:translateY(8px);transition:opacity .9s cubic-bezier(.44,0,.13,.96),transform .9s cubic-bezier(.44,0,.13,.96)}
+.in .w{opacity:1;transform:none}
+
+/* ============ phone (< 810px) ============ */
+@media (max-width:809.98px){
+  .links{display:none}
+  .mlinks{display:flex;position:absolute;right:76px;top:17px;gap:16px;pointer-events:auto}
+  .mlinks a{font-size:17px;font-weight:600;line-height:26px;letter-spacing:-.5px;color:var(--orange);text-transform:uppercase}
+  .burger{right:16px;top:14px;width:44px}
+  .burger i{width:44px}
+  .menu{flex-direction:column;justify-content:flex-start;padding:90px 20px 30px;gap:30px;overflow:auto}
+  .menu .l img{width:80px;margin-bottom:24px}
+  .menu .l h3{font-size:30px}
+  .menu .l .clock{font-size:44px;margin-top:20px}
+  .menu nav{align-items:flex-start}
+  .menu nav a{font-size:44px;letter-spacing:-1.8px}
+  .menu nav .s{font-size:22px;margin-top:12px}
+  .plusbars{left:12px;right:12px;top:70px;bottom:auto;height:calc(100% - 270px)}
+  .hc{left:20px;top:86px;width:calc(100vw - 40px)}
+  .headline h1{font-size:31.4px;line-height:1.15}
+  .agency{left:20px;right:20px;top:166px;bottom:auto}
+  .agency p{font-size:40px}
+  .agency p span+span{padding-left:0}
+  .subtitle{left:20px;right:auto;top:262px;width:calc(100vw - 40px);text-align:left}
+  .subtitle p{font-size:21px;line-height:26px;letter-spacing:-.8px;padding-left:34px}
+  .motif{top:1px;width:22px;height:22px;border-width:5px}
+  .hero-img{top:0;object-position:38.8% 50%}
+  .hero-inner:after{background:
+    linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.35) 26%,rgba(0,0,0,0) 38%,rgba(0,0,0,0) 74%,rgba(0,0,0,.55) 84%,rgba(0,0,0,.7) 100%)}
+  .promo{left:24px;right:24px;width:auto;margin-left:0;top:70px;height:800px;max-height:calc(100vh - 110px)}
+  .statement{width:390px;margin-left:-195px}
+  .statement p{font-size:48px;line-height:43.2px;letter-spacing:-1.92px}
+  .pairs{padding:0 0 120px}
+  .pair{height:674px;display:block}
+  .cell{width:100%;height:337px;position:relative}
+  .cell img{width:180px;height:277px}
+  .cell.l img{left:12px;top:30px}
+  .cell.r img{right:12px;left:auto;top:30px}
+  .card{height:760px}
+  .card .bg{top:-42px;bottom:-42px}
+  .card .meta{padding:76px 12px 0}
+  .card .row{flex-direction:column;align-items:flex-start;gap:12px}
+  .card .row .client{order:-1}
+  .card .line{flex:none;width:100%;order:1}
+  .card h3{font-size:40px;line-height:44px;letter-spacing:-1.6px;order:2;white-space:normal}
+  .card .role{font-size:19px;line-height:24px}
+  .card .go{left:12px;font-size:19px}
+  .card .idx{right:12px}
+  .lbl{gap:12px;padding-bottom:16px}
+  .lbl b{font-size:24px;line-height:30px;letter-spacing:-.9px;padding-left:16px}
+  .lbl b:before{top:1px;width:8px;height:8px}
+  .lbl span{font-size:14px;padding-left:12px}
+  .ach{padding:140px 12px 120px}
+  .ach h2{margin-top:56px;font-size:40px;line-height:44px;letter-spacing:-1.6px}
+  .ach .sub{font-size:22px;line-height:27px;letter-spacing:-.8px}
+  .reel{margin-top:60px;grid-template-columns:1fr;gap:28px}
+  .reel figure{height:260px}
+  .reel figcaption{font-size:26px;left:14px;bottom:12px}
+  .reel .t h3{font-size:26px;line-height:31px}
+  .reel .t p{font-size:18px;line-height:25px}
+  .stats{margin-top:80px;grid-template-columns:repeat(2,1fr);row-gap:40px}
+  .stats div:nth-child(2n){border-right:0}
+  .stats div:last-child{grid-column:span 2}
+  .stats strong{font-size:48px;line-height:48px;margin-top:14px}
+  .stats small{font-size:13px}
+  .plats{margin-top:60px;gap:18px 28px;font-size:13px}
+  .services{background:#fff;padding-bottom:48px}
+  .dotclip{display:none}
+  .wwd{padding:44px 12px 0}
+  .wwd p{font-size:22px;line-height:27px;letter-spacing:-.8px;text-align:center}
+  .svc{margin:26px 12px 0}
+  .svc .r{grid-template-columns:1fr;padding:14px 0;row-gap:3px}
+  .svc .t b{font-size:25px;line-height:30px;letter-spacing:-1px}
+  .svc .t em{font-size:13px}
+  .svc .d{font-size:15.5px;line-height:20.5px;letter-spacing:-.4px;padding-top:0}
+  .svc ul{text-align:left;font-size:14px;line-height:19px;letter-spacing:-.3px;color:var(--orange);padding-top:0}
+  .svc ul li{display:inline;margin:0}
+  .svc ul li+li:before{content:" · "}
+  .svc .more{margin-top:16px;font-size:14px;line-height:19px}
+  .sec{padding:120px 12px 0}
+  .sec h2{margin-top:56px;font-size:40px;line-height:44px;letter-spacing:-1.6px}
+  .sec .sub{font-size:21px;line-height:26px;letter-spacing:-.8px}
+  .bento{margin-top:50px;grid-template-columns:1fr 1fr;grid-auto-rows:200px;gap:10px}
+  .bx{padding:18px}
+  .bx h4{font-size:24px;letter-spacing:-.9px}
+  .bx p{font-size:15px;line-height:20px}
+  .bx small{font-size:12px}
+  .bx.o{grid-row:span 2}
+  .bx.o h4{font-size:54px;letter-spacing:-2.2px}
+  .bx.o p{font-size:18px;line-height:23px}
+  .bx .big{font-size:46px;letter-spacing:-1.8px}
+  .bx.wide{grid-column:span 2}
+  .faqgrid{margin-top:50px;grid-template-columns:1fr;gap:40px}
+  .faq details{padding:22px 0}
+  .faq summary{font-size:22px;line-height:27px;letter-spacing:-.8px}
+  .faq details p{font-size:17px;line-height:24px}
+  .askcard{height:380px;padding:20px}
+  .askcard h4{font-size:28px}
+  .anything{margin-top:70px;gap:16px}
+  .anything .serif{font-size:26px;width:100%;text-align:center}
+  .stories{margin-top:50px;grid-template-columns:1fr;gap:40px}
+  .score{min-height:300px;padding:22px}
+  .score strong{font-size:120px;letter-spacing:-5px}
+  .score p{font-size:20px;line-height:25px}
+  .feat blockquote{font-size:28px;letter-spacing:-1.1px}
+  .cols{margin-top:40px;grid-template-columns:1fr;gap:26px}
+  .cols p{font-size:17px;line-height:24px}
+  .where{margin-top:50px;grid-template-columns:1fr;gap:10px}
+  .mapcard{min-height:300px;grid-row:auto}
+  .wcard{min-height:0;gap:30px;padding:20px}
+  .wcard h4{font-size:26px}
+  .wcard p{font-size:16px;line-height:22px}
+  .endpad{height:120px}
+  .contact{padding:0 16px}
+  .contact img.lg{width:80px;margin-bottom:28px}
+  .contact h2{font-size:48px;line-height:.95;letter-spacing:-1.92px}
+  .contact .ctas{gap:22px;margin-top:34px;flex-direction:column;align-items:flex-start}
+  .contact .ctas a{font-size:22px}
+  .ftop{grid-template-columns:1fr;padding:24px 12px 30px;gap:26px}
+  .ftop .serif{font-size:32px;text-align:left;margin-top:10px}
+  .ftop .based{font-size:21px;line-height:26px}
+  .ftop .clock{font-size:46px}
+  .fmid{grid-template-columns:1fr}
+  .fmid > div{padding:26px 12px}
+  .fmid > div+div{border-left:0;border-top:1px solid #e6e6e6}
+  .fmid nav a{font-size:24px}
+  .fmid h4{font-size:30px}
+  .fbot{padding:26px 12px 30px}
+  .fbot .ph{font-size:30px}
+}
+@media (min-width:810px) and (max-width:1199.98px){
+  .links a:nth-child(n+4){display:none}
+  .hc{left:60px}
+  .subtitle{right:60px}
+  .agency{right:60px}
+  .agency p{font-size:44px}
+  .statement{width:900px;margin-left:-450px}
+  .statement p{font-size:96px}
+  .promo{width:auto;left:40px;right:40px;margin-left:0}
+  .cell img{width:280px;height:430px}
+  .card h3{font-size:54px;line-height:60px}
+  .reel{grid-template-columns:1fr}
+  .svc .r{grid-template-columns:1fr 1fr}
+  .svc ul{display:none}
+  .bento{grid-template-columns:1fr 1fr}
+  .faqgrid,.stories{grid-template-columns:1fr}
+  .contact h2{font-size:96px}
+}
+</style>
+</head>
+<body>
+<div id="shutter" aria-hidden="true"></div>
+
+<header class="hdr">
+  <nav class="links" aria-label="Quick links">
+    <a href="tel:+12036751656" data-cta="call">Call (203) 675-1656</a>
+    <a href="https://vastlyresilient.github.io/airmax-solutions-website/book/" data-cta="book">Book online</a>
+    <a href="#services">Services</a>
+    <a href="#reviews">Reviews</a>
+  </nav>
+  <nav class="mlinks" aria-label="Quick links">
+    <a href="tel:+12036751656" data-cta="call">Call</a>
+    <a href="https://vastlyresilient.github.io/airmax-solutions-website/book/" data-cta="book">Book</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+<div class="blurstrip" id="blurstrip"></div>
+<a id="logo" href="#top" aria-label="AirMax Solutions, back to top"><svg id="wm" viewBox="0 0 3300 1000" aria-hidden="true"><text x="0" y="0" font-size="1000">AirMax</text></svg></a>
+<div id="cursor" aria-hidden="true"><span>VIEW</span></div>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="l">
+    <img src="../shared/media/logo-white.png" alt="AirMax Solutions logo" width="600" height="489">
+    <h3>We are based in <em>Milford</em> and speak Spanish &amp; English.</h3>
+    <div class="clock">8:00–4:30</div>
+    <small>Monday to Friday · (203) 675-1656</small>
+  </div>
+  <nav aria-label="Menu">
+    <a href="#top">Home</a>
+    <a href="#work">Work</a>
+    <a href="#services">Services</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#faq">Questions</a>
+    <a class="s" href="tel:+12036751656">Call (203) 675-1656</a>
+    <a class="s" href="https://vastlyresilient.github.io/airmax-solutions-website/book/">Book online</a>
+  </nav>
+</div>
+
+<main id="top">
+  <section class="hero" aria-label="AirMax Solutions">
+    <div class="hero-inner" id="heroInner">
+      <img class="hero-img" id="heroImg" src="../shared/media/cine-dusk.webp" alt="The white AirMax Solutions van parked side-on in a wet driveway at blue hour, beside a shingled house with lit windows" width="2400" height="1350" fetchpriority="high">
+    </div>
+    <div class="plusbars" id="plusbars" aria-hidden="true"></div>
+    <div class="hc"><div class="headline" id="headline"><h1>Heating and cooling,<br>done honestly.</h1></div></div>
+    <div class="agency" id="agencyPar"><div id="agency"><p class="serif"><span>Milford,</span><span>Connecticut—</span></p></div></div>
+    <div class="subtitle" id="subtitle"><span class="motif" id="motif"></span><p>4.9 on Google from 47 reviews</p></div>
+  </section>
+
+  <div class="intro-wrap" id="introWrap">
+    <section class="intro" id="intro" aria-label="What we stand for">
+      <div class="promo" id="promo" aria-hidden="true">
+        <img class="on" src="../shared/media/cine-living-1280.webp" alt="">
+        <img src="../shared/media/cine-heatpump-1280.webp" alt="">
+        <img src="../shared/media/cine-mech-1280.webp" alt="">
+      </div>
+      <div class="statement" id="statement"><p>Warm winters,</p><p>cool summers</p><p>&amp; no pressure</p><p>in between.</p></div>
+    </section>
+    <section class="pairs" id="pairs" aria-label="Our own jobs">
+      <div class="pair"><div class="cell l"><img data-dir="1" src="../shared/media/condenser.webp" alt="A central air condenser on its pad beside a house" loading="lazy"></div><div class="cell r"><img data-dir="-1" src="../shared/media/oil-furnace.webp" alt="A red oil furnace with new flue pipe in a basement" loading="lazy"></div></div>
+      <div class="pair"><div class="cell l"><img data-dir="1" src="../shared/media/heat-pump-stand.webp" alt="A heat pump outdoor unit on a raised stand beside a white brick house" loading="lazy" style="object-position:62% 50%"></div><div class="cell r"><img data-dir="-1" src="../shared/media/water-heater.webp" alt="A heat-pump water heater in a utility closet" loading="lazy"></div></div>
+      <div class="pair"><div class="cell l"><img data-dir="1" src="../shared/media/attic-air-handler.webp" alt="An air handler with insulated ductwork" loading="lazy"></div><div class="cell r"><img data-dir="-1" src="../shared/media/rooftop-duct.webp" alt="Spiral duct running from a wall across a flat roof" loading="lazy"></div></div>
+    </section>
+    <section class="projects" id="work" aria-label="Recent work">
+      <a class="card" href="https://vastlyresilient.github.io/airmax-solutions-website/gallery/">
+        <div class="bg"><img src="../shared/media/six-condensers.webp" alt="Six condensers installed in a row along a building" loading="lazy"></div>
+        <div class="meta"><div class="row"><h3>Six condensers, one row</h3><span class="line"></span><span class="client">Multi-unit building</span></div><p class="role">Cooling installation</p></div>
+        <span class="go">see the gallery</span><span class="idx">{01}</span>
+      </a>
+      <a class="card" href="https://vastlyresilient.github.io/airmax-solutions-website/gallery/">
+        <div class="bg"><img src="../shared/media/patio-duct.webp" alt="Spiral metal duct under a timber pergola over a restaurant bar patio" loading="lazy"></div>
+        <div class="meta"><div class="row"><h3>A restaurant patio, ducted</h3><span class="line"></span><span class="client">Restaurant</span></div><p class="role">Commercial ductwork</p></div>
+        <span class="go">see the gallery</span><span class="idx">{02}</span>
+      </a>
+      <a class="card" href="https://vastlyresilient.github.io/airmax-solutions-website/gallery/">
+        <div class="bg"><img src="../shared/media/rooftop-unit.webp" alt="A large packaged rooftop unit on a commercial flat roof" loading="lazy"></div>
+        <div class="meta"><div class="row"><h3>Up on the roof</h3><span class="line"></span><span class="client">Commercial building</span></div><p class="role">Packaged rooftop unit</p></div>
+        <span class="go">see the gallery</span><span class="idx">{03}</span>
+      </a>
+    </section>
+  </div>
+
+  <section class="ach" id="about" aria-label="Our record">
+    <div class="lbl rv"><b>Our record</b><span>ratings &amp; reviews</span></div>
+    <h2 class="split">Behind every rating is a home that feels right again.</h2>
+    <p class="sub rv">Family owned, for homes and businesses, and happy to explain everything twice.</p>
+    <div class="reel">
+      <figure class="rv"><img src="../shared/media/van-owner.webp" alt="The white AirMax Solutions van with the logo on its side, and a man in an AirMax jacket standing beside it" loading="lazy" style="object-position:50% 30%"><figcaption>the van in your driveway</figcaption></figure>
+      <div class="t rv">
+        <small>About AirMax</small>
+        <h3>AirMax Solutions is Victor Rios Jr.'s family company in Milford.</h3>
+        <p>Customers say the same thing again and again: he shows up when he said he would, finds the real problem, and explains it before any work starts. Hablamos español.</p>
+        <a class="tlink" href="#reviews">read the reviews</a>
+      </div>
+    </div>
+    <div class="stats rv">
+      <div><small>Google rating</small><strong>4.9</strong></div>
+      <div><small>Google reviews</small><strong>47</strong></div>
+      <div><small>BBB rating</small><strong>A+</strong></div>
+      <div><small>Languages spoken</small><strong>ES·EN</strong></div>
+      <div><small>Open Monday to Friday</small><strong>8–4:30</strong></div>
+    </div>
+    <div class="plats rv">
+      <span><i></i><b>Google</b> 4.9 from 47 reviews</span>
+      <span><i></i><b>BBB</b> A+ rating</span>
+      <span><i></i><b>Family owned</b> Milford, CT</span>
+      <span><i></i><b>Hablamos</b> español</span>
+    </div>
+  </section>
+
+  <section class="services" id="services" aria-label="Services">
+    <div class="dotclip" aria-hidden="true"><div class="dot" id="dot"></div></div>
+    <div class="wwd" id="wwd"><h2 id="wwdh">what we fix</h2><p>Six jobs, each explained in plain words before any work starts.</p></div>
+    <div class="svc">
+      <div class="r rv"><div class="t"><em>{01}</em><b>Cooling repair —</b></div><p class="d">Leaks found, brazed and pressure-tested before anyone talks about a new system.</p><ul><li>Central air</li><li>Older R-22 systems</li><li>Coils</li></ul></div>
+      <div class="r rv"><div class="t"><em>{02}</em><b>Heating &amp; tune-ups —</b></div><p class="d">Furnaces and oil burners cleaned, checked and ready before the first cold night.</p><ul><li>Furnaces</li><li>Oil burners</li><li>Humidifiers</li></ul></div>
+      <div class="r rv"><div class="t"><em>{03}</em><b>Heat pumps —</b></div><p class="d">One room or the whole house, heated and cooled by the same system.</p><ul><li>Whole-home heat pumps</li><li>Ductless mini-splits</li></ul></div>
+      <div class="r rv"><div class="t"><em>{04}</em><b>New systems —</b></div><p class="d">Central air, gas heat and ductwork, sized for your home and installed cleanly.</p><ul><li>Central air</li><li>Gas heating</li><li>Ductwork</li></ul></div>
+      <div class="r rv"><div class="t"><em>{05}</em><b>Water heaters —</b></div><p class="d">Heat-pump water heaters, fitted into the closet or basement you already have.</p><ul><li>Heat-pump water heaters</li></ul></div>
+      <div class="r rv"><div class="t"><em>{06}</em><b>Commercial —</b></div><p class="d">Rooftop units and ductwork for shops, restaurants and offices.</p><ul><li>Rooftop units</li><li>Commercial ductwork</li></ul></div>
+      <p class="more rv">Something else? Thermostats, air quality, boilers: call and ask.</p>
+    </div>
+  </section>
+
+  <section class="sec light" aria-label="Homes and businesses">
+    <div class="lbl rv"><b>Why call us</b><span>homes &amp; businesses</span></div>
+    <h2 class="split">A neighbour with a van, not a sales pitch.</h2>
+    <p class="sub rv">Whether it's your house or your shop, you hear what's wrong and what it takes. Then you decide.</p>
+    <div class="bento">
+      <div class="bx o rv"><small>For everyone</small><h4>Hablamos español.</h4><p>Call and book in Spanish or English. Same people, same plain answers.</p></div>
+      <div class="bx ph tall rv"><img src="../shared/media/cine-heatpump-1280.webp" alt="" loading="lazy" style="object-position:30% 50%"><span>Quiet comfort, all winter</span></div>
+      <div class="bx rv"><small>Homes</small><p>Repairs, yearly tune-ups and new systems, explained in plain words before any work starts.</p><h4>For your house.</h4></div>
+      <div class="bx rv"><small>Businesses</small><p>Rooftop units and ductwork for shops, restaurants and offices, planned around your opening hours.</p><h4>For your shop.</h4></div>
+      <div class="bx wide rv"><small>Google</small><div class="big or">4.9</div><p>from 47 reviews</p></div>
+      <div class="bx rv"><small>BBB</small><div class="big">A+</div><p>rating</p></div>
+      <div class="bx rv"><small>Open</small><div class="big">8–4:30</div><p>Monday to Friday</p></div>
+    </div>
+  </section>
+
+  <section class="sec light" id="faq" aria-label="Questions">
+    <div class="lbl rv"><b>Popular questions</b><span>plain answers</span></div>
+    <h2 class="split">Quick and clear answers to what people ask first.</h2>
+    <div class="faqgrid">
+      <div class="faq rv">
+        <details open><summary>Will you try to fix it first?<i></i></summary><p>Yes. We look for the repair first. If a system can be fixed safely, we fix it, and we tell you plainly when it can't.</p></details>
+        <details><summary>Do you work on businesses too?<i></i></summary><p>Yes. Rooftop units and ductwork for shops, restaurants and offices, as well as homes.</p></details>
+        <details><summary>¿Hablan español?<i></i></summary><p>Sí. You can call and book in Spanish or English.</p></details>
+        <details><summary>When can I reach you?<i></i></summary><p>Monday to Friday, 8:00 AM to 4:30 PM, on (203) 675-1656. Or book online.</p></details>
+      </div>
+      <div class="askcard rv"><img src="../shared/media/cine-living-1280.webp" alt="" loading="lazy" style="object-position:40% 50%"><h4>Still wondering about that noise?</h4><a class="tlink" href="tel:+12036751656">call (203) 675-1656</a></div>
+    </div>
+    <div class="anything rv"><span class="serif">Anything left out?</span><a href="tel:+12036751656">call us</a><a href="https://vastlyresilient.github.io/airmax-solutions-website/book/">book a visit</a></div>
+  </section>
+
+  <section class="sec light" id="reviews" aria-label="Reviews">
+    <div class="lbl rv"><b>Client stories</b><span>Google reviews</span></div>
+    <h2 class="split">In their own words.</h2>
+    <div class="stories">
+      <div class="score rv"><small>Google · checked December 2026</small><strong>4.9</strong><p>on Google from 47 reviews. Also an A+ rating with the BBB.</p></div>
+      <div>
+        <div class="feat rv"><blockquote>“Rather than walking in looking to sell me a new system, he took the time to diagnose the problem.”</blockquote><cite><b>J Pequot</b> · Google · 3 months ago</cite></div>
+        <div class="cols">
+          <div class="rv"><p>“He diagnosed and fixed a long-running issue that other companies couldn’t resolve, and his pricing was affordable.”</p><cite><b>Carla Larracuente</b> · Google · 9 months ago</cite></div>
+          <div class="rv"><p>“They do not pressure you into something you don’t need. Everything is clearly explained and competitively priced!”</p><cite><b>Ralph M</b> · Google · 9 months ago</cite></div>
+          <div class="rv"><p>“I feel confident and have a peace of mind knowing everything was done right.”</p><cite><b>Richard Gregory</b> · Google · a year ago</cite></div>
+          <div class="rv"><p>“Victor installed a full home heat pump system in my home. He’s very responsive, down to earth, and most important, he does great work.”</p><cite><b>Luis Alvarez</b> · Google · 2 years ago</cite></div>
+          <div class="rv"><p>“Airmax did a great job installing mini splits. Highly recommend them.”</p><cite><b>Vahide Kamberi</b> · Google · 5 months ago</cite></div>
+          <div class="rv"><p>“He does a very thorough job and I highly recommend Victor.”</p><cite><b>James Campbell</b> · Google · a month ago</cite></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec light" id="where" aria-label="Where we work">
+    <div class="lbl rv"><b>Where we work</b><span>Connecticut</span></div>
+    <h2 class="split">Based in Milford, Connecticut.</h2>
+    <div class="where">
+      <div class="mapcard rv"><img src="../shared/media/map-lit.jpg" alt="Satellite map of Connecticut with the state outlined" loading="lazy"><span>Connecticut</span></div>
+      <div class="wcard rv"><h4>Not sure we reach you?</h4><p>Call (203) 675-1656 and ask. If it's a fit, we'll book you in. If not, we'll say so.</p></div>
+      <div class="wcard rv"><h4>Homes and businesses.</h4><p>Houses, shops, restaurants and offices. Monday to Friday, 8:00 AM to 4:30 PM.</p></div>
+    </div>
+    <div class="endpad"></div>
+  </section>
+
+  <div class="end">
+    <section class="contact" aria-label="Contact">
+      <img class="bgimg" src="../shared/media/cine-rooftop-1280.webp" alt="" loading="lazy">
+      <img class="lg" src="../shared/media/logo-white.png" alt="AirMax Solutions logo" width="600" height="489" loading="lazy">
+      <h2>Fixed with care.<span>Your comfort is next.</span></h2>
+      <div class="ctas"><a href="tel:+12036751656">call (203) 675-1656</a><a href="https://vastlyresilient.github.io/airmax-solutions-website/book/">book online</a></div>
+    </section>
+    <footer class="footer">
+      <div class="ftop">
+        <div><div class="fwm"><svg id="fwm" viewBox="0 0 3300 1000" aria-label="AirMax"><text x="0" y="0" font-size="1000">AirMax</text></svg></div>
+          <p class="serif"><span>Heating</span><span>&amp; Air—</span></p></div>
+        <div><p class="based">We are based in <em>Milford</em> and speak Spanish &amp; English.</p><div class="clock">8:00–4:30</div><small>Monday to Friday</small></div>
+      </div>
+      <div class="fmid">
+        <div><nav aria-label="Footer"><a href="#services">Services</a><a href="https://vastlyresilient.github.io/airmax-solutions-website/gallery/">Work</a><a href="#reviews">Reviews</a><a href="#about">About</a></nav></div>
+        <div><nav aria-label="Contact"><a href="https://vastlyresilient.github.io/airmax-solutions-website/book/">Book online</a><a href="tel:+12036751656">Call</a><a href="mailto:info@airmax-solutions.com">Email</a><a href="#faq">Questions</a></nav></div>
+        <div class="cta-col"><h4>Stay comfortable.</h4><p>Call (203) 675-1656 or write to info@airmax-solutions.com. We answer Monday to Friday, 8:00 AM – 4:30 PM.</p></div>
+      </div>
+      <div class="fbot">
+        <div><p><b>AirMax Solutions</b> · Milford, Connecticut</p><a class="ph" href="tel:+12036751656">(203) 675-1656</a></div>
+        <p>Family owned. Homes and businesses.<br>4.9 on Google from 47 reviews · A+ BBB rating</p>
+        <img src="../shared/media/logo-navy-small.png" alt="AirMax Solutions logo" width="180" height="141" loading="lazy">
+      </div>
+    </footer>
+  </div>
+</main>
+
+<script>/* Lenis 1.1.18 (MIT, darkroom.engineering), inlined */
+var k="1.1.18";function w(r,t,e){return Math.max(r,Math.min(t,e))}function W(r,t,e){return(1-e)*r+e*t}function z(r,t,e,i){return W(r,t,1-Math.exp(-e*i))}function x(r,t){return(r%t+t)%t}var y=class{isRunning=!1;value=0;from=0;to=0;currentTime=0;lerp;duration;easing;onUpdate;advance(t){if(!this.isRunning)return;let e=!1;if(this.duration&&this.easing){this.currentTime+=t;let i=w(0,this.currentTime/this.duration,1);e=i>=1;let s=e?1:this.easing(i);this.value=this.from+(this.to-this.from)*s}else this.lerp?(this.value=z(this.value,this.to,this.lerp*60,t),Math.round(this.value)===this.to&&(this.value=this.to,e=!0)):(this.value=this.to,e=!0);e&&this.stop(),this.onUpdate?.(this.value,e)}stop(){this.isRunning=!1}fromTo(t,e,{lerp:i,duration:s,easing:o,onStart:l,onUpdate:h}){this.from=this.value=t,this.to=e,this.lerp=i,this.duration=s,this.easing=o,this.currentTime=0,this.isRunning=!0,l?.(),this.onUpdate=h}};function R(r,t){let e;return function(...i){let s=this;clearTimeout(e),e=setTimeout(()=>{e=void 0,r.apply(s,i)},t)}}var E=class{constructor(t,e,{autoResize:i=!0,debounce:s=250}={}){this.wrapper=t;this.content=e;i&&(this.debouncedResize=R(this.resize,s),this.wrapper instanceof Window?window.addEventListener("resize",this.debouncedResize,!1):(this.wrapperResizeObserver=new ResizeObserver(this.debouncedResize),this.wrapperResizeObserver.observe(this.wrapper)),this.contentResizeObserver=new ResizeObserver(this.debouncedResize),this.contentResizeObserver.observe(this.content)),this.resize()}width=0;height=0;scrollHeight=0;scrollWidth=0;debouncedResize;wrapperResizeObserver;contentResizeObserver;destroy(){this.wrapperResizeObserver?.disconnect(),this.contentResizeObserver?.disconnect(),this.wrapper===window&&this.debouncedResize&&window.removeEventListener("resize",this.debouncedResize,!1)}resize=()=>{this.onWrapperResize(),this.onContentResize()};onWrapperResize=()=>{this.wrapper instanceof Window?(this.width=window.innerWidth,this.height=window.innerHeight):(this.width=this.wrapper.clientWidth,this.height=this.wrapper.clientHeight)};onContentResize=()=>{this.wrapper instanceof Window?(this.scrollHeight=this.content.scrollHeight,this.scrollWidth=this.content.scrollWidth):(this.scrollHeight=this.wrapper.scrollHeight,this.scrollWidth=this.wrapper.scrollWidth)};get limit(){return{x:this.scrollWidth-this.width,y:this.scrollHeight-this.height}}};var f=class{events={};emit(t,...e){let i=this.events[t]||[];for(let s=0,o=i.length;s<o;s++)i[s]?.(...e)}on(t,e){return this.events[t]?.push(e)||(this.events[t]=[e]),()=>{this.events[t]=this.events[t]?.filter(i=>e!==i)}}off(t,e){this.events[t]=this.events[t]?.filter(i=>e!==i)}destroy(){this.events={}}};var _=100/6,u={passive:!1},T=class{constructor(t,e={wheelMultiplier:1,touchMultiplier:1}){this.element=t;this.options=e;window.addEventListener("resize",this.onWindowResize,!1),this.onWindowResize(),this.element.addEventListener("wheel",this.onWheel,u),this.element.addEventListener("touchstart",this.onTouchStart,u),this.element.addEventListener("touchmove",this.onTouchMove,u),this.element.addEventListener("touchend",this.onTouchEnd,u)}touchStart={x:0,y:0};lastDelta={x:0,y:0};window={width:0,height:0};emitter=new f;on(t,e){return this.emitter.on(t,e)}destroy(){this.emitter.destroy(),window.removeEventListener("resize",this.onWindowResize,!1),this.element.removeEventListener("wheel",this.onWheel,u),this.element.removeEventListener("touchstart",this.onTouchStart,u),this.element.removeEventListener("touchmove",this.onTouchMove,u),this.element.removeEventListener("touchend",this.onTouchEnd,u)}onTouchStart=t=>{let{clientX:e,clientY:i}=t.targetTouches?t.targetTouches[0]:t;this.touchStart.x=e,this.touchStart.y=i,this.lastDelta={x:0,y:0},this.emitter.emit("scroll",{deltaX:0,deltaY:0,event:t})};onTouchMove=t=>{let{clientX:e,clientY:i}=t.targetTouches?t.targetTouches[0]:t,s=-(e-this.touchStart.x)*this.options.touchMultiplier,o=-(i-this.touchStart.y)*this.options.touchMultiplier;this.touchStart.x=e,this.touchStart.y=i,this.lastDelta={x:s,y:o},this.emitter.emit("scroll",{deltaX:s,deltaY:o,event:t})};onTouchEnd=t=>{this.emitter.emit("scroll",{deltaX:this.lastDelta.x,deltaY:this.lastDelta.y,event:t})};onWheel=t=>{let{deltaX:e,deltaY:i,deltaMode:s}=t,o=s===1?_:s===2?this.window.width:1,l=s===1?_:s===2?this.window.height:1;e*=o,i*=l,e*=this.options.wheelMultiplier,i*=this.options.wheelMultiplier,this.emitter.emit("scroll",{deltaX:e,deltaY:i,event:t})};onWindowResize=()=>{this.window={width:window.innerWidth,height:window.innerHeight}}};var L=class{_isScrolling=!1;_isStopped=!1;_isLocked=!1;_preventNextNativeScrollEvent=!1;_resetVelocityTimeout=null;__rafID=null;isTouching;time=0;userData={};lastVelocity=0;velocity=0;direction=0;options;targetScroll;animatedScroll;animate=new y;emitter=new f;dimensions;virtualScroll;constructor({wrapper:t=window,content:e=document.documentElement,eventsTarget:i=t,smoothWheel:s=!0,syncTouch:o=!1,syncTouchLerp:l=.075,touchInertiaMultiplier:h=35,duration:S,easing:d=H=>Math.min(1,1.001-Math.pow(2,-10*H)),lerp:c=.1,infinite:p=!1,orientation:b="vertical",gestureOrientation:n="vertical",touchMultiplier:a=1,wheelMultiplier:v=1,autoResize:g=!0,prevent:m,virtualScroll:N,overscroll:M=!0,autoRaf:O=!1,__experimental__naiveDimensions:D=!1}={}){window.lenisVersion=k,(!t||t===document.documentElement||t===document.body)&&(t=window),this.options={wrapper:t,content:e,eventsTarget:i,smoothWheel:s,syncTouch:o,syncTouchLerp:l,touchInertiaMultiplier:h,duration:S,easing:d,lerp:c,infinite:p,gestureOrientation:n,orientation:b,touchMultiplier:a,wheelMultiplier:v,autoResize:g,prevent:m,virtualScroll:N,overscroll:M,autoRaf:O,__experimental__naiveDimensions:D},this.dimensions=new E(t,e,{autoResize:g}),this.updateClassName(),this.targetScroll=this.animatedScroll=this.actualScroll,this.options.wrapper.addEventListener("scroll",this.onNativeScroll,!1),this.options.wrapper.addEventListener("pointerdown",this.onPointerDown,!1),this.virtualScroll=new T(i,{touchMultiplier:a,wheelMultiplier:v}),this.virtualScroll.on("scroll",this.onVirtualScroll),this.options.autoRaf&&(this.__rafID=requestAnimationFrame(this.raf))}destroy(){this.emitter.destroy(),this.options.wrapper.removeEventListener("scroll",this.onNativeScroll,!1),this.options.wrapper.removeEventListener("pointerdown",this.onPointerDown,!1),this.virtualScroll.destroy(),this.dimensions.destroy(),this.cleanUpClassName(),this.__rafID&&cancelAnimationFrame(this.__rafID)}on(t,e){return this.emitter.on(t,e)}off(t,e){return this.emitter.off(t,e)}setScroll(t){this.isHorizontal?this.rootElement.scrollLeft=t:this.rootElement.scrollTop=t}onPointerDown=t=>{t.button===1&&this.reset()};onVirtualScroll=t=>{if(typeof this.options.virtualScroll=="function"&&this.options.virtualScroll(t)===!1)return;let{deltaX:e,deltaY:i,event:s}=t;if(this.emitter.emit("virtual-scroll",{deltaX:e,deltaY:i,event:s}),s.ctrlKey||s.lenisStopPropagation)return;let o=s.type.includes("touch"),l=s.type.includes("wheel");this.isTouching=s.type==="touchstart"||s.type==="touchmove";let h=e===0&&i===0;if(this.options.syncTouch&&o&&s.type==="touchstart"&&h&&!this.isStopped&&!this.isLocked){this.reset();return}let d=this.options.gestureOrientation==="vertical"&&i===0||this.options.gestureOrientation==="horizontal"&&e===0;if(h||d)return;let c=s.composedPath();c=c.slice(0,c.indexOf(this.rootElement));let p=this.options.prevent;if(c.find(m=>m instanceof HTMLElement&&(typeof p=="function"&&p?.(m)||m.hasAttribute?.("data-lenis-prevent")||o&&m.hasAttribute?.("data-lenis-prevent-touch")||l&&m.hasAttribute?.("data-lenis-prevent-wheel"))))return;if(this.isStopped||this.isLocked){s.preventDefault();return}if(!(this.options.syncTouch&&o||this.options.smoothWheel&&l)){this.isScrolling="native",this.animate.stop(),s.lenisStopPropagation=!0;return}let n=i;this.options.gestureOrientation==="both"?n=Math.abs(i)>Math.abs(e)?i:e:this.options.gestureOrientation==="horizontal"&&(n=e),(!this.options.overscroll||this.options.infinite||this.options.wrapper!==window&&(this.animatedScroll>0&&this.animatedScroll<this.limit||this.animatedScroll===0&&i>0||this.animatedScroll===this.limit&&i<0))&&(s.lenisStopPropagation=!0),s.preventDefault();let a=o&&this.options.syncTouch,g=o&&s.type==="touchend"&&Math.abs(n)>5;g&&(n=this.velocity*this.options.touchInertiaMultiplier),this.scrollTo(this.targetScroll+n,{programmatic:!1,...a?{lerp:g?this.options.syncTouchLerp:1}:{lerp:this.options.lerp,duration:this.options.duration,easing:this.options.easing}})};resize(){this.dimensions.resize(),this.animatedScroll=this.targetScroll=this.actualScroll,this.emit()}emit(){this.emitter.emit("scroll",this)}onNativeScroll=()=>{if(this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this._preventNextNativeScrollEvent){this._preventNextNativeScrollEvent=!1;return}if(this.isScrolling===!1||this.isScrolling==="native"){let t=this.animatedScroll;this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity,this.velocity=this.animatedScroll-t,this.direction=Math.sign(this.animatedScroll-t),this.isStopped||(this.isScrolling="native"),this.emit(),this.velocity!==0&&(this._resetVelocityTimeout=setTimeout(()=>{this.lastVelocity=this.velocity,this.velocity=0,this.isScrolling=!1,this.emit()},400))}};reset(){this.isLocked=!1,this.isScrolling=!1,this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity=0,this.animate.stop()}start(){this.isStopped&&(this.reset(),this.isStopped=!1)}stop(){this.isStopped||(this.reset(),this.isStopped=!0)}raf=t=>{let e=t-(this.time||t);this.time=t,this.animate.advance(e*.001),this.options.autoRaf&&(this.__rafID=requestAnimationFrame(this.raf))};scrollTo(t,{offset:e=0,immediate:i=!1,lock:s=!1,duration:o=this.options.duration,easing:l=this.options.easing,lerp:h=this.options.lerp,onStart:S,onComplete:d,force:c=!1,programmatic:p=!0,userData:b}={}){if(!((this.isStopped||this.isLocked)&&!c)){if(typeof t=="string"&&["top","left","start"].includes(t))t=0;else if(typeof t=="string"&&["bottom","right","end"].includes(t))t=this.limit;else{let n;if(typeof t=="string"?n=document.querySelector(t):t instanceof HTMLElement&&t?.nodeType&&(n=t),n){if(this.options.wrapper!==window){let v=this.rootElement.getBoundingClientRect();e-=this.isHorizontal?v.left:v.top}let a=n.getBoundingClientRect();t=(this.isHorizontal?a.left:a.top)+this.animatedScroll}}if(typeof t=="number"){if(t+=e,t=Math.round(t),this.options.infinite?p&&(this.targetScroll=this.animatedScroll=this.scroll):t=w(0,t,this.limit),t===this.targetScroll){S?.(this),d?.(this);return}if(this.userData=b??{},i){this.animatedScroll=this.targetScroll=t,this.setScroll(this.scroll),this.reset(),this.preventNextNativeScrollEvent(),this.emit(),d?.(this),this.userData={};return}p||(this.targetScroll=t),this.animate.fromTo(this.animatedScroll,t,{duration:o,easing:l,lerp:h,onStart:()=>{s&&(this.isLocked=!0),this.isScrolling="smooth",S?.(this)},onUpdate:(n,a)=>{this.isScrolling="smooth",this.lastVelocity=this.velocity,this.velocity=n-this.animatedScroll,this.direction=Math.sign(this.velocity),this.animatedScroll=n,this.setScroll(this.scroll),p&&(this.targetScroll=n),a||this.emit(),a&&(this.reset(),this.emit(),d?.(this),this.userData={},this.preventNextNativeScrollEvent())}})}}}preventNextNativeScrollEvent(){this._preventNextNativeScrollEvent=!0,requestAnimationFrame(()=>{this._preventNextNativeScrollEvent=!1})}get rootElement(){return this.options.wrapper===window?document.documentElement:this.options.wrapper}get limit(){return this.options.__experimental__naiveDimensions?this.isHorizontal?this.rootElement.scrollWidth-this.rootElement.clientWidth:this.rootElement.scrollHeight-this.rootElement.clientHeight:this.dimensions.limit[this.isHorizontal?"x":"y"]}get isHorizontal(){return this.options.orientation==="horizontal"}get actualScroll(){return this.isHorizontal?this.rootElement.scrollLeft:this.rootElement.scrollTop}get scroll(){return this.options.infinite?x(this.animatedScroll,this.limit):this.animatedScroll}get progress(){return this.limit===0?1:this.scroll/this.limit}get isScrolling(){return this._isScrolling}set isScrolling(t){this._isScrolling!==t&&(this._isScrolling=t,this.updateClassName())}get isStopped(){return this._isStopped}set isStopped(t){this._isStopped!==t&&(this._isStopped=t,this.updateClassName())}get isLocked(){return this._isLocked}set isLocked(t){this._isLocked!==t&&(this._isLocked=t,this.updateClassName())}get isSmooth(){return this.isScrolling==="smooth"}get className(){let t="lenis";return this.isStopped&&(t+=" lenis-stopped"),this.isLocked&&(t+=" lenis-locked"),this.isScrolling&&(t+=" lenis-scrolling"),this.isScrolling==="smooth"&&(t+=" lenis-smooth"),t}updateClassName(){this.cleanUpClassName(),this.rootElement.className=`${this.rootElement.className} ${this.className}`.trim()}cleanUpClassName(){this.rootElement.className=this.rootElement.className.replace(/lenis(-\w+)?/g,"").trim()}};globalThis.Lenis=L;
+</script>
+<script>
+(() => {
+const phone = matchMedia('(max-width: 809.98px)').matches;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root = document.documentElement;
+
+/* ---------- spring -> CSS linear() easing (approximates Framer Motion springs) */
+function simulate(k, c, m) {
+  let x = 0, v = 0, t = 0; const dt = 1 / 240, pts = [];
+  while (t < 6) { const a = (-k * (x - 1) - c * v) / m; v += a * dt; x += v * dt; t += dt; pts.push([t, x]);
+    if (t > .1 && Math.abs(x - 1) < 0.0008 && Math.abs(v) < 0.01) break; }
+  return pts;
+}
+const linOK = CSS.supports('animation-timing-function', 'linear(0, 1)');
+function toEasing(pts) {
+  const T = pts[pts.length - 1][0];
+  if (!linOK) return { duration: T * 1000, easing: 'cubic-bezier(.16,1,.3,1)' };
+  const step = Math.max(1, Math.floor(pts.length / 60)), s = ['0'];
+  for (let i = step; i < pts.length; i += step) s.push(`${pts[i][1].toFixed(4)} ${(pts[i][0] / T * 100).toFixed(2)}%`);
+  s.push('1 100%');
+  return { duration: T * 1000, easing: `linear(${s.join(',')})` };
+}
+function springBD(bounce, duration) {
+  const z = Math.max(0.05, 1 - bounce); const w = z >= 1 ? 9.2 / duration : 6.9 / (z * duration);
+  return toEasing(simulate(w * w, 2 * z * w, 1));
+}
+const springKCM = (k, c, m) => toEasing(simulate(k, c, m));
+const RM = reduce ? .45 : 1;   // Reduce Motion: same moves, shorter
+function play(el, from, to, sp, delay = 0) {
+  if (!el) return;
+  return el.animate([from, to], { duration: sp.duration * RM, easing: sp.easing, delay: delay * 1000 * RM, fill: 'both' });
+}
+
+/* ---------- build repeated DOM */
+const shutter = document.getElementById('shutter');
+const bars = phone ? 6 : 10;
+for (let i = 0; i < bars; i++) shutter.appendChild(document.createElement('i'));
+const pb = document.getElementById('plusbars');
+const nBars = phone ? 3 : 4;
+for (let i = 0; i < nBars; i++) { const b = document.createElement('div'); b.className = 'plusbar'; b.innerHTML = '<i class="plus"></i>'.repeat(4); pb.appendChild(b); }
+
+/* word split for headings (Framer word tokenization) */
+document.querySelectorAll('.split').forEach(h => {
+  h.innerHTML = h.textContent.trim().split(/\s+/).map((w, i) => `<span class="w" style="transition-delay:${Math.min(i * .03, .45).toFixed(2)}s">${w}</span>`).join(' ');
+});
+
+/* ---------- wordmark: SVG text fitted tightly to its glyphs */
+let AR = 3.3;
+function fitWordmark(svg) {
+  const t = svg.querySelector('text');
+  let bb; try { bb = t.getBBox(); } catch (e) { return; }
+  if (!bb.width) return;
+  const c = document.createElement('canvas').getContext('2d');
+  c.font = '800 1000px Inter';
+  const m = c.measureText('AirMax');
+  const asc = m.actualBoundingBoxAscent || 727, desc = Math.max(0, m.actualBoundingBoxDescent || 0);
+  const w = bb.width - 20;   // trailing tracking
+  svg.setAttribute('viewBox', `${bb.x} ${-asc} ${w} ${asc + desc}`);
+  return w / (asc + desc);
+}
+const logo = document.getElementById('logo');
+function fitAll() {
+  const a = fitWordmark(document.getElementById('wm')); if (a) AR = a;
+  fitWordmark(document.getElementById('fwm'));
+  root.style.setProperty('--ar', AR.toFixed(3));
+  setLogo(minimized, false);
+  fitWWD();
+}
+
+/* ---------- opener (time-based, once) */
+const D = (phone ? 4 : 3) * (reduce ? .4 : 1), S = Math.min(D * .4, .5), L = Math.max(.2, D - S);
+const T0 = 0.25, HYD = phone ? 0.45 : 0.6;
+let lastBar;
+[...shutter.children].forEach((b, n) => { lastBar = b.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${phone ? 101 : -101}%)` }],
+  { duration: L * 1000, delay: (T0 + HYD) * 1000 * RM + n / (bars - 1) * S * 1000, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' }); });
+lastBar && lastBar.finished.then(() => shutter.classList.add('done'));
+play(logo.firstElementChild, { transform: 'scale(.5)' }, { transform: 'scale(1)' }, springBD(0, 1.3), T0 + .4);
+const sp121 = springKCM(121, 27, .3);
+play(document.querySelector('#headline h1'), { transform: 'translateY(100px)', opacity: 0 }, { transform: 'none', opacity: 1 }, sp121, T0 + 1);
+play(document.getElementById('agency'), { transform: 'translateY(100px)', opacity: 0 }, { transform: 'none', opacity: 1 }, sp121, T0 + 1.2);
+play(document.querySelector('#subtitle p'), { transform: 'translateY(100px)', opacity: 0 }, { transform: 'none', opacity: 1 }, sp121, T0 + 1.6);
+play(document.getElementById('motif'), { transform: 'translateY(300px)', opacity: 0 }, { transform: 'none', opacity: 1 }, springBD(.4, 2), T0 + 2.2);
+[...pb.children].forEach((b, i) => play(b, { transform: i % 2 ? 'translateY(300px)' : `translateX(${i < 2 ? -367 : 367}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }, sp121, T0 + 1.3));
+
+/* ---------- smooth scroll: Lenis duration 1.2, desktop only (as the reference) */
+let lenis = null;
+if (!phone && !reduce && window.Lenis) { lenis = new Lenis({ duration: 1.2, smoothWheel: true }); window.__lenis = lenis; }
+
+/* ---------- logo maximize/minimize (FLIP spring) */
+let minimized = false;
+const logoSp = phone ? springBD(0, .6) : springBD(.1, 1);
+function logoRect(min) {
+  const vw = innerWidth, vh = innerHeight;
+  if (min) return phone ? { l: 20, t: 19, w: 104 } : { l: vw / 2 - 59, t: 20, w: 118 };
+  const w = phone ? vw - 20 : vw - 80, h = w / AR;
+  return { l: phone ? 10 : 40, t: Math.max(vh, 560) - (phone ? 70 : 34) - h, w };
+}
+function setLogo(min, animate) {
+  const a = logoRect(minimized), b = logoRect(min); minimized = min;
+  Object.assign(logo.style, { left: b.l + 'px', top: b.t + 'px', width: b.w + 'px' });
+  logo.classList.toggle('min', min);
+  document.getElementById('blurstrip').classList.toggle('on', min);
+  if (animate) logo.animate([{ transform: `translate(${a.l - b.l}px,${a.t - b.t}px) scale(${a.w / b.w})` }, { transform: 'none' }], { duration: logoSp.duration * RM, easing: logoSp.easing });
+}
+
+/* ---------- headline/subtitle scroll-direction exit */
+let hidden = false, lastY = 0;
+const dirEls = [document.getElementById('headline'), document.getElementById('subtitle')];
+const dirSp = springBD(.2, 1);
+function setHidden(h) {
+  if (h === hidden) return; hidden = h;
+  dirEls.forEach(el => { const cs = getComputedStyle(el);
+    el.animate([{ transform: cs.transform === 'none' ? 'none' : cs.transform, opacity: cs.opacity },
+      h ? { transform: 'translateY(-100px)', opacity: 0 } : { transform: 'none', opacity: 1 }], { duration: dirSp.duration * RM, easing: dirSp.easing, fill: 'forwards' }); });
+}
+
+/* ---------- menu */
+const burger = document.getElementById('burger'), menu = document.getElementById('menu');
+function setMenu(open) { root.classList.toggle('menu-open', open); burger.setAttribute('aria-expanded', open); menu.setAttribute('aria-hidden', !open); burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  if (lenis) open ? lenis.stop() : lenis.start(); }
+burger.addEventListener('click', () => setMenu(!root.classList.contains('menu-open')));
+menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const id = a.getAttribute('href'); const el = id === '#top' ? document.body : document.querySelector(id);
+  if (lenis && el) { e.preventDefault(); lenis.scrollTo(id === '#top' ? 0 : el, { duration: 1.6 }); kick(); }
+}));
+
+/* ---------- cursor */
+const cur = document.getElementById('cursor');
+const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+let mx = -100, my = -100, cx = mx, cy = my;
+if (fine) addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; if (!cur.classList.contains('on')) { cx = mx; cy = my; cur.classList.add('on'); } kick(); }, { passive: true });
+
+/* ---------- scroll-linked engine (runs only while something is moving) */
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const heroInner = document.getElementById('heroInner'), agencyPar = document.getElementById('agencyPar');
+const statement = document.getElementById('statement'), promo = document.getElementById('promo'), promoImgs = [...promo.children];
+const introWrap = document.getElementById('introWrap'), pairsEl = document.getElementById('pairs');
+const pairImgsEls = [...document.querySelectorAll('.cell img')];
+const cards = [...document.querySelectorAll('.card')].map(c => ({ c, bg: c.querySelector('.bg'), img: c.querySelector('.bg img') }));
+const dot = document.getElementById('dot'), wwd = document.getElementById('wwd'), services = document.getElementById('services');
+const wwdh = document.getElementById('wwdh');
+function fitWWD() {   // fitted "what we fix": 100vw - 80 (phone - 24)
+  wwdh.style.fontSize = '100px';
+  const w = wwdh.scrollWidth || 1; const target = innerWidth - (phone ? 24 : 80);
+  wwdh.style.fontSize = (100 * target / w).toFixed(2) + 'px';
+}
+let maxScroll = 1, wTop = 0, pinLen = 1;
+function measure() {
+  maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  wTop = introWrap.getBoundingClientRect().top + (lenis ? lenis.scroll : scrollY);
+  pinLen = pairsEl.offsetHeight;
+}
+let prev = '';
+function update() {
+  const y = lenis ? lenis.scroll : scrollY, vh = innerHeight;
+  const hp = clamp(y / vh);
+  if (phone) heroInner.style.transform = `scale(${1 + .2 * hp})`;
+  else { heroInner.style.transform = `scale(${1 - hp})`; heroInner.style.opacity = 1 - hp; }
+  agencyPar.style.transform = `translateY(${-0.6 * y}px)`;
+  if ((y > 20) !== minimized) setLogo(y > 20, true);
+  if (y > lastY + 1 && y > 0) setHidden(true); else if (y < lastY - 1 || y <= 0) setHidden(false);
+  lastY = y;
+  statement.style.transform = `translateY(-50%) scale(${.7 + 2.3 * clamp(y / maxScroll)})`;
+  const pp = clamp((y - wTop) / pinLen);
+  promo.style.transform = `scale(${1 - .4 * pp})`;
+  const k = Math.min(promoImgs.length - 1, Math.floor(pp * promoImgs.length));   // scroll-driven cuts, like the reference's montage
+  promoImgs.forEach((im, i) => im.classList.toggle('on', i === k));
+  for (const img of pairImgsEls) {
+    const cell = img.parentElement, r = cell.getBoundingClientRect();
+    if (r.bottom < -200 || r.top > vh + 200) continue;
+    const h = phone ? img.offsetHeight : r.height, top = phone ? r.top + img.offsetTop : r.top;
+    const p = clamp((vh - top) / h);
+    img.style.transform = `translateX(${img.dataset.dir * (phone ? 350 : Math.min(350, innerWidth * .243)) * (1 - p)}px)`;
+  }
+  let overCard = false;
+  for (const { c, bg, img } of cards) {
+    const r = c.getBoundingClientRect(); if (r.top > vh || r.bottom < 0) continue;
+    const br = bg.getBoundingClientRect();
+    const p = clamp((vh - br.top) / br.height);
+    img.style.transform = `scale(${(phone ? 1.3 : 1.4) - (phone ? .3 : .4) * p})`;
+    if (my >= r.top && my <= r.bottom && mx >= 0) overCard = true;
+  }
+  if (!phone) {
+    const sTop = services.getBoundingClientRect().top;
+    const dp = clamp((vh - 250 - (sTop + 23) + 0.4) / 24);
+    dot.style.transform = `scale(${9 * dp})`;
+    for (const el of wwd.children) el.style.transform = `scale(${.2 + .8 * dp})`;
+  }
+  let moving = false;
+  if (fine) { cx += (mx - cx) * .35; cy += (my - cy) * .35; cur.style.transform = `translate(${cx}px,${cy}px)`; cur.classList.toggle('visit', overCard);
+    moving = Math.abs(mx - cx) > .3 || Math.abs(my - cy) > .3; }
+  const sig = y.toFixed(1) + '|' + innerWidth + '|' + innerHeight;
+  const changed = sig !== prev; prev = sig;
+  return moving || changed;
+}
+let running = false, idle = 0;
+function tick(t) {
+  if (lenis) lenis.raf(t);
+  const busy = update() || (lenis && lenis.isScrolling);
+  idle = busy ? 0 : idle + 1;
+  if (idle < 20) requestAnimationFrame(tick); else running = false;
+}
+function kick() { idle = 0; if (!running) { running = true; requestAnimationFrame(tick); } }
+['scroll', 'wheel', 'touchmove', 'keydown'].forEach(ev => addEventListener(ev, kick, { passive: true }));
+addEventListener('resize', () => { fitAll(); measure(); kick(); });
+
+/* ---------- reveals (in view, once) */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.rv,.split').forEach(el => io.observe(el));
+
+fitAll(); measure(); kick();
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { fitAll(); measure(); kick(); });
+addEventListener('load', () => { fitAll(); measure(); kick(); });
+})();
+</script>
+</body>
+</html>
