@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AirMax Solutions | Heating and air conditioning in Milford, Connecticut</title>
+<meta name="description" content="AirMax Solutions is a family-owned heating and cooling company in Milford, Connecticut, for homes and businesses. Fixed first, replaced only when it has to be.">
+<link rel="icon" href="../shared/media/logo-navy-small.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../shared/media/cine-gold.webp" imagesrcset="../shared/media/cine-gold-1280.webp 1280w, ../shared/media/cine-gold.webp 2400w" imagesizes="(max-width:809.98px) 160vw, 112vw">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* Variation E: Nord A (framer33-nord-a). Grid, type and motion values are the dossier's measured ones. */
+:root{
+  --navy:#283088; --blue:#0898d0; --orange:#f05820; --white:#fff; --muted:#777;
+  --deep:#0c1034;
+  --line:rgba(40,48,136,.1);
+  --m:64px; --g:64px;
+  --col:calc((100vw - 2*var(--m) - 3*var(--g))/4);
+  --ease-io:cubic-bezier(.44,0,.56,1);
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --font:"Albert Sans",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --hh:80px;
+  --d:1;
+}
+@media (prefers-reduced-motion:reduce){ :root{--d:.6} }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:calc(var(--hh) + 16px);-webkit-text-size-adjust:100%}
+body{background:#fff;color:var(--navy);font-family:var(--font);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+.label{font-size:18px;font-weight:700;line-height:1.6;text-transform:uppercase}
+.body{font-size:18px;font-weight:400;line-height:1.6}
+.mark{color:var(--blue)}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+
+/* ---------- header: reference layout (logo left, labels right), frosted material ---------- */
+.hdr{position:fixed;left:0;right:0;top:0;z-index:50;height:var(--hh);display:flex;align-items:center;gap:32px;padding:0 var(--m);
+  background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(10px) saturate(1.15);backdrop-filter:blur(10px) saturate(1.15);
+  border-bottom:1px solid rgba(40,48,136,.14)}
+.hdr-logo{display:block;flex:none}
+.hdr-logo img{height:52px;width:auto}
+.hdr-nav{margin-left:auto;display:flex;gap:36px}
+.roll{display:block;height:22px;line-height:22px;overflow:hidden;font-size:15px;font-weight:700;text-transform:uppercase}
+.roll span{display:block;transition:transform .45s var(--ease-io)}
+@media (hover:hover){.roll:hover span{transform:translateY(-22px)}}
+.hdr-cta{display:flex;gap:8px;flex:none}
+.btn{height:44px;padding:0 18px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-transform:uppercase;line-height:1;white-space:nowrap;color:#fff;transition:background-color .25s}
+.btn-call{background:rgba(240,88,32,.94)}
+.btn-book{background:rgba(40,48,136,.9)}
+@media (hover:hover){.btn-call:hover{background:#d94a16}.btn-book:hover{background:#1d2366}}
+.btn .short{display:none}
+.hdr-menu{display:none;flex:none}
+
+/* ---------- menu drawer (reference: dark drawer from the right, 475px, 64px links) ---------- */
+.dim{position:fixed;inset:0;z-index:58;background:rgba(12,16,52,.55);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:60;width:min(475px,100%);background:var(--navy);color:#fff;padding:24px var(--m) 40px;
+  transform:translateX(100%);visibility:hidden;transition:transform .5s var(--ease-out),visibility 0s .5s;display:flex;flex-direction:column}
+body.menu .drawer{transform:none;visibility:visible;transition:transform .5s var(--ease-out)}
+body.menu .dim{opacity:1;visibility:visible;transition:opacity .4s}
+.drawer-top{display:flex;justify-content:space-between;align-items:center;height:36px}
+.drawer nav{margin-top:72px;display:flex;flex-direction:column}
+.drawer nav a{font-size:56px;font-weight:500;line-height:1.2;letter-spacing:-.05em}
+
+/* ---------- hero ---------- */
+.top{position:relative}
+.hero{position:relative;height:100vh;height:100svh;overflow:hidden;background:#fff;z-index:0}
+.hero-in{position:absolute;inset:0}
+.ph-box{position:absolute;inset:0;overflow:hidden;background:#fff}
+.ph-rise,.ph,.card{position:absolute;inset:0}
+.ph img,.card img{width:100%;height:100%;object-fit:cover}
+.card{display:none}
+.js .card{display:block}
+.c1{transform:translateY(-6.3%) scale(.3)}
+.c2{transform:translateY(-3.9%) scale(.34)}
+.hero-shade{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to top right,rgba(12,16,52,.64) 0%,rgba(12,16,52,.3) 22%,rgba(12,16,52,0) 44%),linear-gradient(to top,rgba(12,16,52,.42),rgba(12,16,52,0) 16%)}
+.hero-text{position:absolute;left:var(--m);bottom:56px;width:27vw;color:#fff}
+.hero-kicker{font-size:14px;font-weight:700;line-height:1.5;text-transform:uppercase;max-width:26em}
+.nw{white-space:nowrap}
+.hero h1{margin-top:20px;font-size:3.55vw;font-weight:500;line-height:1;letter-spacing:-.05em}
+.hero-rate{position:absolute;right:var(--m);bottom:56px;color:#fff;font-size:15px;font-weight:700;text-transform:uppercase;line-height:1.5;display:flex;align-items:center;gap:16px}
+.hero-rate i{display:block;width:40px;height:1px;background:currentColor}
+.js .hero-ui{opacity:0}
+.js body.hero-on .hero-ui{opacity:1;transition:opacity calc(.5s*var(--d)) ease}
+
+/* ---------- white sheets on the 4-column grid ---------- */
+.sheet{position:relative;z-index:1;background:#fff}
+.sec{padding:192px var(--m) 0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);column-gap:var(--g)}
+.plus{font-size:24px;line-height:1;font-weight:400;color:var(--blue)}
+.span2{grid-column:2 / span 2}
+.span3{grid-column:2 / span 3}
+.h-intro{font-size:clamp(40px,4.445vw,64px);font-weight:500;line-height:1.1;letter-spacing:-.05em}
+.h-intro .w{display:inline-block;white-space:nowrap}
+.js .h-intro .ch{display:inline-block;opacity:.001;transform:translateY(60px)}
+.js .h-intro.in .ch{opacity:1;transform:none;transition:transform calc(.9s*var(--d)) var(--ease-out),opacity calc(.9s*var(--d)) var(--ease-out)}
+.p-intro{margin-top:48px;max-width:624px}
+.counters{margin-top:120px;display:grid;grid-template-columns:repeat(2,1fr);column-gap:var(--g);row-gap:64px;padding-bottom:120px}
+.counter{border-top:1px solid rgba(40,48,136,.3);padding-top:28px}
+.num{font-size:clamp(88px,8.334vw,120px);font-weight:500;line-height:1;letter-spacing:-.04em;height:1em;overflow:hidden;display:flex;font-variant-numeric:tabular-nums}
+.digit{display:block;height:1em;overflow:hidden}
+.digit .colm{display:block;transition:transform calc(1.6s*var(--d)) cubic-bezier(.16,1,.3,1)}
+.digit .colm span{display:block;height:1em}
+.js .digit .colm{transform:translateY(-90%)}
+.js .digit .colm.one{transform:translateY(100%)}
+.num.words{font-size:clamp(44px,4.167vw,60px);line-height:1;height:2em;display:block;letter-spacing:-.05em}
+.num.words span{display:block;transition:transform calc(1.2s*var(--d)) cubic-bezier(.16,1,.3,1)}
+.js .num.words span{transform:translateY(200%)}
+.js .num.words.in span{transform:none}
+.counter .label{margin-top:4px}
+
+.frame{position:relative;height:clamp(480px,50vw,720px);overflow:hidden;background:#e9ebf3}
+.frame>img{position:absolute;left:0;top:0;width:100%;height:calc(100% + var(--extra,300px));max-width:none;object-fit:cover}
+.corner{position:absolute;color:#fff;font-size:22px;line-height:1;z-index:2;pointer-events:none}
+.corner.tl{left:24px;top:20px}.corner.tr{right:24px;top:20px}.corner.bl{left:24px;bottom:24px}.corner.br{right:24px;bottom:24px}
+.pad{padding:0 var(--m)}
+.about-txt{padding:120px 0 0}
+.about-txt p+p{margin-top:28px}
+.biglink{display:inline-flex;gap:12px;align-items:center;margin-top:35px;font-size:clamp(40px,4.445vw,64px);font-weight:500;letter-spacing:-.05em;line-height:1.2;border-bottom:1px solid currentColor;padding-bottom:4px}
+.biglink span{transition:transform .4s var(--ease-out)}
+@media (hover:hover){.biglink:hover span{transform:translateX(8px)}}
+
+/* ---------- SIGNATURE: pinned picture 66% -> full, statement rises and parks, services sheet wipes over ---------- */
+.vwrap{position:relative;height:380vh;margin-top:192px;background:#fff}
+.vstage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;z-index:1}
+.vbox{position:absolute;inset:0;transform:scale(.66);transform-origin:50% 50%;overflow:hidden;background:#1a2040}
+.vbox .vimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.2)}
+.vlogo{position:absolute;left:50%;top:50%;width:min(330px,56vw);height:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 2px 24px rgba(12,16,52,.45))}
+.vtext-spacer{position:absolute;left:0;right:0;top:0;height:100%;pointer-events:none;z-index:2}
+.vtext{position:sticky;top:0;height:100vh;height:100svh;margin-top:110vh;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:0 var(--m) 40px;color:#fff;
+  background:linear-gradient(to top,rgba(12,16,52,.74) 0%,rgba(12,16,52,.5) 34%,rgba(12,16,52,0) 72%)}
+.fit{font-weight:500;font-size:5.9vw;line-height:.9;letter-spacing:-.04em;white-space:nowrap;display:inline-block}
+.fit-m{display:none}
+.fit-by{margin-top:28px;display:flex;align-items:center;gap:16px}
+.fit-by i{display:block;width:40px;height:1px;background:var(--orange)}
+
+/* everything after the pinned stage rides in one sheet, so it always covers the picture */
+.after{position:relative;z-index:3;background:#fff;margin-top:-130vh}
+.panel{position:relative;padding:197px var(--m) 0}
+.aw-title{display:flex;align-items:flex-start;gap:16px}
+.aw-title h2{font-size:clamp(40px,4.445vw,64px);font-weight:500;line-height:1.1;letter-spacing:-.05em}
+.aw-title .label{margin-top:4px;color:var(--blue)}
+.rows{margin-top:64px}
+.row{position:relative}
+.row:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--navy);opacity:.1;transition:opacity .3s}
+.js .rv{opacity:0;transform:translateY(60px)}
+.js .rv.in{opacity:1;transform:none;transition:opacity calc(.6s*var(--d)) ease,transform calc(.8s*var(--d)) var(--ease-out)}
+/* desktop with a pointer: the reference's awards rows, photo follows the cursor */
+@media (min-width:810px) and (hover:hover){
+  .row{display:grid;grid-template-columns:calc(2*var(--col) + var(--g)) 1fr auto;column-gap:var(--g);align-items:center;min-height:108.5px;padding:16px 0}
+  .row:hover:after{opacity:1}
+  .rh,.rb,.rbi{display:contents}
+  .rh{cursor:default}
+  .rname{grid-column:1;grid-row:1}
+  .rdesc{grid-column:2;grid-row:1;max-width:520px}
+  .rnum{grid-column:3;grid-row:1;text-align:right;color:var(--blue)}
+  .pm{display:none}
+  .rimg{position:fixed;left:0;top:0;z-index:20;width:300px;height:398px;max-width:none;object-fit:cover;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+  .rimg.ls{width:398px;height:300px}
+  .row.hov .rimg{opacity:1;visibility:visible;transition:opacity .3s}
+}
+/* phones and touch screens: the reference's accordion rows, one photo open at a time */
+@media (max-width:809.98px), (hover:none){
+  .rh{display:flex;width:100%;justify-content:space-between;align-items:center;gap:16px;padding:21px 0}
+  .rname{font-size:21px;font-weight:500;line-height:1.3;letter-spacing:-.02em;text-transform:none}
+  .rnum{display:none}
+  .rb{display:grid;grid-template-rows:0fr;transition:grid-template-rows calc(.45s*var(--d)) var(--ease-out)}
+  .row.open .rb{grid-template-rows:1fr}
+  .rbi{overflow:hidden;min-height:0}
+  .rimg{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;margin:16px 0 24px}
+  .panel .rows{max-width:720px}
+}
+.pm{position:relative;flex:none;width:16px;height:16px}
+.pm:before,.pm:after{content:"";position:absolute;left:0;top:7px;width:16px;height:2px;background:currentColor;transition:transform .3s}
+.pm:after{transform:rotate(90deg)}
+.open>.rh .pm:after,.open>.qh .pm:after{transform:rotate(0)}
+
+/* ---------- homes / businesses: display title, two word tabs, one parallax frame ---------- */
+.display{font-size:clamp(64px,8.334vw,120px);font-weight:500;line-height:.9;letter-spacing:-.06em}
+.tabs{display:flex;flex-wrap:wrap;column-gap:40px;row-gap:4px}
+.tab{font-size:clamp(40px,4.445vw,64px);font-weight:500;letter-spacing:-.05em;line-height:1.2;opacity:.28;border-bottom:1px solid transparent;padding-bottom:4px;transition:opacity .4s,border-color .4s}
+.tab[aria-selected="true"]{opacity:1;border-bottom-color:var(--orange)}
+.tabtxt{display:grid;margin-top:40px;max-width:624px}
+.tabtxt p{grid-area:1/1;opacity:0;transform:translateY(16px);transition:opacity calc(.45s*var(--d)),transform calc(.6s*var(--d)) var(--ease-out);visibility:hidden}
+.tabtxt p.on{opacity:1;transform:none;visibility:visible}
+.tabframe{margin-top:96px}
+.tabframe>img{opacity:0;transition:opacity calc(.7s*var(--d)) ease}
+.tabframe>img.on{opacity:1}
+
+/* ---------- work teaser (reference news teaser: 450 frame, 64px title, big arrow link) ---------- */
+.work-frames{display:grid;grid-template-columns:repeat(4,1fr);column-gap:var(--g)}
+.work-frames .frame{height:450px;--extra:200px}
+.work-frames .f1{grid-column:1 / span 3}
+.work-txt{padding-top:64px}
+.work-txt p{margin-top:24px}
+
+/* ---------- reviews: large quote rows ---------- */
+.q{font-size:clamp(26px,2.5vw,36px);font-weight:400;line-height:1.3;letter-spacing:-.04em}
+.qrow{padding:56px 0;border-top:1px solid var(--line)}
+.qrow:last-child{border-bottom:1px solid var(--line)}
+.qrow .who small{display:block;font-size:14px;font-weight:400;text-transform:none;color:var(--muted);line-height:1.6}
+
+/* ---------- map ---------- */
+.mapbox{position:relative;margin-top:64px;background:#0b1320}
+.mapbox img{width:100%;height:auto}
+
+/* ---------- FAQ (reference services accordion) ---------- */
+.faq{margin-top:96px}
+.qa{position:relative;display:grid;grid-template-columns:repeat(4,1fr);column-gap:var(--g);border-top:1px solid var(--line)}
+.qa:last-child{border-bottom:1px solid var(--line)}
+.qa .n{padding-top:38px;color:var(--blue)}
+.qh{grid-column:2 / span 2;display:flex;justify-content:space-between;align-items:center;gap:24px;width:100%;padding:28px 0;font-size:clamp(24px,2.5vw,36px);font-weight:400;line-height:1.3;letter-spacing:-.04em}
+.qb{grid-column:2 / span 2;display:grid;grid-template-rows:0fr;transition:grid-template-rows calc(.4s*var(--d)) var(--ease-out)}
+.qa.open .qb{grid-template-rows:1fr}
+.qbi{overflow:hidden;min-height:0}
+.qbi p{padding:0 40px 36px 0;max-width:624px}
+
+/* ---------- footer: navy, rises slower than the page, ghost wordmark ---------- */
+.foot-wrap{position:relative;background:var(--navy);z-index:0}
+.footer{position:relative;color:#fff;background:var(--navy);padding:340px var(--m) 48px}
+.ghost-sticky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.ghost-sticky .st{position:sticky;top:0;height:100vh}
+.ghost{position:absolute;left:var(--m);right:var(--m);top:200px;font-size:28.5vw;font-weight:500;line-height:.8;letter-spacing:-.06em;white-space:nowrap;opacity:0;color:#fff}
+.ghost-logo{display:none}
+.ft-inner{position:relative;z-index:1}
+.ft-lead{font-size:36px;font-weight:400;line-height:1.3;letter-spacing:-.04em;max-width:640px}
+.ft-phone{margin-top:40px;display:flex;justify-content:space-between;align-items:center;max-width:672px;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:12px;font-size:clamp(40px,4.445vw,64px);font-weight:500;line-height:1.2;letter-spacing:-.02em}
+.ft-phone span:last-child{font-size:.5em}
+.fine{font-size:15px;line-height:1.6;color:rgba(255,255,255,.78);margin-top:16px;max-width:500px}
+.sitemap{margin-top:160px}
+.sitemap .label{color:rgba(255,255,255,.6)}
+.sm{display:grid;grid-template-columns:repeat(2,minmax(0,392px));grid-auto-flow:column;grid-template-rows:repeat(3,67px);margin-top:32px;font-size:36px;font-weight:500;line-height:1.2;letter-spacing:-.03em}
+.ft-bottom{margin-top:140px;display:flex;justify-content:space-between;gap:24px;color:rgba(255,255,255,.7)}
+.ft-bottom a{color:#fff}
+
+/* ---------- 810-1199: tighter margins ---------- */
+@media (max-width:1199.98px){ :root{--m:40px;--g:40px} }
+@media (max-width:1023.98px){
+  .hdr-nav{display:none}
+  .hdr-cta{margin-left:auto}
+  .hdr-menu{display:block}
+}
+/* ---------- hero when the window is too narrow for the van beside the words: photo above, words below, pinned under the sheet ---------- */
+@media (max-width:809.98px), (max-aspect-ratio:3/2){
+  .hero{height:auto;overflow:visible;position:sticky;top:var(--htop,0px)}
+  .hero-in{position:relative;inset:auto}
+  .ph-box{position:relative;inset:auto;height:min(90vw,56svh)}
+  .ph img{object-position:80% 50%}
+  .c1{transform:translateY(-6.3%) scale(.5)}
+  .c2{transform:translateY(-3.9%) scale(.56)}
+  .hero-shade{display:none}
+  .hero-text{position:static;width:auto;color:var(--navy);padding:28px var(--m) 0}
+  .hero-kicker{font-size:13px;color:var(--navy)}
+  .hero h1{font-size:clamp(44px,12.2vw,84px);margin-top:16px;text-wrap:balance}
+  .hero h1 br{display:none}
+  .hero-rate{position:static;color:var(--navy);padding:22px var(--m) 44px;font-size:14px}
+  .js .hero-text.hero-ui,.js .hero-rate.hero-ui{opacity:1}
+}
+/* ---------- phone (<810: the reference's phone breakpoint) ---------- */
+@media (max-width:809.98px){
+  :root{--m:24px;--g:16px;--hh:60px}
+  .hdr{gap:10px;padding:0 16px}
+  .hdr-logo img{height:42px}
+  .btn{height:38px;padding:0 12px;font-size:13px}
+  .roll{font-size:13px}
+  .drawer{padding:12px 24px 32px}
+  .drawer nav a{font-size:40px;letter-spacing:-.03em}
+  .sec{padding:120px 24px 0}
+  .top .sheet>.sec:first-child{padding-top:72px}
+  .grid{display:block}
+  .plus{display:none}
+  .h-intro{letter-spacing:-.03em}
+  .counters{margin-top:64px;row-gap:40px;padding-bottom:64px}
+  .frame{height:480px;--extra:200px}
+  .frame.land{height:auto;aspect-ratio:4/3;--extra:12%}
+  .frame.land>img{object-position:60% 50%}
+  .about-txt{padding-top:64px}
+  .biglink{margin-top:48px;letter-spacing:-.03em}
+  .vwrap{margin-top:120px}
+  .fit{font-size:11vw}
+  .fit-d{display:none}.fit-m{display:inline}
+  .vtext{padding:0 24px 36px}
+  .fit-by{margin-top:22px;font-size:14px}
+  .panel{padding:96px 24px 0}
+  .aw-title{justify-content:space-between}.aw-title h2{letter-spacing:-.03em}
+  .rows{margin-top:40px}
+  .tab{letter-spacing:-.03em;font-size:min(36px,9.2vw)}
+  .tabs{column-gap:24px}
+  .tabtxt{margin-top:28px}
+  .tabframe{margin-top:56px}
+  .work-frames{display:block}
+  .work-frames .f1{height:auto;aspect-ratio:4/3;--extra:60px}
+  .work-frames .f2{height:400px;--extra:120px;margin-top:16px}
+  .work-txt{padding-top:48px}
+  .qrow{padding:40px 0}
+  .qrow .who{margin-bottom:20px}
+  .mapbox{margin-top:40px}
+  .faq{margin-top:56px}
+  .qa{display:block}
+  .qa .n{display:none}
+  .qh{padding:24px 0}
+  .qbi p{padding:0 0 28px}
+  .footer{padding:64px 24px 40px}
+  .ghost-sticky{position:static;overflow:visible}.ghost-sticky .st{position:static;height:auto}
+  .ghost{display:none}
+  .ghost-logo{display:block;width:150px;height:auto;margin-bottom:72px}
+  .ft-lead{font-size:28px;max-width:320px}
+  .sitemap{margin-top:96px}
+  .sm{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none;grid-auto-rows:65.5px;font-size:28px;font-weight:400;letter-spacing:-.01em}
+  .ft-bottom{flex-direction:column;gap:16px;margin-top:64px}
+  .ft-bottom.label{font-size:14px}
+}
+@media (max-width:599.98px){
+  .btn .full{display:none}.btn .short{display:inline}
+}
+</style>
+</head>
+<body>
+
+<!-- header -->
+<header class="hdr" id="hdr">
+  <a class="hdr-logo" href="#top" aria-label="AirMax Solutions, home"><img src="../shared/media/logo-navy-small.png" width="180" height="141" alt="AirMax Solutions"></a>
+  <nav class="hdr-nav" aria-label="Main">
+    <a class="roll" href="#services"><span>Services</span><span aria-hidden="true">Services</span></a>
+    <a class="roll" href="#work"><span>Work</span><span aria-hidden="true">Work</span></a>
+    <a class="roll" href="#reviews"><span>Reviews</span><span aria-hidden="true">Reviews</span></a>
+    <a class="roll" href="#about"><span>About</span><span aria-hidden="true">About</span></a>
+  </nav>
+  <div class="hdr-cta">
+    <a class="btn btn-call" href="tel:+12036751656" aria-label="Call (203) 675-1656"><span class="full">Call (203) 675-1656</span><span class="short">Call</span></a>
+    <a class="btn btn-book" href="https://vastlyresilient.github.io/airmax-solutions-website/book/">Book online</a>
+  </div>
+  <button class="hdr-menu roll" id="menuBtn" aria-expanded="false" aria-controls="drawer"><span>Menu</span><span aria-hidden="true">Menu</span></button>
+</header>
+<div class="dim" id="dim"></div>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-top"><span class="plus" style="color:#fff">+</span><button class="roll" id="menuClose"><span>Close</span><span aria-hidden="true">Close</span></button></div>
+  <nav aria-label="Menu"><a href="#services">Services</a><a href="#work">Work</a><a href="#reviews">Reviews</a><a href="#about">About</a></nav>
+</div>
+
+<main id="top">
+<div class="top">
+  <!-- hero: three cards rise, the third opens into the hero photo -->
+  <section class="hero" id="hero">
+    <div class="hero-in" id="heroIn">
+      <div class="ph-box" id="phBox">
+        <div class="card c1" id="c1"><img src="../shared/media/cine-logo-1280.webp" alt=""></div>
+        <div class="card c2" id="c2"><img src="../shared/media/cine-commercial-1280.webp" alt=""></div>
+        <div class="ph-rise" id="phRise"><div class="ph" id="ph">
+          <img src="../shared/media/cine-gold.webp" srcset="../shared/media/cine-gold-1280.webp 1280w, ../shared/media/cine-gold.webp 2400w" sizes="(max-width:809.98px) 160vw, 112vw" width="2400" height="1350" alt="The AirMax Solutions van, with its logo and phone number, parked on a leafy street at golden hour" fetchpriority="high">
+        </div></div>
+        <div class="hero-shade hero-ui"></div>
+      </div>
+      <div class="hero-text hero-ui">
+        <p class="hero-kicker">Heating and air conditioning&nbsp;· <span class="nw">Milford, Connecticut</span></p>
+        <h1>Fixed first.<br> Replaced only<br> when it has<br> to be.</h1>
+      </div>
+      <p class="hero-rate hero-ui"><i></i>4.9 on Google from 47 reviews</p>
+    </div>
+  </section>
+
+  <div class="sheet">
+    <!-- intro + counters -->
+    <section class="sec grid">
+      <div class="plus">+</div>
+      <div class="span2">
+        <h2 class="h-intro" id="hIntro">A family-owned heating and cooling company for homes and businesses. Hablamos español.</h2>
+        <div class="counters" id="counters">
+          <div class="counter"><div class="num" data-n="4.9" aria-label="4.9"></div><div class="label">Google rating</div></div>
+          <div class="counter"><div class="num" data-n="47" aria-label="47"></div><div class="label">Google reviews</div></div>
+          <div class="counter"><div class="num" data-n="A+" aria-label="A+"></div><div class="label">BBB rating</div></div>
+          <div class="counter"><div class="num words"><span>Family</span><span>owned</span></div><div class="label">Milford, Connecticut</div></div>
+        </div>
+      </div>
+    </section>
+    <!-- about: parallax frame + copy -->
+    <section class="pad" id="about">
+      <div class="frame par land"><img src="../shared/media/van-side.webp" width="1800" height="1350" loading="lazy" alt="The AirMax Solutions van from the side, ladder on the roof and the phone number on the panel">
+        <span class="corner tl">+</span><span class="corner tr">+</span><span class="corner bl">+</span><span class="corner br">+</span></div>
+      <div class="grid about-txt">
+        <div class="plus">+</div>
+        <div class="span2 body">
+          <p>AirMax Solutions is <b>Victor Rios Jr.</b>’s family company in Milford.</p>
+          <p>Customers describe the same thing again and again: he arrives when he said he would, finds the real problem, and explains it before any work starts.</p>
+          <a class="biglink" href="#reviews">Reviews <span>→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIGNATURE -->
+    <section class="vwrap" id="vwrap" aria-label="A customer's words">
+      <div class="vstage">
+        <div class="vbox" id="vbox">
+          <img class="vimg" id="vimg" src="../shared/media/cine-aerial.webp" srcset="../shared/media/cine-aerial-1280.webp 1280w, ../shared/media/cine-aerial.webp 2400w" sizes="(max-width:809.98px) 400vw, 120vw" width="2400" height="1350" loading="lazy" alt="A shoreline town seen from the air at golden hour">
+          <img class="vlogo" id="vlogo" src="../shared/media/logo-white.png" width="600" height="489" alt="">
+        </div>
+      </div>
+      <div class="vtext-spacer"><div class="vtext">
+        <blockquote class="fit" id="fit"><span class="fit-d">“It’s refreshing to find<br>a skilled local tradesman<br>who diagnoses the problem first<br>and sells you only what<br>you actually need.”</span><span class="fit-m">“It’s refreshing<br>to find a skilled<br>local tradesman<br>who diagnoses<br>the problem first<br>and sells you<br>only what you<br>actually need.”</span></blockquote>
+        <p class="label fit-by"><i></i>J Pequot, Google review</p>
+      </div></div>
+    </section>
+
+    <!-- services: the sheet that wipes up over the pinned picture -->
+    <div class="after">
+    <section class="panel" id="services">
+      <div class="aw-title"><h2>Services</h2><span class="label">/ 6</span></div>
+      <div class="rows" id="rows">
+        <div class="row rv open"><button class="rh" aria-expanded="true"><span class="label rname">Air conditioning repair</span><span class="label rnum">/ 01</span><span class="pm"></span></button>
+          <div class="rb"><div class="rbi"><p class="body rdesc">Leaks found, fixed and tested before anyone talks about a new system.</p><img class="rimg" src="../shared/media/condenser.webp" width="1350" height="1800" loading="lazy" alt="A central air condenser on a pad beside a house"></div></div></div>
+        <div class="row rv"><button class="rh" aria-expanded="false"><span class="label rname">Heating repair and tune-ups</span><span class="label rnum">/ 02</span><span class="pm"></span></button>
+          <div class="rb"><div class="rbi"><p class="body rdesc">Furnaces and oil burners cleaned, checked and ready for winter.</p><img class="rimg" src="../shared/media/oil-furnace.webp" width="1350" height="1800" loading="lazy" alt="A red oil furnace with new flue pipe in a basement"></div></div></div>
+        <div class="row rv"><button class="rh" aria-expanded="false"><span class="label rname">Heat pumps and mini-splits</span><span class="label rnum">/ 03</span><span class="pm"></span></button>
+          <div class="rb"><div class="rbi"><p class="body rdesc">One room or the whole house, heated and cooled by the same system.</p><img class="rimg ls" src="../shared/media/heat-pump-stand.webp" width="1800" height="1350" loading="lazy" alt="A heat pump outdoor unit on a raised stand beside a white brick house" style="object-position:28% 50%"></div></div></div>
+        <div class="row rv"><button class="rh" aria-expanded="false"><span class="label rname">New systems and replacements</span><span class="label rnum">/ 04</span><span class="pm"></span></button>
+          <div class="rb"><div class="rbi"><p class="body rdesc">Central air, gas heat and ductwork, sized for your home and installed cleanly.</p><img class="rimg" src="../shared/media/attic-air-handler.webp" width="1350" height="1800" loading="lazy" alt="An air handler with insulated ductwork"></div></div></div>
+        <div class="row rv"><button class="rh" aria-expanded="false"><span class="label rname">Water heaters</span><span class="label rnum">/ 05</span><span class="pm"></span></button>
+          <div class="rb"><div class="rbi"><p class="body rdesc">Heat-pump water heaters that use far less electricity to do the same job.</p><img class="rimg" src="../shared/media/water-heater.webp" width="1350" height="1800" loading="lazy" alt="A heat-pump water heater in a utility closet"></div></div></div>
+        <div class="row rv"><button class="rh" aria-expanded="false"><span class="label rname">Commercial heating and cooling</span><span class="label rnum">/ 06</span><span class="pm"></span></button>
+          <div class="rb"><div class="rbi"><p class="body rdesc">Rooftop units and ductwork for shops, restaurants and offices.</p><img class="rimg ls" src="../shared/media/rooftop-unit.webp" width="1800" height="1350" loading="lazy" alt="A large packaged rooftop unit on a commercial flat roof"></div></div></div>
+      </div>
+    </section>
+
+    <!-- homes / businesses -->
+    <section class="sec" id="who">
+      <div class="grid">
+        <div class="plus">+</div>
+        <div class="span3">
+          <div class="tabs" role="tablist" aria-label="Homes or businesses">
+            <button class="tab" role="tab" id="tab0" aria-selected="true" aria-controls="tp0">Homes</button>
+            <button class="tab" role="tab" id="tab1" aria-selected="false" aria-controls="tp1">Businesses</button>
+          </div>
+          <div class="tabtxt body">
+            <p class="on" id="tp0" role="tabpanel" aria-labelledby="tab0">Repairs, yearly tune-ups and new systems, explained in plain words before any work starts.</p>
+            <p id="tp1" role="tabpanel" aria-labelledby="tab1">Rooftop units and ductwork planned around your opening hours.</p>
+          </div>
+        </div>
+      </div>
+      <div class="frame par tabframe" id="tabFrame">
+        <img class="on" src="../shared/media/cine-living.webp" srcset="../shared/media/cine-living-1280.webp 1280w, ../shared/media/cine-living.webp 2400w" sizes="(max-width:809.98px) 310vw, 130vw" width="2400" height="1350" loading="lazy" alt="A warm living room in winter light, with a round thermostat on the wall and a floor vent" style="object-position:72% 50%">
+        <img src="../shared/media/patio-duct.webp" width="1800" height="1350" loading="lazy" alt="Spiral metal duct run under a timber pergola over a restaurant bar patio">
+        <span class="corner tl">+</span><span class="corner tr">+</span><span class="corner bl">+</span><span class="corner br">+</span>
+      </div>
+    </section>
+
+    <!-- work teaser -->
+    <section class="sec" id="work">
+      <div class="work-frames">
+        <div class="frame par f1"><img src="../shared/media/six-condensers.webp" width="1800" height="1350" loading="lazy" alt="Six condensers installed in a row along a building">
+          <span class="corner tl">+</span><span class="corner tr">+</span><span class="corner bl">+</span><span class="corner br">+</span></div>
+        <div class="frame par f2"><img src="../shared/media/rooftop-duct.webp" width="1350" height="1800" loading="lazy" alt="Spiral duct coming out of a wall across a flat roof" style="object-position:22% 50%">
+          <span class="corner tl">+</span><span class="corner br">+</span></div>
+      </div>
+      <div class="grid work-txt">
+        <div class="plus">+</div>
+        <div class="span2">
+          <h2 class="h-intro">Recent work</h2>
+          <p class="body">Homes, shops and restaurants. Every photo is our own job.</p>
+          <a class="biglink" href="https://vastlyresilient.github.io/airmax-solutions-website/gallery/">See the gallery <span>→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- reviews -->
+    <section class="sec" id="reviews">
+      <div class="grid"><div class="plus">+</div><h2 class="display span3">Reviews</h2></div>
+      <div style="margin-top:96px">
+        <figure class="qrow grid rv"><figcaption class="label who">Dellon Singh<small>Google</small></figcaption>
+          <blockquote class="q span3">“He didn’t tell me to replace my 25 year old furnace to drain my pockets. That is someone you can Trust.”</blockquote></figure>
+        <figure class="qrow grid rv"><figcaption class="label who">Jennifer Hillgen-Santa<small>Google</small></figcaption>
+          <blockquote class="q span3">“We had a problem that a ‘big local company’ couldn’t solve and he came out promptly and fixed the issues and installed a new system ASAP. His work was clean, he was pleasant to deal with and prices fair.”</blockquote></figure>
+        <figure class="qrow grid rv"><figcaption class="label who">Temy Mancusi-Ungaro<small>Google</small></figcaption>
+          <blockquote class="q span3">“He install 4 new heat pumps for me. His service and pricing were top notch. And he did everything he said he would do when he said so.”</blockquote></figure>
+      </div>
+    </section>
+
+    <!-- where we work -->
+    <section class="sec" id="area">
+      <div class="grid">
+        <div class="plus">+</div>
+        <div class="span3">
+          <h2 class="h-intro">Where we work</h2>
+          <p class="body" style="margin-top:24px">Based in Milford, Connecticut.</p>
+          <div class="mapbox"><img src="../shared/media/map-lit.jpg" width="1200" height="896" loading="lazy" alt="Satellite picture of Connecticut with the state outlined">
+            <span class="corner tl">+</span><span class="corner tr">+</span><span class="corner bl">+</span><span class="corner br">+</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="sec" id="faq" style="padding-bottom:192px">
+      <div class="grid"><div class="plus">+</div><h2 class="display span3">Questions</h2></div>
+      <div class="faq">
+        <div class="qa open"><span class="label n">/ 01</span><button class="qh" aria-expanded="true"><span>Do you repair, or do you only replace?</span><span class="pm"></span></button>
+          <div class="qb"><div class="qbi"><p class="body">We look for the repair first. If a system can be fixed safely, we fix it, and we tell you plainly when it can’t.</p></div></div></div>
+        <div class="qa"><span class="label n">/ 02</span><button class="qh" aria-expanded="false"><span>Do you work on businesses as well as homes?</span><span class="pm"></span></button>
+          <div class="qb"><div class="qbi"><p class="body">Yes. Rooftop units and ductwork for shops, restaurants and offices, as well as houses.</p></div></div></div>
+        <div class="qa"><span class="label n">/ 03</span><button class="qh" aria-expanded="false"><span lang="es">¿Hablan español?</span><span class="pm"></span></button>
+          <div class="qb"><div class="qbi"><p class="body">Sí. You can call and book in Spanish or English.</p></div></div></div>
+        <div class="qa"><span class="label n">/ 04</span><button class="qh" aria-expanded="false"><span>When are you open?</span><span class="pm"></span></button>
+          <div class="qb"><div class="qbi"><p class="body">Monday to Friday, 8:00 AM to 4:30 PM. For anything urgent, call (203) 675-1656.</p></div></div></div>
+      </div>
+    </section>
+    </div>
+  </div>
+</div>
+</main>
+
+<!-- footer -->
+<div class="foot-wrap" id="footWrap">
+  <footer class="footer" id="footer">
+    <div class="ghost-sticky"><div class="st"><div class="ghost" id="ghost" aria-hidden="true">AirMax</div></div></div>
+    <img class="ghost-logo ft-inner" src="../shared/media/logo-white.png" width="600" height="489" loading="lazy" alt="AirMax Solutions">
+    <div class="ft-inner grid">
+      <div></div>
+      <div class="span2">
+        <p class="ft-lead">AirMax Solutions<br>Milford, Connecticut</p>
+        <a class="ft-phone" href="tel:+12036751656"><span>(203) 675-1656</span><span aria-hidden="true">→</span></a>
+        <p class="fine"><a href="mailto:info@airmax-solutions.com">info@airmax-solutions.com</a><br>Monday to Friday, 8:00 AM – 4:30 PM</p>
+        <div class="sitemap"><div class="label">/ Sitemap</div>
+          <div class="sm"><a href="#services">Services</a><a href="#work">Work</a><a href="#reviews">Reviews</a><a href="#about">About</a><a href="https://vastlyresilient.github.io/airmax-solutions-website/book/">Book online</a></div></div>
+      </div>
+    </div>
+    <div class="ft-bottom label ft-inner"><span>© 2026 AirMax Solutions</span><a href="#top">↑ Back to top</a></div>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const B = document.body;
+  const mqPhone = matchMedia('(max-width: 809.98px)');
+  const mqStack = matchMedia('(max-width: 809.98px), (max-aspect-ratio: 3/2)');
+  const mqHover = matchMedia('(min-width: 810px) and (hover: hover)');
+  const D = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.6 : 1;   // Reduce Motion: same motion, shorter
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  /* ---------- opener: two cards rise, the hero photo rises third and opens to fill (reference order, shortened) ---------- */
+  const hero = $('#hero'), heroIn = $('#heroIn'), phBox = $('#phBox'), ph = $('#ph'), phRise = $('#phRise');
+  const c1 = $('#c1'), c2 = $('#c2');
+  const finish = () => { c1.remove(); c2.remove(); B.classList.add('hero-on'); };
+  const opener = () => {
+    if (scrollY > 40 || !ph.animate) { finish(); return; }
+    const H = phBox.offsetHeight, s0 = mqStack.matches ? 0.62 : 0.4;
+    const quartOut = 'cubic-bezier(0.25, 1, 0.5, 1)';
+    const rise = (el, off, sc, delay) => el.animate(
+      [{ transform: `translateY(${H}px) scale(${sc})` }, { transform: `translateY(${off}%) scale(${sc})` }],
+      { duration: 1000 * D, delay: delay * D, easing: quartOut, fill: 'both' });
+    rise(c1, -6.3, mqStack.matches ? 0.5 : 0.3, 0);
+    rise(c2, -3.9, mqStack.matches ? 0.56 : 0.34, 130);
+    phRise.animate([{ transform: `translateY(${H}px)` }, { transform: 'translateY(0)' }],
+      { duration: 1000 * D, delay: 260 * D, easing: quartOut, fill: 'both' });
+    const grow = ph.animate([{ transform: `scale(${s0})` }, { transform: 'scale(1)' }],
+      { duration: 950 * D, delay: 500 * D, easing: 'cubic-bezier(.76,0,.24,1)', fill: 'backwards' });
+    grow.finished.then(finish, finish);
+  };
+  { const im = ph.querySelector('img'); let started = false;
+    const go = () => { if (started) return; started = true; opener(); };
+    // hold the first frame (photo off-stage) until the hero photo has decoded, 500 ms at most
+    phRise.style.transform = 'translateY(110%)';
+    const start = () => { phRise.style.transform = ''; go(); };
+    if (im.complete) start(); else { im.addEventListener('load', start, { once: true }); im.addEventListener('error', start, { once: true }); setTimeout(start, 500); }
+  }
+
+  /* ---------- menu drawer ---------- */
+  const menuBtn = $('#menuBtn'), drawer = $('#drawer');
+  const setMenu = (on) => { B.classList.toggle('menu', on); menuBtn.setAttribute('aria-expanded', on); drawer.setAttribute('aria-hidden', !on); };
+  menuBtn.addEventListener('click', () => setMenu(true));
+  $('#menuClose').addEventListener('click', () => setMenu(false));
+  $('#dim').addEventListener('click', () => setMenu(false));
+  drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+  /* ---------- intro headings: per-character rise (y 60 -> 0, 18 ms a character) ---------- */
+  $$('.h-intro').forEach((h) => {
+    let ci = 0; const text = h.textContent; h.setAttribute('aria-label', text);
+    const frag = document.createDocumentFragment();
+    text.split(/(\s+)/).forEach((word) => {
+      if (!word) return;
+      if (/^\s+$/.test(word)) { frag.appendChild(document.createTextNode(' ')); return; }
+      const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
+      [...word].forEach((c) => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; s.style.transitionDelay = Math.min(ci++ * 18 * D, 480) + 'ms'; w.appendChild(s); });
+      frag.appendChild(w);
+    });
+    h.textContent = ''; h.appendChild(frag);
+  });
+
+  /* ---------- counters: digit roll, plays once ---------- */
+  $$('.num[data-n]').forEach((el) => {
+    [...el.dataset.n].forEach((ch) => {
+      const dg = document.createElement('span'); dg.className = 'digit'; dg.setAttribute('aria-hidden', 'true');
+      const col = document.createElement('span'); col.className = 'colm';
+      if (/\d/.test(ch)) { for (let k = 0; k <= 9; k++) { const s = document.createElement('span'); s.textContent = k; col.appendChild(s); } col.dataset.d = ch; }
+      else { const s = document.createElement('span'); s.textContent = ch; col.appendChild(s); col.classList.add('one'); }
+      dg.appendChild(col); el.appendChild(dg);
+    });
+  });
+
+  /* ---------- in-view reveals (each plays once) ---------- */
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const t = e.target; io.unobserve(t);
+    if (t.id === 'counters') {
+      t.querySelectorAll('.colm').forEach((c) => { c.style.transform = c.dataset.d ? `translateY(${-c.dataset.d * 10}%)` : 'translateY(0)'; });
+      t.querySelectorAll('.words').forEach((w) => w.classList.add('in'));
+    } else t.classList.add('in');
+  }), { rootMargin: '0px 0px -8% 0px' });
+  $$('.h-intro, #counters').forEach((el) => io.observe(el));
+  $$('.rv').forEach((el) => {
+    const sibs = [...el.parentElement.children].filter((c) => c.classList.contains('rv'));
+    el.style.transitionDelay = Math.min(sibs.indexOf(el) * 70 * D, 420) + 'ms';
+    io.observe(el);
+  });
+
+  /* ---------- fitted statement: the longest line fills the container ---------- */
+  const fit = $('#fit');
+  const doFit = () => {
+    fit.style.fontSize = '100px';
+    const w = fit.getBoundingClientRect().width, box = fit.parentElement, cs = getComputedStyle(box);
+    const target = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const maxH = innerHeight * (mqPhone.matches ? 0.5 : 0.56), lines = mqPhone.matches ? 8 : 5;
+    fit.style.fontSize = Math.min(100 * target / w, maxH / (lines * 0.9)) + 'px';
+  };
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(doFit);
+  let lastW = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; doFit(); } setTop(); req(); });
+
+  /* ---------- services: photo follows the cursor (pointer) / accordion, one open (touch) ---------- */
+  const rows = $$('#rows .row');
+  let mx = 0, my = 0, ax = 0, ay = 0, hov = null, following = false;
+  const follow = () => {
+    if (!hov) { following = false; return; }
+    ax = lerp(ax, mx, 0.18); ay = lerp(ay, my, 0.18);
+    const im = hov.querySelector('.rimg');
+    im.style.transform = `translate(${ax.toFixed(1)}px, ${(ay - im.offsetHeight / 2).toFixed(1)}px)`;
+    if (Math.abs(ax - mx) + Math.abs(ay - my) > 0.3) requestAnimationFrame(follow); else following = false;
+  };
+  const kick = () => { if (!following && hov) { following = true; requestAnimationFrame(follow); } };
+  rows.forEach((r) => {
+    r.addEventListener('mouseenter', (e) => { if (!mqHover.matches) return; mx = ax = e.clientX; my = ay = e.clientY; hov = r; r.classList.add('hov'); kick(); });
+    r.addEventListener('mousemove', (e) => { if (!mqHover.matches) return; mx = e.clientX; my = e.clientY; kick(); });
+    r.addEventListener('mouseleave', () => { r.classList.remove('hov'); if (hov === r) hov = null; });
+    r.querySelector('.rh').addEventListener('click', () => {
+      if (mqHover.matches) return;
+      const open = !r.classList.contains('open');
+      rows.forEach((o) => { o.classList.toggle('open', o === r && open); o.querySelector('.rh').setAttribute('aria-expanded', o === r && open); });
+    });
+  });
+  const clearImg = () => rows.forEach((r) => { r.querySelector('.rimg').style.transform = ''; r.classList.remove('hov'); });
+  mqHover.addEventListener && mqHover.addEventListener('change', clearImg);
+
+  /* ---------- FAQ accordion ---------- */
+  $$('.qa').forEach((q) => q.querySelector('.qh').addEventListener('click', () => {
+    const open = q.classList.toggle('open'); q.querySelector('.qh').setAttribute('aria-expanded', open);
+  }));
+
+  /* ---------- homes / businesses tabs (tapped, never automatic) ---------- */
+  const tabs = $$('.tab'), tps = $$('.tabtxt p'), tims = $$('#tabFrame > img');
+  tabs.forEach((t, i) => t.addEventListener('click', () => {
+    tabs.forEach((o, k) => o.setAttribute('aria-selected', k === i));
+    tps.forEach((p, k) => p.classList.toggle('on', k === i));
+    tims.forEach((m, k) => m.classList.toggle('on', k === i));
+  }));
+
+  /* ---------- scroll-linked pieces: computed only when the page scrolls or resizes ---------- */
+  const vwrap = $('#vwrap'), vbox = $('#vbox'), vimg = $('#vimg'), vlogo = $('#vlogo');
+  const pars = $$('.par');
+  const footWrap = $('#footWrap'), footer = $('#footer'), ghost = $('#ghost');
+  const setTop = () => hero.style.setProperty('--htop', Math.min(0, innerHeight - hero.offsetHeight) + 'px');
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const y = scrollY, vh = innerHeight;
+    // hero: content moves at half speed while the white sheet slides over it; stacked layout pins it natively instead
+    if (!mqStack.matches) { if (y < vh * 1.3) heroIn.style.transform = `translateY(${(y * 0.5).toFixed(1)}px)`; }
+    else if (heroIn.style.transform) heroIn.style.transform = '';
+    // inner-image parallax: -extra -> 0 from frame entering at the bottom to leaving at the top
+    pars.forEach((f) => {
+      const r = f.getBoundingClientRect(); if (r.bottom < -200 || r.top > vh + 200) return;
+      const p = clamp((vh - r.top) / (vh + r.height));
+      f.querySelectorAll(':scope > img').forEach((img) => { const extra = img.offsetHeight - f.offsetHeight; img.style.transform = `translateY(${(-extra * (1 - p)).toFixed(1)}px)`; });
+    });
+    // pinned picture: box .66 -> 1 over the first half screen of the pin, picture 1.2 -> 1, logo 1 -> 0
+    { const r = vwrap.getBoundingClientRect();
+      if (r.bottom > -100 && r.top < vh * 1.2) {
+        const p = clamp(-r.top / (vh * 0.5));
+        vbox.style.transform = `scale(${(0.66 + 0.34 * p).toFixed(4)})`;
+        vimg.style.transform = `scale(${(1.2 - 0.2 * p).toFixed(4)})`;
+        vlogo.style.opacity = (1 - p).toFixed(3);
+      } }
+    // footer: rises slower than the page (translateY -N -> 0), ghost wordmark 0 -> .12
+    { const maxY = document.documentElement.scrollHeight - vh;
+      const start = footWrap.getBoundingClientRect().top + y - vh;
+      if (y > start - 50) {
+        const fp = clamp((y - start) / Math.max(1, maxY - start));
+        const N = mqPhone.matches ? 160 : 480;
+        footer.style.transform = fp >= 1 ? 'none' : `translateY(${(-N * (1 - fp)).toFixed(1)}px)`;
+        ghost.style.opacity = (0.12 * fp).toFixed(3);
+      } }
+  };
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', req, { passive: true });
+  addEventListener('load', () => { setTop(); doFit(); req(); });
+  setTop(); req();
+})();
+</script>
+</body>
+</html>
