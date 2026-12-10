@@ -194,9 +194,9 @@ body.over-card #cur{opacity:0}
 .plate>.hbg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .plate>.row1,.plate>.ruler,.plate>h1,.plate>.hrow{position:relative;z-index:1}
 
-.hbg.air video,.hbg.air img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hbg.air video{opacity:0;transition:opacity .5s}
-.hbg.air video.ready{opacity:1}
+.hbg.air canvas,.hbg.air img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hbg.air canvas{opacity:0;transition:opacity .5s}
+.hbg.air canvas.ready{opacity:1}
 .hbg.air .media{position:absolute;inset:0}
 .hbg.air .veil{position:absolute;inset:0;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.92) 30%,rgba(255,255,255,.6) 58%,rgba(255,255,255,.45) 100%)}
 @media (max-width:809.98px){.hbg.air .veil{background:linear-gradient(180deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.7) 60%,rgba(255,255,255,.5) 100%)}}
@@ -339,9 +339,9 @@ a.pcard{cursor:pointer}
 .cycle .w,.scycle .w,.fcycle .w{display:inline-block;white-space:nowrap}
 .cycle .c,.scycle .c,.fcycle .c{display:inline-block}
 .vimg{position:absolute;--vp:60px;left:calc(50% - (100% - var(--vp)) * .525);width:calc((100% - var(--vp)) * 1.05);height:100%;top:0;z-index:1;transform:scale(0);will-change:transform,opacity;overflow:hidden;background:#0f0f12}
-.vimg img,.vimg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vimg video{opacity:0;transition:opacity .4s}
-.vimg video.ready{opacity:1}
+.vimg img,.vimg canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vimg canvas{opacity:0;transition:opacity .4s}
+.vimg canvas.ready{opacity:1}
 .vimg .shade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
 .vtrig{position:absolute;left:0;right:0;top:100vh;height:330vh;pointer-events:none}
 @media (max-width:809.98px){.cycle{font-size:34px;letter-spacing:-1.2px}#vision .stick{padding:30px 8px}.vimg{--vp:16px}.vimg img{object-position:37.7% 50%}#vision .lbl{left:8px;right:8px}#vision .lbl.bot{bottom:84px}}
@@ -556,7 +556,7 @@ footer .base{display:flex;justify-content:space-between;margin-top:80px;color:#8
     </div>
     <div class="scrolldown" aria-hidden="true">Scroll <span class="track"><span class="bar" id="sdbar"></span></span></div>
     <div class="plate" id="plate">
-      <div class="hbg air" aria-hidden="true"><div class="media"><picture><source media="(max-aspect-ratio: 4/5)" srcset="media/hero-air-poster-9x16.jpg"><img id="heroAirStill" src="media/hero-air-poster-16x9.jpg" alt="" width="1920" height="1080"></picture><video id="heroAir" muted playsinline preload="none" data-src="media/hero-air-16x9.mp4" data-src-m="media/hero-air-9x16.mp4"></video></div><div class="veil"></div></div>
+      <div class="hbg air" aria-hidden="true"><div class="media"><picture><source media="(max-aspect-ratio: 4/5)" srcset="media/hero-air-poster-9x16.jpg"><img id="heroAirStill" src="media/hero-air-poster-16x9.jpg" alt="" width="1920" height="1080"></picture><canvas id="heroAir" data-base="media/air" data-n="64" data-blend="1"></canvas></div><div class="veil"></div></div>
       <div class="row1">
         <div class="lead">
           <p class="eyebrow small"><span class="line">Heating &amp; Air Conditioning · Milford, CT</span></p>
@@ -649,7 +649,7 @@ footer .base{display:flex;justify-content:space-between;margin-top:80px;color:#8
     <div class="cycle" id="vcycle" aria-label="Repair first. Plain answers. Fair prices. On time. Warm all winter."></div>
     <div class="vimg" id="vimg">
       <img id="vstill" src="media/cine-dusk-1280.webp" srcset="media/cine-dusk-800.webp 800w, media/cine-dusk-1280.webp 1280w, media/cine-dusk-2400.webp 2400w" sizes="100vw" loading="lazy" alt="The AirMax van parked in a driveway at dusk">
-      <video id="film" muted playsinline preload="none" aria-hidden="true" data-src="media/film-16x9.mp4" data-src-m="media/film-9x16.mp4" data-poster="media/film-poster-16x9.jpg" data-poster-m="media/film-poster-9x16.jpg"></video>
+      <canvas id="film" aria-hidden="true" data-base="media/van" data-n="80"></canvas>
       <div class="shade" id="vshade"></div>
     </div>
     <p class="lbl bot label">(Keep scrolling)</p>
@@ -1150,28 +1150,11 @@ function setReel(on) {
 
 /* =================== scroll film (vision) =================== */
 const film = $('#film'), vstill = $('#vstill');
-let filmOK = false, filmDur = 0, filmTarget = 0;
-const filmURL = portrait ? film.dataset.srcM : film.dataset.src;
-const posterURL = portrait ? film.dataset.posterM : film.dataset.poster;
-const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-function seekFilm() {
-  if (!filmOK || film.readyState < 1 || film.seeking) return;
-  if (Math.abs(film.currentTime - filmTarget) > 0.03) film.currentTime = filmTarget;
-}
-function unlock() { if (!filmOK) return; const keep = film.currentTime; const p = film.play(); if (p) p.then(() => { film.pause(); film.currentTime = keep; }).catch(() => {}); }
+let vanF = null, filmOK = false;
 function startFilm() {
-  if (RM || startFilm.done) return; startFilm.done = true;
-  const attach = (src) => {
-    film.addEventListener('loadedmetadata', () => { filmDur = film.duration || 0; filmOK = filmDur > 0; seekFilm(); }, { once: true });
-    film.addEventListener('loadeddata', () => { film.classList.add('ready'); unlock(); }, { once: true });
-    film.addEventListener('seeked', seekFilm);
-    film.preload = 'auto'; film.src = src; film.load();
-  };
-  // desktop: in-memory copy for instant seeking; iOS streams over HTTP Range
-  if (isIOS) { film.addEventListener('error', () => { filmOK = false; film.remove(); }, { once: true }); attach(filmURL); }
-  else fetch(filmURL).then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => attach(URL.createObjectURL(b))).catch(() => { film.remove(); });
+  if (startFilm.done) return; startFilm.done = true;
+  try { vanF = frameFilm(film); filmOK = true; vanF.load(); } catch (e) { filmOK = false; }
 }
-['touchstart', 'pointerdown', 'keydown'].forEach((ev) => addEventListener(ev, unlock, { capture: true, passive: true, once: true }));
 
 /* =================== menu =================== */
 const menu = $('#menu'), burger = $('#burger');
@@ -1255,19 +1238,31 @@ let lastY = scrollY, botTimer = 0, footVis = false;
 new IntersectionObserver((es) => es.forEach((e) => { footVis = e.isIntersecting; if (footVis) setBot(false); }), { threshold: 0 }).observe(foot);
 function setBot(on) { if (on === bot._on) return; bot._on = on; bot.classList.toggle('show', on); $$('a', bot).forEach((a) => a.tabIndex = on ? 0 : -1); }
 
-/* =================== first-screen variation B Moving air (scroll-linked, reversible) =================== */
-const hv = $('#heroAir'), hvStill = $('#heroAirStill');
-let hvOK = false, hvDur = 0, hvT = 0;
-function hvSeek() { if (!hvOK || hv.readyState < 1 || hv.seeking) return; if (Math.abs(hv.currentTime - hvT) > 0.03) hv.currentTime = hvT; }
-if (!RM) {
-  const url = portrait ? hv.dataset.srcM : hv.dataset.src;
-  const attach = (src) => { hv.addEventListener('loadedmetadata', () => { hvDur = hv.duration || 0; hvOK = hvDur > 0; hvSeek(); }, { once: true });
-    hv.addEventListener('loadeddata', () => hv.classList.add('ready'), { once: true }); hv.addEventListener('seeked', hvSeek); hv.preload = 'auto'; hv.src = src; hv.load(); };
-  if (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) attach(url);
-  else fetch(url).then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => attach(URL.createObjectURL(b))).catch(() => hv.remove());
-  ['touchstart', 'pointerdown', 'keydown'].forEach((ev) => addEventListener(ev, () => { if (!hvOK) return; const keep = hv.currentTime; const p = hv.play(); if (p) p.then(() => { hv.pause(); hv.currentTime = keep; }).catch(() => {}); }, { capture: true, passive: true, once: true }));
+/* =================== scroll films as canvas frame sequences (play under Reduce Motion; iPhone never paints an unplayed <video>) =================== */
+const WEBP = new Promise((res) => { const i = new Image(); i.onload = () => res(i.width === 1); i.onerror = () => res(false); i.src = 'data:image/webp;base64,UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA'; });
+function frameFilm(cv) {
+  const N = +cv.dataset.n, blend = !!cv.dataset.blend, ctx = cv.getContext('2d');
+  const F = { ok: false, t: 0, imgs: new Array(N), loaded: 0, last: '', set: '' }; cv._F = F;
+  const pick = () => (innerHeight > innerWidth ? 'm' : 'd');
+  function size() { const dpr = Math.min(2, devicePixelRatio || 1); let w = Math.round(cv.offsetWidth * dpr), h = Math.round(cv.offsetHeight * dpr); const k = Math.min(1, 2560 / Math.max(w, h, 1)); w = Math.round(w * k); h = Math.round(h * k); if (w && h && (cv.width !== w || cv.height !== h)) { cv.width = w; cv.height = h; F.last = ''; } }
+  function cover(im, a) { const cw = cv.width, ch = cv.height, s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s; ctx.globalAlpha = a; ctx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h); }
+  function near(i) { for (let d = 0; d < N; d++) { if (F.imgs[i - d]?._ok) return i - d; if (F.imgs[i + d]?._ok) return i + d; } return -1; }
+  F.draw = () => { if (!F.loaded) return; size(); const f = clamp(F.t) * (N - 1); let i = Math.floor(f), fr = f - i; const a = near(i); if (a < 0) return;
+    let b = -1; if (blend && fr > 0.02 && a === i && F.imgs[i + 1]?._ok) b = i + 1; if (!blend) { const r = near(Math.round(f)); if (r >= 0) { i = r; } }
+    const key = (blend ? a : i) + ':' + (b < 0 ? 0 : fr.toFixed(2)) + ':' + cv.width;
+    if (key === F.last) return; F.last = key; ctx.globalAlpha = 1; cover(F.imgs[blend ? a : i], 1); if (b >= 0) cover(F.imgs[b], fr); ctx.globalAlpha = 1; };
+  F.load = async () => { if (F.set) return; F.set = pick(); const ext = (await WEBP) ? 'webp' : 'jpg', base = cv.dataset.base + '-' + F.set + '/';
+    const order = [0, N - 1]; for (const st of [8, 4, 2, 1]) for (let i = 0; i < N; i += st) if (!order.includes(i)) order.push(i);
+    for (let k = 0; k < order.length; k += 6) await Promise.all(order.slice(k, k + 6).map((i) => new Promise((res) => { const im = new Image(); im.decoding = 'async'; im.src = base + String(i).padStart(3, '0') + '.' + ext;
+      const done = () => { im._ok = true; F.imgs[i] = im; F.loaded++; if (i === 0) { F.ok = true; F.draw(); cv.classList.add('ready'); } else if (F.ok) { F.last = ''; requestRender(); } res(); };
+      (im.decode ? im.decode().then(done) : new Promise((r2) => { im.onload = r2; })).catch(() => { im.onload = done; im.onerror = res; if (im.complete && im.naturalWidth) done(); }); }))); };
+  addEventListener('resize', () => { F.last = ''; requestRender(); }, { passive: true });
+  return F;
 }
-function heroFX(hp) { if (!hvOK) return; hvT = clamp(hp / 0.7) * Math.max(0, hvDur - 0.05); hvSeek(); }
+/* =================== first-screen variation B Moving air (scroll-linked, reversible) =================== */
+let heroF = null;
+try { heroF = frameFilm($('#heroAir')); heroF.load(); } catch (e) { heroF = null; }
+function heroFX(hp) { if (!heroF) return; heroF.t = clamp(hp / 0.7); heroF.draw(); }
 /* =================== the scroll-linked frame =================== */
 const els = { hero: heroSec, bar: $('#sdbar'), work: $('#work'), vision: $('#vision'), vtrig: $('#vtrig'), vimg: $('#vimg'), vshade: $('#vshade'), show: reelSec, strig: $('#strig'), sgrid: $('#sgrid'), svc: $$('#svcol li'), svcSec: $('#services'), rev: $('#reviews'), halfL: $('#halfL'), halfR: $('#halfR'), revhdr: $('#revhdr'), revcount: $('#revcount'), map: $('#mapimg'), faq: $('#faq') };
 const curves = $$('.curve');
@@ -1305,7 +1300,7 @@ function render() {
   const rv = -visR.top / vh;
   setS(els.vimg, 'transform', `scale(${kf(rv, [[3.9, 0], [4.5, 0.4], [4.55, 0.4], [4.95, 1.06]]).toFixed(4)})`);
   setS(els.vshade, 'opacity', kf(rv, [[6.0, 0], [6.45, 0.45]]).toFixed(3));
-  if (filmOK) { filmTarget = kf(rv, [[4.0, 0], [6.0, 1]]) * Math.max(0, filmDur - 0.05); seekFilm(); }
+  if (filmOK && vanF) { vanF.t = kf(rv, [[4.0, 0], [6.0, 1]]); vanF.draw(); }
 
   // 5 services: the title crossing the middle of the screen is lit
   if (svRects) { let act = -1; svRects.forEach((r, i) => { if (r.top < vh / 2 && r.bottom > vh / 2) act = i; });
