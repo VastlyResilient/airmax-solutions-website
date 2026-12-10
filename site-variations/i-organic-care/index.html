@@ -270,6 +270,50 @@ body.menu-open .burger i:nth-child(2){top:12px;transform:rotate(-45deg)}
 .dock .btn-dark{height:50px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
 body.menu-open .dock{opacity:0;visibility:hidden}
 
+
+/* ---------- ICONS: soft, rounded, 1.25px, round caps, black in cream/peach circles ---------- */
+.ic{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--cream);color:#000;vertical-align:middle;font-style:normal}
+.ic.pe{background:var(--peach)}
+.ic{box-shadow:inset 0 0 0 1px rgba(60,40,20,.07)}
+.ic svg{width:24px;height:24px;overflow:visible;display:block}
+/* stroke is set per drawn size so every icon renders at 1.25px (non-scaling-stroke would break the pathLength draw-on) */
+.ic svg *{fill:none;stroke:currentColor;stroke-width:var(--sw,1.25);stroke-linecap:round;stroke-linejoin:round}
+.ic svg .fillable{fill:currentColor;fill-opacity:0}
+.ic svg path{stroke-dasharray:1 1.02;stroke-dashoffset:1.01;opacity:0;transition:stroke-dashoffset .75s var(--ease) var(--d,0s),opacity .1s linear var(--d,0s)}
+.ic.on svg path{stroke-dashoffset:0;opacity:1}
+.ic.sm{width:32px;height:32px}.ic.sm svg{width:18px;height:18px;--sw:1.667}
+.ic.xl{position:absolute;left:28px;bottom:28px;z-index:2;width:132px;height:132px}.ic.xl svg{width:62px;height:62px;--sw:.484}
+.fcard .ic.ico{width:59px;height:59px;margin-bottom:20px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.fcard .ic.ico svg{width:28px;height:28px;--sw:1.071}
+.rh-t{display:flex;align-items:center;gap:16px}
+.rh-t .ic{width:56px;height:56px}.rh-t .ic svg{width:28px;height:28px;--sw:1.071}
+.aw-ic{display:grid;margin-bottom:16px}
+.svc-list a{grid-template-columns:auto 1fr auto!important}
+.svc-list .ic{grid-row:1/span 2;align-self:center;width:42px;height:42px;background:var(--peach)}
+.svc-list .ic svg{width:22px;height:22px;--sw:1.364}
+.svc-list b,.svc-list span{grid-column:2!important}
+.svc-list .arrow{grid-column:3!important}
+.svc-r{position:relative}
+.rev-rate{display:flex;justify-content:center;gap:28px;flex-wrap:wrap}
+.rev-rate span{display:inline-flex;align-items:center;gap:10px}
+.rev-rate .ic{background:var(--cream)}.rev-rate .ic.pe{background:var(--peach)}
+.ic{box-shadow:inset 0 0 0 1px rgba(60,40,20,.07)}
+.vtop{display:flex;justify-content:space-between;align-items:center}
+.faq .q{display:inline-flex;align-items:center;gap:14px}
+.faq .ic{background:var(--peach);width:40px;height:40px}.faq .ic svg{width:22px;height:22px;--sw:1.364}
+.hello-ics{display:flex;justify-content:center;gap:10px;margin-bottom:26px}
+.hello-ics .ic{background:var(--peach)}
+.f-cols h4{display:flex;align-items:center;gap:10px}
+html.rm .ic svg path{stroke-dashoffset:0!important;opacity:1!important;transition:none!important}
+@media (max-width:809.98px){
+  .svc-list .ic{width:36px;height:36px}.svc-list .ic svg{width:20px;height:20px;--sw:1.5}
+  .svc-list a{gap:2px 12px}
+  .ic.xl{left:16px;bottom:16px;width:88px;height:88px}.ic.xl svg{width:42px;height:42px;--sw:.714}
+  .rh-t .ic{width:44px;height:44px}.rh-t .ic svg{width:24px;height:24px;--sw:1.25}
+  .rev-rate{flex-direction:column;align-items:center;gap:10px;font-size:14px}
+  .faq .q{gap:12px}
+}
+
 /* ---------- reduce motion: same effects, shorter ---------- */
 html.rm [data-appear],html.rm .acard,html.rm .oval,html.rm .fcard{transition-duration:.25s!important;transition-delay:0s!important}
 html.rm .rcard{transition-duration:.35s}
@@ -460,10 +504,10 @@ html.rm .rcard{transition-duration:.35s}
     <svg class="arc" viewBox="0 0 404 418" fill="none" stroke="#000" stroke-width="1"><path d="M1 22C120-6 300 20 372 150c44 80 30 190-40 266"/></svg>
     <div class="oval-box">
       <div class="oval"><div class="cut"><img src="../shared/media/cine-mech.webp" alt="Copper pipework and valves in a tidy basement" width="2400" height="1350"></div></div>
-      <div class="fcard fA"><div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#000" stroke-width="1.4"><circle cx="14" cy="14" r="8"/><path d="M20 20l7 7"/></svg></div><h3>The real problem first</h3><p>We look, test and find what is actually wrong before anyone talks about a new system.</p></div>
-      <div class="fcard fB"><div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#000" stroke-width="1.4"><path d="M5 15l11-9 11 9"/><path d="M8 13v13h16V13"/><path d="M13 26v-7h6v7"/></svg></div><h3>Family owned</h3><p>A Milford family company run by Victor Rios Jr., looking after homes and businesses.</p></div>
-      <div class="fcard fC"><div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#000" stroke-width="1.4"><path d="M16 27s-10-6-10-13a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 7-10 13-10 13z"/></svg></div><h3>No pressure, ever</h3><p>You hear what it needs and what it doesn't. Then you decide, in your own time.</p></div>
-      <div class="fcard fD"><div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#000" stroke-width="1.4"><path d="M5 7h17v11H12l-5 4v-4H5z"/><path d="M22 12h5v10h-2v4l-4-4h-7v-4"/></svg></div><h3>Hablamos español</h3><p>Call and book in Spanish or English, whichever feels easier.</p></div>
+      <div class="fcard fA"><i class="ic pe ico" data-ic="search"></i><h3>The real problem first</h3><p>We look, test and find what is actually wrong before anyone talks about a new system.</p></div>
+      <div class="fcard fB"><i class="ic pe ico" data-ic="house"></i><h3>Family owned</h3><p>A Milford family company run by Victor Rios Jr., looking after homes and businesses.</p></div>
+      <div class="fcard fC"><i class="ic pe ico" data-ic="heart"></i><h3>No pressure, ever</h3><p>You hear what it needs and what it doesn't. Then you decide, in your own time.</p></div>
+      <div class="fcard fD"><i class="ic pe ico" data-ic="speech"></i><h3>Hablamos español</h3><p>Call and book in Spanish or English, whichever feels easier.</p></div>
     </div>
   </div>
 </section>
@@ -476,7 +520,7 @@ html.rm .rcard{transition-duration:.35s}
   <div class="split">
     <div class="half-img"><div class="px" data-px="50"><div class="px-inner" style="background-image:url(../shared/media/cine-living.webp);background-position:62% 50%"></div></div></div>
     <div class="half-txt">
-      <div class="row-head"><div><p class="h2-sans">At home</p><p class="h2-serif">quiet comfort</p></div>
+      <div class="row-head"><div class="rh-t"><i class="ic" data-ic="house"></i><div><p class="h2-sans">At home</p><p class="h2-serif">quiet comfort</p></div></div>
         <div class="arrows"><button class="circ" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 6l-6 6 6 6"/></svg></button><button class="circ" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
       <div class="track-wrap"><div class="track">
         <article class="pcard-w"><div class="ph"><img src="../shared/media/heat-pump-stand.webp" alt="A heat pump outdoor unit on a raised stand beside a white brick house" width="1800" height="1350"></div><h4>Heat pump on a raised stand</h4><p>Heats and cools the house from one outdoor unit.</p></article>
@@ -490,7 +534,7 @@ html.rm .rcard{transition-duration:.35s}
   <div class="split">
     <div class="half-img"><div class="px" data-px="50"><div class="px-inner" style="background-image:url(../shared/media/cine-rooftop.webp);background-position:70% 50%"></div></div></div>
     <div class="half-txt">
-      <div class="row-head"><div><p class="h2-sans">At work</p><p class="h2-serif">shops &amp; restaurants</p></div>
+      <div class="row-head"><div class="rh-t"><i class="ic" data-ic="building"></i><div><p class="h2-sans">At work</p><p class="h2-serif">shops &amp; restaurants</p></div></div>
         <div class="arrows"><button class="circ" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 6l-6 6 6 6"/></svg></button><button class="circ" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
       <div class="track-wrap"><div class="track">
         <article class="pcard-w"><div class="ph"><img src="../shared/media/patio-duct.webp" alt="Spiral metal duct under a timber pergola over a restaurant bar patio" width="1800" height="1350"></div><h4>Restaurant patio duct</h4><p>Spiral duct run under a timber pergola.</p></article>
@@ -509,7 +553,7 @@ html.rm .rcard{transition-duration:.35s}
     <div class="aw-top" id="awTop">
       <h2 class="h1-big">Calm</h2>
       <h2 class="h1-big">Comfort</h2>
-      <p class="aw-right">Most calls start with a worry: a strange noise, a room that won't warm up, a quote for a new system that feels too big. We start by listening, then find what is really going on.</p>
+      <p class="aw-right"><i class="ic aw-ic" data-ic="thermostat"></i>Most calls start with a worry: a strange noise, a room that won't warm up, a quote for a new system that feels too big. We start by listening, then find what is really going on.</p>
       <p class="aw-lead" data-appear>A home should feel easy to live in, in every season.</p>
     </div>
     <div class="aw-revel" data-appear>
@@ -529,15 +573,15 @@ html.rm .rcard{transition-duration:.35s}
     <h2 class="h2-sans" data-appear style="--ay:50px">Services</h2>
     <p class="lead">Heating and cooling for homes and businesses, from a single repair to a whole new system.</p>
     <ul class="svc-list">
-      <li><a href="https://vastlyresilient.github.io/airmax-solutions-website/services/ac-repair/"><b>Air conditioning repair</b><span>Leaks found, sealed and tested, older systems included.</span><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></li>
-      <li><a href="https://vastlyresilient.github.io/airmax-solutions-website/services/heating-repair-and-tune-ups/"><b>Heating repair and tune-ups</b><span>Furnaces and oil burners cleaned, checked, ready for the cold.</span><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></li>
-      <li><a href="https://vastlyresilient.github.io/airmax-solutions-website/services/heat-pumps-and-mini-splits/"><b>Heat pumps and mini-splits</b><span>Warm and cool one room, or the whole house.</span><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></li>
-      <li><a href="https://vastlyresilient.github.io/airmax-solutions-website/services/new-systems-and-replacements/"><b>New systems and replacements</b><span>Central air, gas heat and ductwork, installed cleanly.</span><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></li>
-      <li><a href="https://vastlyresilient.github.io/airmax-solutions-website/services/water-heaters/"><b>Water heaters</b><span>Heat-pump water heaters that use less electricity.</span><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></li>
-      <li><a href="https://vastlyresilient.github.io/airmax-solutions-website/services/commercial-heating-and-cooling/"><b>Commercial heating and cooling</b><span>Rooftop units and ductwork for shops, restaurants and offices.</span><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></li>
+      <li><a href="https://vastlyresilient.github.io/airmax-solutions-website/services/ac-repair/"><i class="ic" data-ic="snow"></i><b>Air conditioning repair</b><span>Leaks found, sealed and tested, older systems included.</span><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></li>
+      <li><a href="https://vastlyresilient.github.io/airmax-solutions-website/services/heating-repair-and-tune-ups/"><i class="ic" data-ic="flame"></i><b>Heating repair and tune-ups</b><span>Furnaces and oil burners cleaned, checked, ready for the cold.</span><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></li>
+      <li><a href="https://vastlyresilient.github.io/airmax-solutions-website/services/heat-pumps-and-mini-splits/"><i class="ic" data-ic="heatpump"></i><b>Heat pumps and mini-splits</b><span>Warm and cool one room, or the whole house.</span><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></li>
+      <li><a href="https://vastlyresilient.github.io/airmax-solutions-website/services/new-systems-and-replacements/"><i class="ic" data-ic="airflow"></i><b>New systems and replacements</b><span>Central air, gas heat and ductwork, installed cleanly.</span><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></li>
+      <li><a href="https://vastlyresilient.github.io/airmax-solutions-website/services/water-heaters/"><i class="ic" data-ic="tank"></i><b>Water heaters</b><span>Heat-pump water heaters that use less electricity.</span><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></li>
+      <li><a href="https://vastlyresilient.github.io/airmax-solutions-website/services/commercial-heating-and-cooling/"><i class="ic" data-ic="rooftop"></i><b>Commercial heating and cooling</b><span>Rooftop units and ductwork for shops, restaurants and offices.</span><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></li>
     </ul>
   </div>
-  <div class="svc-r" role="img" aria-label="A red oil furnace with new flue pipe in a basement, one of our jobs"><div class="px" data-px="50"><div class="px-inner"></div></div></div>
+  <div class="svc-r" role="img" aria-label="A red oil furnace with new flue pipe in a basement, one of our jobs"><div class="px" data-px="50"><div class="px-inner"></div></div><i class="ic xl" data-ic="flame"></i></div>
 </section>
 
 <section class="rev" id="reviews">
@@ -545,7 +589,7 @@ html.rm .rcard{transition-duration:.35s}
     <h2 class="h2-sans">Reviews</h2>
     <p class="h2-serif">stories of relief</p>
   </div>
-  <p class="rev-rate">4.9 on Google from 47 reviews · A+ rating with the BBB</p>
+  <div class="rev-rate"><span><i class="ic sm" data-ic="star"></i>4.9 on Google from 47 reviews</span><span><i class="ic sm pe" data-ic="badge"></i>A+ rating with the BBB</span></div>
   <div class="rev-stage">
     <svg class="rev-wire rw-d" viewBox="0 0 1440 620" preserveAspectRatio="none" fill="none" stroke="#000" stroke-width="1"><ellipse cx="547" cy="310" rx="190" ry="272" vector-effect="non-scaling-stroke"/><path d="M-20 360C160 280 360 400 547 330S960 480 1460 410" vector-effect="non-scaling-stroke"/></svg>
     <svg class="rev-wire rw-p" viewBox="0 0 393 420" fill="none" stroke="#000" stroke-width="1"><ellipse cx="196" cy="210" rx="112" ry="170"/><path d="M-10 230C70 190 130 260 196 220S320 170 403 205"/></svg>
@@ -567,15 +611,15 @@ html.rm .rcard{transition-duration:.35s}
   </div>
   <div class="vi-row">
     <div class="vi-col"><a class="vcard" href="tel:+12036751656" data-appear>
-      <p class="lbl">First</p><p class="big">You reach us</p><p class="desc">Call (203) 675-1656 or book online. Monday to Friday, 8:00 AM to 4:30 PM.</p>
+      <div class="vtop"><p class="lbl">First</p><i class="ic pe" data-ic="phone"></i></div><p class="big">You reach us</p><p class="desc">Call (203) 675-1656 or book online. Monday to Friday, 8:00 AM to 4:30 PM.</p>
       <ul><li>- Spanish or English</li><li>- Homes and businesses</li></ul>
       <span class="go"><svg class="a" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M7 17L17 7M9 7h8v8"/></svg><svg class="b" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></div>
     <div class="vi-col"><a class="vcard" href="https://vastlyresilient.github.io/airmax-solutions-website/book/" data-appear style="--ad:.2s">
-      <p class="lbl">Then</p><p class="big">We find the cause</p><p class="desc">We look, test and explain what is really going on before anything else happens.</p>
+      <div class="vtop"><p class="lbl">Then</p><i class="ic pe" data-ic="gauge"></i></div><p class="big">We find the cause</p><p class="desc">We look, test and explain what is really going on before anything else happens.</p>
       <ul><li>- Plain words</li><li>- No guesswork</li></ul>
       <span class="go"><svg class="a" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M7 17L17 7M9 7h8v8"/></svg><svg class="b" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></div>
     <div class="vi-col"><a class="vcard" href="https://vastlyresilient.github.io/airmax-solutions-website/book/" data-appear>
-      <p class="lbl">Last</p><p class="big">You decide</p><p class="desc">Repair or replace, you choose with the full picture in front of you, and no pressure.</p>
+      <div class="vtop"><p class="lbl">Last</p><i class="ic pe" data-ic="calendar"></i></div><p class="big">You decide</p><p class="desc">Repair or replace, you choose with the full picture in front of you, and no pressure.</p>
       <ul><li>- Repairs first</li><li>- Clean, careful work</li></ul>
       <span class="go"><svg class="a" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M7 17L17 7M9 7h8v8"/></svg><svg class="b" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></div>
   </div>
@@ -597,15 +641,16 @@ html.rm .rcard{transition-duration:.35s}
 <section class="faq" id="questions">
   <div class="faq-l" data-appear style="--ay:50px"><p class="h2-serif">good to know</p><h2 class="h2-sans">Questions</h2></div>
   <div class="faq-list">
-    <details open><summary>Will you try to repair it first?<span class="pl"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v12M2 8h12"/></svg></span></summary><p>Yes. If a system can be repaired safely, that is where we start, and we explain the choice before any work.</p></details>
-    <details><summary>Do you work for businesses too?<span class="pl"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v12M2 8h12"/></svg></span></summary><p>Yes. Rooftop units and ductwork for shops, restaurants and offices, as well as homes.</p></details>
-    <details><summary>¿Hablan español?<span class="pl"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v12M2 8h12"/></svg></span></summary><p>Sí. You can call and book in Spanish or English.</p></details>
-    <details><summary>When can I reach you?<span class="pl"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v12M2 8h12"/></svg></span></summary><p>Monday to Friday, 8:00 AM to 4:30 PM, on (203) 675-1656. You can book online at any time.</p></details>
+    <details open><summary><span class="q"><i class="ic sm" data-ic="wrench"></i>Will you try to repair it first?</span><span class="pl"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v12M2 8h12"/></svg></span></summary><p>Yes. If a system can be repaired safely, that is where we start, and we explain the choice before any work.</p></details>
+    <details><summary><span class="q"><i class="ic sm" data-ic="building"></i>Do you work for businesses too?</span><span class="pl"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v12M2 8h12"/></svg></span></summary><p>Yes. Rooftop units and ductwork for shops, restaurants and offices, as well as homes.</p></details>
+    <details><summary><span class="q"><i class="ic sm" data-ic="speech"></i>¿Hablan español?</span><span class="pl"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v12M2 8h12"/></svg></span></summary><p>Sí. You can call and book in Spanish or English.</p></details>
+    <details><summary><span class="q"><i class="ic sm" data-ic="clock"></i>When can I reach you?</span><span class="pl"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v12M2 8h12"/></svg></span></summary><p>Monday to Friday, 8:00 AM to 4:30 PM, on (203) 675-1656. You can book online at any time.</p></details>
   </div>
 </section>
 
 <section class="hello" id="hello">
   <div data-appear style="--ay:50px">
+    <div class="hello-ics"><i class="ic pe" data-ic="phone"></i><i class="ic pe" data-ic="calendar"></i><i class="ic pe" data-ic="speech"></i></div>
     <h2 class="h2-sans">Call or book</h2>
     <p class="h2-serif">whenever you're ready</p>
     <p class="l">Monday to Friday, 8:00 AM to 4:30 PM. In Spanish or English.</p>
@@ -616,10 +661,10 @@ html.rm .rcard{transition-duration:.35s}
 
 <footer class="foot">
   <div class="f-cols">
-    <div><h4>AirMax Solutions</h4><ul><li>Milford, Connecticut</li><li><a href="tel:+12036751656">(203) 675-1656</a></li><li><a href="mailto:info@airmax-solutions.com">info@airmax-solutions.com</a></li></ul></div>
+    <div><h4><i class="ic sm" data-ic="pin"></i>AirMax Solutions</h4><ul><li>Milford, Connecticut</li><li><a href="tel:+12036751656">(203) 675-1656</a></li><li><a href="mailto:info@airmax-solutions.com">info@airmax-solutions.com</a></li></ul></div>
     <div><h4>Pages</h4><ul><li><a href="#services">Services</a></li><li><a href="https://vastlyresilient.github.io/airmax-solutions-website/gallery/">Work</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#about">About</a></li><li><a href="https://vastlyresilient.github.io/airmax-solutions-website/book/">Book online</a></li></ul></div>
-    <div><h4>Hours</h4><ul><li>Monday to Friday</li><li>8:00 AM – 4:30 PM</li><li class="muted">Saturday and Sunday closed</li></ul></div>
-    <div><h4>Family owned</h4><ul><li>Homes and businesses</li><li>Hablamos español</li><li class="muted">4.9 on Google from 47 reviews · A+ BBB rating</li></ul></div>
+    <div><h4><i class="ic sm" data-ic="clock"></i>Hours</h4><ul><li>Monday to Friday</li><li>8:00 AM – 4:30 PM</li><li class="muted">Saturday and Sunday closed</li></ul></div>
+    <div><h4><i class="ic sm" data-ic="house"></i>Family owned</h4><ul><li>Homes and businesses</li><li>Hablamos español</li><li class="muted">4.9 on Google from 47 reviews · A+ BBB rating</li></ul></div>
   </div>
   <p class="wordmark" id="footWord" aria-hidden="true"><span>A</span><span>I</span><span>R</span><span>M</span><span>A</span><span>X</span></p>
   <div class="f-credit"><span>© 2026 AirMax Solutions Heating and Air Conditioning LLC</span><span>Milford, Connecticut</span></div>
@@ -736,6 +781,89 @@ html.rm .rcard{transition-duration:.35s}
   addEventListener('resize', place);
   show(true);
 
+  /* ---- ICONS: own inline SVG on a 24 grid, 1.25px round strokes. Draw-on when scrolled into view (resets when it
+     leaves below, like the reference's reveals), then one short gesture, then still. Hover/tap replays the gesture. ---- */
+  const C = (cx, cy, r) => `M${cx} ${cy - r}a${r} ${r} 0 1 1 0 ${2 * r}a${r} ${r} 0 1 1 0 ${-2 * r}z`;
+  const Rr = (x, y, w, h, r) => `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${-(w - 2 * r)}a${r} ${r} 0 0 1 ${-r} ${-r}v${-(h - 2 * r)}a${r} ${r} 0 0 1 ${r} ${-r}z`;
+  const P = (d, cls = '') => `<path d="${d}"${cls ? ` class="${cls}"` : ''}/>`;
+  const G = (cls, ox, oy, inner, extra = '') => `<g class="${cls}" style="transform-box:view-box;transform-origin:${ox}px ${oy}px${extra}">${inner}</g>`;
+  const arm = 'M12 12V3.6M9.9 5.3 12 7.4l2.1-2.1';
+  const fan = (cx, cy, r) => P(C(cx, cy, r)) + P(`M${cx} ${cy - r + .9}V${cy + r - .9}M${cx - r + .9} ${cy}H${cx + r - .9}`);
+  const ICONS = {
+    snow: [G('g-spin', 12, 12, [0, 60, 120, 180, 240, 300].map(a => `<g transform="rotate(${a} 12 12)">${P(arm)}</g>`).join('')), 'spin'],
+    flame: [G('g-flame', 12, 21, P('M12 21c-3.6 0-6-2.4-6-5.6 0-3.4 2.6-5.2 3.6-8.4 1.6 1.2 2.4 2.8 2.4 4.4 1-.8 1.6-2 1.8-3.4 2.2 1.8 4.2 4.4 4.2 7.4 0 3.2-2.4 5.6-6 5.6z') + P('M12 21c-1.5 0-2.6-1-2.6-2.5 0-1.6 1.4-2.4 2.6-3.8 1.2 1.4 2.6 2.2 2.6 3.8 0 1.5-1.1 2.5-2.6 2.5z')), 'flicker'],
+    heatpump: [P(Rr(3, 8.5, 18, 11.5, 2)) + G('g-fan', 9.5, 14.25, fan(9.5, 14.25, 3.6)) + P('M15.8 11.8h2.6M15.8 14.25h2.6M15.8 16.7h2.6') + G('g-arrow', 12, 4.5, P('M7 4.5h10M9 2.6 7 4.5l2 1.9M15 2.6l2 1.9-2 1.9')), 'fan'],
+    airflow: [G('g-slide', 12, 12, P('M3 8h9.6a2.6 2.6 0 1 0-2.6-2.6') + P('M3 12h15.2a2.8 2.8 0 1 1-2.8 2.8') + P('M3 16h7.5')), 'slide'],
+    tank: [P(Rr(7, 3, 10, 18, 3)) + P('M7 7.5h10M7 13h10') + G('g-light', 12, 18.6, P('M12 19.2c-.9 0-1.5-.6-1.5-1.4 0-.9.8-1.3 1.5-2.2.7.9 1.5 1.3 1.5 2.2 0 .8-.6 1.4-1.5 1.4z')), 'light'],
+    rooftop: [P('M2 20.5h20') + P(Rr(4, 8.5, 16, 8.5, 1.6)) + G('g-fan', 9, 12.75, fan(9, 12.75, 2.5)) + P('M14 10.9h3.6M14 12.75h3.6M14 14.6h3.6M6.5 17v3.5M17.5 17v3.5'), 'fan'],
+    thermostat: [P(C(12, 12, 8.6)) + P('M6.5 15.2l1-.6M5.9 11h1.2M7.6 6.9l.8.8M12 5v1.2M16.4 6.9l-.8.8') + G('g-needle', 12, 12, P('M12 12l3.4-3.4')) + P(C(12, 12, .9)), 'sweep'],
+    gauge: [P('M4.5 16.5a7.5 7.5 0 1 1 15 0') + P('M4 19.5h16') + P('M6.8 11.2l1 .7M12 8.9v1.2M17.2 11.2l-1 .7') + G('g-needle', 12, 16.5, P('M12 16.5l3.2-4.2')), 'tick'],
+    wrench: [G('g-all', 12, 12, P('M14.7 4.3a4.2 4.2 0 0 0-5 5.6L4.2 15.4a2.1 2.1 0 0 0 3 3l5.5-5.5a4.2 4.2 0 0 0 5.6-5l-2.6 2.6-2.4-.6-.6-2.4z')), 'wrench'],
+    phone: [G('g-ring', 11, 12, P('M6.5 3.5h2.6l1.4 3.8-1.9 1.3a10.5 10.5 0 0 0 4.8 4.8l1.3-1.9 3.8 1.4v2.6a1.8 1.8 0 0 1-1.9 1.8A14.3 14.3 0 0 1 4.7 5.4a1.8 1.8 0 0 1 1.8-1.9z')) + G('g-waves', 15, 9, P('M15 3.8a5.4 5.4 0 0 1 5.2 5.2M15 6.6a2.6 2.6 0 0 1 2.4 2.4')), 'ring'],
+    calendar: [P(Rr(3.5, 5, 17, 15.5, 2.5)) + P('M3.5 9.5h17M8 3v3.6M16 3v3.6') + G('g-page', 12, 9.5, P('M8.6 14.8l2.2 2.1 4.6-4.6')), 'flip'],
+    house: [G('g-roof', 12, 4, P('M3.8 11.2 12 4l8.2 7.2')) + P('M6 9.6V20h12V9.6') + P('M10 20v-5h4v5'), 'settle'],
+    building: [P(Rr(5, 3.5, 14, 17, 1.6)) + G('g-win', 12, 12, P('M8.6 7.5h2M13.4 7.5h2M8.6 11h2M13.4 11h2M8.6 14.5h2M13.4 14.5h2')) + P('M11 20.5v-2.8h2v2.8'), 'lights'],
+    speech: [G('g-all', 12, 12, P('M5 4.5h14a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-8l-4 3.5V17H5a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2z') + P('M10.2 8.3H7.6v5.2h2.6M7.6 10.9h2.2') + P('M16.2 8.9c-.3-.4-.8-.6-1.4-.6-.9 0-1.5.5-1.5 1.2 0 1.6 3.1 1 3.1 2.7 0 .7-.7 1.3-1.6 1.3-.7 0-1.3-.3-1.7-.8')), 'pop'],
+    star: [G('g-all', 12, 12, P('M12 3.6l2.5 5.2 5.6.7-4.1 3.9 1 5.6L12 16.3 7 19l1-5.6-4.1-3.9 5.6-.7z', 'fillable')), 'fill'],
+    badge: [G('g-all', 12, 12, P(C(12, 9.8, 6.4)) + P('M9 15.4 8 21l4-1.9 4 1.9-1-5.6') + P('M8.4 12.4l1.9-5.2 1.9 5.2M9.1 10.6h2.4') + P('M14.6 8.4v3M13.1 9.9h3')), 'pop'],
+    clock: [P(C(12, 12, 8.6)) + G('g-hour', 12, 12, P('M12 12V8.2'), ';transform:rotate(240deg)') + G('g-min', 12, 12, P('M12 12V5.6')) + P(C(12, 12, .5)), 'clock'],
+    pin: [G('g-all', 12, 21, P('M12 21s-6-5.6-6-10.5a6 6 0 0 1 12 0C18 15.4 12 21 12 21z') + P(C(12, 10.5, 2.2))), 'drop'],
+    search: [G('g-all', 10.5, 10.5, P(C(10.5, 10.5, 6)) + P('M15 15l5 5')), 'wobble'],
+    heart: [G('g-all', 12, 13, P('M12 19.5s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.2c0 5.4-7.5 10-7.5 10z')), 'beat'],
+  };
+  const E = 'cubic-bezier(.44,0,.56,1)';
+  const GEST = {
+    spin: s => [[s.querySelector('.g-spin'), [{ transform: 'rotate(0deg)' }, { transform: 'rotate(60deg)' }], 900]],
+    flicker: s => [[s.querySelector('.g-flame'), [{ transform: 'scale(1,1)' }, { transform: 'scale(.94,.86)' }, { transform: 'scale(1.03,1.06)' }, { transform: 'scale(.96,.9)' }, { transform: 'scale(1.02,1.04)' }, { transform: 'scale(1,1)' }], 1000]],
+    fan: s => [[s.querySelector('.g-fan'), [{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], 1100, 'cubic-bezier(.5,0,.3,1)']],
+    slide: s => [...s.querySelectorAll('.g-slide path')].map((p, i) => [p, [{ transform: 'translateX(-3px)', opacity: .25 }, { transform: 'none', opacity: 1 }], 700, E, i * 120]),
+    light: s => [[s.querySelector('.g-light'), [{ transform: 'scale(0)', opacity: 0 }, { transform: 'scale(1.25)', opacity: 1, offset: .6 }, { transform: 'scale(1)', opacity: 1 }], 700]],
+    sweep: s => [[s.querySelector('.g-needle'), [{ transform: 'rotate(-110deg)' }, { transform: 'rotate(10deg)', offset: .7 }, { transform: 'rotate(0deg)' }], 1100]],
+    tick: s => [[s.querySelector('.g-needle'), [{ transform: 'rotate(-60deg)' }, { transform: 'rotate(-30deg)', offset: .35 }, { transform: 'rotate(8deg)', offset: .7 }, { transform: 'rotate(0deg)' }], 900, 'steps(1,end)'.replace('steps(1,end)', E)]],
+    wrench: s => [[s.querySelector('.g-all'), [{ transform: 'rotate(0deg)' }, { transform: 'rotate(-22deg)' }, { transform: 'rotate(6deg)' }, { transform: 'rotate(0deg)' }], 800]],
+    ring: s => [[s.querySelector('.g-ring'), [0, -11, 11, -9, 9, -5, 0].map(a => ({ transform: `rotate(${a}deg)` })), 700, 'linear'], [s.querySelector('.g-waves'), [{ opacity: 0 }, { opacity: 1 }, { opacity: .2 }, { opacity: 1 }], 700, 'linear']],
+    flip: s => [[s.querySelector('.g-page'), [{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)', offset: .45 }, { transform: 'scaleY(1)' }], 700]],
+    settle: s => [[s.querySelector('.g-roof'), [{ transform: 'translateY(-2.5px)' }, { transform: 'translateY(.4px)', offset: .7 }, { transform: 'none' }], 650]],
+    lights: s => [...s.querySelectorAll('.g-win path')].map((p, i) => [p, [{ opacity: .15 }, { opacity: 1 }], 500, E, i * 90]),
+    pop: s => [[s.querySelector('.g-all'), [{ transform: 'scale(.86)' }, { transform: 'scale(1.08)', offset: .6 }, { transform: 'scale(1)' }], 650]],
+    fill: s => { const p = s.querySelector('.fillable'); return [[p, [{ fillOpacity: 0 }, { fillOpacity: 1 }], 600, E, 0, 'forwards'], [s.querySelector('.g-all'), [{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }], 600]]; },
+    clock: s => [[s.querySelector('.g-hour'), [{ transform: 'rotate(120deg)' }, { transform: 'rotate(240deg)' }], 1100], [s.querySelector('.g-min'), [{ transform: 'rotate(0deg)' }, { transform: 'rotate(720deg)' }], 1100]],
+    drop: s => [[s.querySelector('.g-all'), [{ transform: 'translateY(-7px)' }, { transform: 'translateY(0)', offset: .45 }, { transform: 'translateY(-2px)', offset: .7 }, { transform: 'translateY(0)' }], 900, 'ease-in']],
+    wobble: s => [[s.querySelector('.g-all'), [{ transform: 'rotate(0deg)' }, { transform: 'rotate(-14deg)' }, { transform: 'rotate(8deg)' }, { transform: 'rotate(0deg)' }], 800]],
+    beat: s => [[s.querySelector('.g-all'), [{ transform: 'scale(1)' }, { transform: 'scale(1.14)' }, { transform: 'scale(1)' }, { transform: 'scale(1.09)' }, { transform: 'scale(1)' }], 900]],
+  };
+  const icons = [...document.querySelectorAll('.ic[data-ic]')].map(el => {
+    const [svg, g] = ICONS[el.dataset.ic];
+    el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${svg}</svg>`;
+    el.querySelectorAll('path').forEach(p => p.setAttribute('pathLength', '1'));
+    return { el, svg: el.firstElementChild, g, on: false, t: 0, anims: [] };
+  });
+  function gesture(ic) {
+    if (rm) return;
+    ic.anims.forEach(a => a.cancel());
+    ic.anims = GEST[ic.g](ic.svg).filter(x => x[0]).map(([t, k, d, e = E, delay = 0, fill = 'none']) => t.animate(k, { duration: d, easing: e, delay, fill, iterations: 1 }));
+  }
+  function iconsFrame(vh) {
+    let n = 0;
+    for (const ic of icons) {
+      const r = ic.el.getBoundingClientRect();
+      if (!ic.on && r.top < vh * 0.92 && r.bottom > 0 && r.width > 0) {
+        ic.on = true; const d = rm ? 0 : Math.min(n++, 6) * 0.09;
+        ic.el.style.setProperty('--d', d + 's'); ic.el.classList.add('on');
+        clearTimeout(ic.t); ic.t = setTimeout(() => gesture(ic), (d + 0.75) * 1000);
+      } else if (ic.on && r.top > vh) {
+        ic.on = false; ic.el.classList.remove('on'); clearTimeout(ic.t); ic.anims.forEach(a => a.cancel()); ic.anims = [];
+      }
+    }
+  }
+  /* replay: hover on desktop, tap on phones (the row or card the icon belongs to) */
+  for (const ic of icons) {
+    const host = ic.el.closest('a, details, .fcard, .vcard, .rh-t, .rev-rate span, h4, .svc-r, .aw-right, .hello-ics') || ic.el;
+    const host2 = host.classList.contains('hello-ics') ? ic.el : host;
+    host2.addEventListener('mouseenter', () => { if (ic.on && matchMedia('(hover:hover)').matches) gesture(ic); });
+    host2.addEventListener('touchstart', () => { if (ic.on) gesture(ic); }, { passive: true });
+  }
+
   /* SCROLL ENGINE: runs only while scrolling or settling, idle at rest */
   const hero = document.getElementById('hero');
   const values = document.getElementById('values');
@@ -776,6 +904,8 @@ html.rm .rcard{transition-duration:.35s}
       footDone = true; const k = rm ? .35 : 1;
       [...footWord.children].forEach((s, i) => s.animate([{ opacity: .001, transform: 'translateY(120px)' }, { opacity: 1, transform: 'none' }], { duration: 600 * k, delay: i * 75 * k, easing: 'cubic-bezier(.44,0,.56,1)', fill: 'forwards' }));
     }
+    // 8) icons: draw-on + one gesture
+    iconsFrame(vh);
     // 7) reachable Call + Book once the hero's own pair has scrolled away
     dock.classList.toggle('show', y > hero.offsetHeight * 0.75);
   }
