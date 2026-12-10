@@ -1,0 +1,29 @@
+{
+ "film16": true,
+ "film9": true,
+ "poster16": true,
+ "poster9": true,
+ "hot": {
+  "roof": {
+   "mp4": true,
+   "rev": false,
+   "jpg": true
+  },
+  "door": {
+   "mp4": true,
+   "rev": false,
+   "jpg": true
+  },
+  "logo": {
+   "mp4": true,
+   "rev": false,
+   "jpg": true
+  },
+  "wheel": {
+   "mp4": true,
+   "rev": false,
+   "jpg": true
+  }
+ },
+ "scanned": "2026-12-10T05:40:29.842Z"
+}
