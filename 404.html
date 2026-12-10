@@ -8,10 +8,8 @@
 <meta name="robots" content="noindex">
 <!--SEO-->
 <link rel="icon" type="image/png" href="media/favicon.png">
-<link rel="preload" href="assets/fonts/tasa-orbiter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/geist-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/pages.css">
 <script>document.documentElement.className='js'</script>
 <link rel="preconnect" href="https://airmax-solutions-assistant-production.up.railway.app" crossorigin>
 </head>
@@ -19,60 +17,96 @@
 <!-- Written by build.py from content.json. Edit the words there, not here. -->
 
 <!--HEADER-->
-<header class="site-header">
-  <div class="bar">
-    <a class="logo" href="./" aria-label="AirMax Solutions, home"><img class="n" src="media/logo-navy-small.png" width="180" height="141" alt="AirMax Solutions"><img class="w" src="media/logo-white.png" width="600" height="489" alt=""></a>
-    <nav class="links" aria-label="Main"><a href="services/">Services</a><a href="gallery/">Work</a><a href="reviews/">Reviews</a><a href="about/">About</a></nav>
-    <div class="cta">
-      <a class="btn call" href="tel:+12036751656"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 2.5h2.6l1.2 3-1.6 1.1a7 7 0 0 0 4.2 4.2l1.1-1.6 3 1.2V13a1 1 0 0 1-1 1A10.5 10.5 0 0 1 2 3.5a1 1 0 0 1 1-1Z"/></svg>Call (203) 675-1656</a>
-      <a class="btn dark" href="book/">Book online <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
-    </div>
-    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mpanel"><i></i></button>
-  </div>
-  <nav class="mpanel" id="mpanel" aria-label="Menu"><a href="services/">Services</a><a href="gallery/">Work</a><a href="reviews/">Reviews</a><a href="about/">About</a></nav>
+<header class="hdr">
+  <nav class="links" aria-label="Quick links">
+    <a href="tel:+12036751656" data-cta="call">Call (203) 675-1656</a>
+    <a href="book/" data-cta="book">Book online</a>
+    <a href="services/">Services</a>
+    <a href="reviews/">Reviews</a>
+  </nav>
+  <nav class="mlinks" aria-label="Call or book">
+    <a href="tel:+12036751656" data-cta="call">Call</a>
+    <a href="book/" data-cta="book">Book</a>
+  </nav>
+  <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 </header>
+<div class="blurstrip" id="blurstrip"></div>
+<a id="logo" href="./" aria-label="AirMax Solutions, home"><svg id="wm" viewBox="0 0 3300 1000" aria-hidden="true"><text x="0" y="0" font-size="1000">AirMax</text></svg></a>
+<div id="cursor" aria-hidden="true"><span>VIEW</span></div>
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="l">
+    <img src="media/logo-white.png" alt="AirMax Solutions logo" width="600" height="489">
+    <h3>We are based in <em>Milford</em> and speak Spanish &amp; English.</h3>
+    <div class="clock">8:00–4:30</div>
+    <small>Monday to Friday · (203) 675-1656</small>
+  </div>
+  <nav aria-label="Menu">
+    <a href="./">Home</a>
+    <a href="services/">Services</a>
+    <a href="gallery/">Work</a>
+    <a href="reviews/">Reviews</a>
+    <a href="about/">About</a>
+    <a href="contact/">Contact</a>
+    <a class="s" href="tel:+12036751656">Call (203) 675-1656</a>
+    <a class="s" href="book/">Book online</a>
+  </nav>
+</div>
 <!--/HEADER-->
 
-<main>
-<section class="phead nf" data-theme-target="light" data-offset="0">
-  <div class="wrap">
-    <div class="row">
-      <div>
-        <p class="eyebrow appear"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg>Error 404</p>
-        <h1 class="appear" style="transition-delay:0.08s">This page is not here</h1>
-        <p class="sub appear" style="transition-delay:0.16s">The address may have changed. These will get you where you were going.</p>
-      </div>
-    </div>
-    <nav class="next five appear" style="transition-delay:0.24s" aria-label="Pages">
-      <a href="./">Home<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
-      <a href="services/">Services<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
-      <a href="gallery/">Recent work<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
-      <a href="reviews/">Reviews<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
-      <a href="contact/">Contact<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
-    </nav>
-  </div>
+<main id="top">
+<section class="ihero phead short" aria-label="This page is not here">
+  <div class="ih-media"><div class="ih-img"><img src="media/cine-rooftop-1280.webp" srcset="media/cine-rooftop-800.webp 800w, media/cine-rooftop-1280.webp 1280w, media/cine-rooftop-2400.webp 2400w" sizes="100vw" width="2400" height="1350" alt="Three packaged rooftop units on a gravel flat roof at sunrise, with church steeples and autumn trees beyond" style="--pd:50% 100%;--pp:45% 50%" fetchpriority="high"></div></div>
+  <div class="plusbars" aria-hidden="true"></div>
+  <div class="ih-top"><p class="crumb">Error 404</p><div class="ih-serif"><p class="serif"><span>Sunrise—</span></p></div></div>
+  <div class="ih-bot"><h1 class="ih-h1">This page is not here</h1><p class="ih-sub"><span class="motif" aria-hidden="true"></span><span>The address may have changed. These will get you where you were going.</span></p></div>
+</section>
+<section class="blk end-pad" aria-label="Pages">
+  <div class="lbl rv"><b>Where to</b><span>pages</span></div>
+  <nav class="next" aria-label="Pages" style="margin-top:50px">
+    <a href="./"><span class="nx"><em>{01}</em>Home</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+    <a href="services/"><span class="nx"><em>{02}</em>Services</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+    <a href="gallery/"><span class="nx"><em>{03}</em>Recent work</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+    <a href="reviews/"><span class="nx"><em>{04}</em>Reviews</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+    <a href="contact/"><span class="nx"><em>{05}</em>Contact</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+  </nav>
 </section>
 </main>
 
 <!--FOOTER-->
-<footer class="site-footer">
-  <div class="top"><p class="name">AirMax Solutions</p><span>Milford, Connecticut</span></div>
-  <div class="cols">
-    <div><img src="media/logo-white.png" width="600" height="489" loading="lazy" alt="AirMax Solutions"></div>
-    <div><b>Site</b><a href="services/">Services</a><a href="gallery/">Work</a><a href="reviews/">Reviews</a><a href="about/">About</a><a href="contact/">Contact</a><a href="book/">Book online</a></div>
-    <div><b>Contact</b><a class="li" href="tel:+12036751656"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>(203) 675-1656</a><a class="li" href="mailto:info@airmax-solutions.com"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>info@airmax-solutions.com</a><span class="li"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Milford, Connecticut</span></div>
-    <div><b>Hours</b><span class="li up"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Monday to Friday<br>8:00 AM – 4:30 PM</span></span></div>
-  </div>
-</footer>
+<div class="end">
+  <section class="contact" aria-label="Contact" data-own-cta>
+    <!-- generated scene, atmosphere only -->
+    <img class="bgimg" src="media/hero-night-1280.webp" srcset="media/hero-night-800.webp 800w, media/hero-night-1280.webp 1280w, media/hero-night-2400.webp 2400w" sizes="100vw" width="2400" height="1350" alt="" loading="lazy" style="--pd:70% 50%">
+    <img class="lg" src="media/logo-white.png" alt="AirMax Solutions logo" width="600" height="489" loading="lazy">
+    <h2>Fixed with care.<span>Your comfort is next.</span></h2>
+    <div class="ctas"><a href="tel:+12036751656" data-icr><span class="icw s28 wh" data-ic="phone"></span>call (203) 675-1656</a><a href="book/" data-icr><span class="icw s28 wh" data-ic="cal"></span>book online</a></div>
+  </section>
+  <footer class="footer site-footer">
+    <div class="ftop">
+      <div><div class="fwm"><svg id="fwm" viewBox="0 0 3300 1000" aria-label="AirMax"><text x="0" y="0" font-size="1000">AirMax</text></svg></div>
+        <p class="serif"><span>Heating</span><span>&amp; Air—</span></p></div>
+      <div><p class="based">We are based in <em>Milford</em> and speak Spanish &amp; English.</p><div class="clock fline" data-icr><span class="icw s40 or" data-ic="clock"></span>8:00–4:30</div><small>Monday to Friday</small></div>
+    </div>
+    <div class="fmid">
+      <div><nav aria-label="Footer"><a href="services/">Services</a><a href="gallery/">Work</a><a href="reviews/">Reviews</a><a href="about/">About</a></nav></div>
+      <div><nav aria-label="Contact"><a href="book/">Book online</a><a href="tel:+12036751656">Call</a><a href="mailto:info@airmax-solutions.com">Email</a><a href="contact/">Contact</a></nav></div>
+      <div class="cta-col"><h4>Stay comfortable.</h4><p>Call (203) 675-1656 or write to info@airmax-solutions.com. We answer Monday to Friday, 8:00 AM – 4:30 PM.</p></div>
+    </div>
+    <div class="fbot">
+      <div><p class="fline" data-icr><span class="icw s24 or" data-ic="pin"></span><span><b>AirMax Solutions</b> · Milford, Connecticut</span></p><a class="ph" href="tel:+12036751656">(203) 675-1656</a></div>
+      <p>Family owned. Homes and businesses.</p>
+      <img src="media/logo-navy-small.png" alt="AirMax Solutions logo" width="180" height="141" loading="lazy">
+    </div>
+  </footer>
+</div>
 <!--/FOOTER-->
 
 <!--ACTIONBAR-->
-<nav class="actionbar" aria-label="Call or book">
-  <a class="btn call" href="tel:+12036751656"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 2.5h2.6l1.2 3-1.6 1.1a7 7 0 0 0 4.2 4.2l1.1-1.6 3 1.2V13a1 1 0 0 1-1 1A10.5 10.5 0 0 1 2 3.5a1 1 0 0 1 1-1Z"/></svg>Call</a>
-  <a class="btn dark" href="book/">Book online <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
-</nav>
+<!-- No separate phone bar: the header's CALL and BOOK stay on screen at every width. -->
 <!--/ACTIONBAR-->
 
+<script src="assets/icons.js" defer></script>
+<script src="assets/lenis.js" defer></script>
 <!--chat-->
 <div class="assist" data-api="https://airmax-solutions-assistant-production.up.railway.app" data-base="./">
   <button type="button" class="assist-fab" aria-controls="assist-panel" aria-expanded="false" aria-label="Ask AirMax a question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg><span>Ask AirMax</span></button>

@@ -27,10 +27,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HVACBusiness", "@id": "https://vastlyresilient.github.io/airmax-solutions-website/#business", "name": "AirMax Solutions", "legalName": "Airmax Solutions Heating and Air Conditioning LLC", "url": "https://vastlyresilient.github.io/airmax-solutions-website/", "telephone": "+1-203-675-1656", "email": "info@airmax-solutions.com", "image": "https://vastlyresilient.github.io/airmax-solutions-website/og-image.jpg", "logo": "https://vastlyresilient.github.io/airmax-solutions-website/media/logo-navy-small.png", "address": {"@type": "PostalAddress", "addressLocality": "Milford", "addressRegion": "CT", "postalCode": "06460", "addressCountry": "US"}, "founder": {"@type": "Person", "name": "Victor Rios Jr."}, "knowsLanguage": ["en", "es"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "16:30"}]}, {"@type": "WebSite", "@id": "https://vastlyresilient.github.io/airmax-solutions-website/#website", "name": "AirMax Solutions", "url": "https://vastlyresilient.github.io/airmax-solutions-website/", "inLanguage": "en-US", "publisher": {"@id": "https://vastlyresilient.github.io/airmax-solutions-website/#business"}}, {"@type": "WebPage", "@id": "https://vastlyresilient.github.io/airmax-solutions-website/services/ac-repair/#page", "url": "https://vastlyresilient.github.io/airmax-solutions-website/services/ac-repair/", "name": "Air Conditioning Repair in Milford, CT | AirMax Solutions", "description": "Air conditioning repair from AirMax Solutions in Milford, Connecticut. The fault is found and explained first, and repaired wherever a repair will hold.", "isPartOf": {"@id": "https://vastlyresilient.github.io/airmax-solutions-website/#website"}, "about": {"@id": "https://vastlyresilient.github.io/airmax-solutions-website/#business"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://vastlyresilient.github.io/airmax-solutions-website/"}, {"@type": "ListItem", "position": 2, "name": "Services", "item": "https://vastlyresilient.github.io/airmax-solutions-website/services/"}, {"@type": "ListItem", "position": 3, "name": "Air conditioning repair", "item": "https://vastlyresilient.github.io/airmax-solutions-website/services/ac-repair/"}]}, {"@type": "Service", "name": "Air conditioning repair", "description": "Air conditioning repair from AirMax Solutions in Milford, Connecticut. The fault is found and explained first, and repaired wherever a repair will hold.", "url": "https://vastlyresilient.github.io/airmax-solutions-website/services/ac-repair/", "serviceType": "Air conditioning repair", "provider": {"@id": "https://vastlyresilient.github.io/airmax-solutions-website/#business"}, "areaServed": {"@type": "State", "name": "Connecticut"}}]}</script>
 <!--/SEO-->
 <link rel="icon" type="image/png" href="../../media/favicon.png">
-<link rel="preload" href="../../assets/fonts/tasa-orbiter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../../assets/fonts/geist-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css">
-<link rel="stylesheet" href="../../assets/pages.css">
 <script>document.documentElement.className='js'</script>
 <link rel="preconnect" href="https://airmax-solutions-assistant-production.up.railway.app" crossorigin>
 </head>
@@ -38,118 +36,138 @@
 <!-- Written by build.py from content.json. Edit the words there, not here. -->
 
 <!--HEADER-->
-<header class="site-header">
-  <div class="bar">
-    <a class="logo" href="../../" aria-label="AirMax Solutions, home"><img class="n" src="../../media/logo-navy-small.png" width="180" height="141" alt="AirMax Solutions"><img class="w" src="../../media/logo-white.png" width="600" height="489" alt=""></a>
-    <nav class="links" aria-label="Main"><a href="../../services/" aria-current="page">Services</a><a href="../../gallery/">Work</a><a href="../../reviews/">Reviews</a><a href="../../about/">About</a></nav>
-    <div class="cta">
-      <a class="btn call" href="tel:+12036751656"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 2.5h2.6l1.2 3-1.6 1.1a7 7 0 0 0 4.2 4.2l1.1-1.6 3 1.2V13a1 1 0 0 1-1 1A10.5 10.5 0 0 1 2 3.5a1 1 0 0 1 1-1Z"/></svg>Call (203) 675-1656</a>
-      <a class="btn dark" href="../../book/?need=ac-repair">Book online <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
-    </div>
-    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mpanel"><i></i></button>
-  </div>
-  <nav class="mpanel" id="mpanel" aria-label="Menu"><a href="../../services/" aria-current="page">Services</a><a href="../../gallery/">Work</a><a href="../../reviews/">Reviews</a><a href="../../about/">About</a></nav>
+<header class="hdr">
+  <nav class="links" aria-label="Quick links">
+    <a href="tel:+12036751656" data-cta="call">Call (203) 675-1656</a>
+    <a href="../../book/?need=ac-repair" data-cta="book">Book online</a>
+    <a href="../../services/" aria-current="page">Services</a>
+    <a href="../../reviews/">Reviews</a>
+  </nav>
+  <nav class="mlinks" aria-label="Call or book">
+    <a href="tel:+12036751656" data-cta="call">Call</a>
+    <a href="../../book/?need=ac-repair" data-cta="book">Book</a>
+  </nav>
+  <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 </header>
+<div class="blurstrip" id="blurstrip"></div>
+<a id="logo" href="../../" aria-label="AirMax Solutions, home"><svg id="wm" viewBox="0 0 3300 1000" aria-hidden="true"><text x="0" y="0" font-size="1000">AirMax</text></svg></a>
+<div id="cursor" aria-hidden="true"><span>VIEW</span></div>
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="l">
+    <img src="../../media/logo-white.png" alt="AirMax Solutions logo" width="600" height="489">
+    <h3>We are based in <em>Milford</em> and speak Spanish &amp; English.</h3>
+    <div class="clock">8:00–4:30</div>
+    <small>Monday to Friday · (203) 675-1656</small>
+  </div>
+  <nav aria-label="Menu">
+    <a href="../../">Home</a>
+    <a href="../../services/" aria-current="page">Services</a>
+    <a href="../../gallery/">Work</a>
+    <a href="../../reviews/">Reviews</a>
+    <a href="../../about/">About</a>
+    <a href="../../contact/">Contact</a>
+    <a class="s" href="tel:+12036751656">Call (203) 675-1656</a>
+    <a class="s" href="../../book/?need=ac-repair">Book online</a>
+  </nav>
+</div>
 <!--/HEADER-->
 
-<main>
-<section class="phead" data-theme-target="light" data-offset="0">
-  <div class="wrap">
-    <div class="row">
-      <div>
-        <p class="eyebrow appear"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg><a href="../">Services</a> · 01 / 06</p>
-        <h1 class="appear" style="transition-delay:0.08s">Air conditioning repair</h1>
-        <p class="sub appear" style="transition-delay:0.16s">When the house stops cooling, the first job is finding out why.</p>
-      </div>
-      <a class="tlink appear" style="transition-delay:0.16s" href="../">All services <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
+<main id="top">
+<section class="ihero phead" aria-label="Air conditioning repair">
+  <div class="ih-media"><div class="ih-img"><img src="../../media/svc-ac-repair.webp" width="1376" height="768" alt="A central air conditioner outside a house with service gauges connected and a tool bag beside it" fetchpriority="high"></div></div>
+  <div class="plusbars" aria-hidden="true"></div>
+  <div class="ih-top"><p class="crumb"><a href="../">Services</a><span class="sep">/</span><span>01 of 06</span></p><div class="ih-serif"><p class="serif"><span>Service</span><span>No. 01—</span></p></div></div>
+  <div class="ih-bot"><h1 class="ih-h1">Air conditioning repair</h1><p class="ih-sub"><span class="motif" aria-hidden="true"></span><span>When the house stops cooling, the first job is finding out why.</span></p></div>
+</section>
+<section class="blk" aria-label="Overview">
+  <div class="ed rv"><div class="ed-l"><span class="cap">Overview</span><h2>In plain words</h2></div><div class="ed-r"><p class="big">Most cooling problems come down to one part or one leak. You get the cause found and shown to you, and a repair where a repair will hold. An older system is not, on its own, a reason to replace it.</p></div></div>
+  <div class="ed"><div class="ed-l rv"><span class="cap">After the visit</span><h2>What you get</h2></div><div class="ed-r"><ul class="nrows sm"><li class="rv" data-icr><em><span class="icw s20 or" data-ic="check"></span></em><p>The cause, in plain words, before any work starts</p></li><li class="rv" data-icr><em><span class="icw s20 or" data-ic="check"></span></em><p>A repair first, wherever the system can be repaired</p></li><li class="rv" data-icr><em><span class="icw s20 or" data-ic="check"></span></em><p>The repair tested before we leave</p></li><li class="rv" data-icr><em><span class="icw s20 or" data-ic="check"></span></em><p>A straight answer if the unit is near its end</p></li></ul></div></div>
+  <div class="endpad" style="height:160px"></div>
+</section>
+<section class="bloom" aria-label="what we check">
+  <div class="dotclip" aria-hidden="true"><div class="dot"></div></div>
+  <div class="bh"><h2 class="fit">what we check</h2></div><p class="bp">Six things, looked at on every air conditioning repair visit.</p>
+</section>
+<section class="blk light tight" aria-label="The detail">
+  <div class="ed"><div class="ed-l rv"><span class="cap">On the visit</span><h2>What it covers</h2><span class="icw s56 or" data-ic="snow"></span></div><div class="ed-r"><ol class="nrows"><li class="rv"><em>{01}</em><p>Refrigerant level and pressure</p></li><li class="rv"><em>{02}</em><p>Leaks in the coil and the lines</p></li><li class="rv"><em>{03}</em><p>The outdoor unit: fan, compressor and electrical parts</p></li><li class="rv"><em>{04}</em><p>The indoor coil and its drain</p></li><li class="rv"><em>{05}</em><p>Airflow and the filter</p></li><li class="rv"><em>{06}</em><p>The thermostat</p></li></ol></div></div>
+  <div class="ed"><div class="ed-l rv"><span class="cap">When to call</span><h2>Signs you need it</h2></div><div class="ed-r"><ol class="nrows"><li class="rv"><em>{01}</em><p>Warm air from the vents</p></li><li class="rv"><em>{02}</em><p>The outdoor unit runs but the house stays hot</p></li><li class="rv"><em>{03}</em><p>Ice on the lines or the coil</p></li><li class="rv"><em>{04}</em><p>Water around the indoor unit</p></li></ol></div></div>
+  <div class="ed"><div class="ed-l rv"><span class="cap">Three steps</span><h2>How it works</h2></div><div class="ed-r"><ol class="nrows steps"><li class="rv"><em>{01}</em><p>You describe it<small>Call, or use Book online and say what the air conditioner is doing.</small></p></li><li class="rv"><em>{02}</em><p>The cause is traced<small>The system is tested until the fault is found, then explained in plain words.</small></p></li><li class="rv"><em>{03}</em><p>You say yes, then the work starts<small>Nothing is taken apart or replaced before you agree to it.</small></p></li></ol></div></div>
+  <div class="ed"><div class="ed-l rv"><span class="cap">Worth knowing</span><h2>Good to know</h2></div><div class="ed-r"><ul class="nrows sm"><li class="rv"><em>—</em><p>An older R-22 system is not automatically a lost cause: leaks in them are often found and repaired.</p></li><li class="rv"><em>—</em><p>A clogged filter can make cooling feel broken, so it is worth changing before you call.</p></li></ul></div></div>
+</section>
+<section class="blk light" aria-label="Reviews and booking">
+  <div class="lbl rv"><b>Client stories</b><span>Google reviews</span></div>
+  <div class="stories" style="margin-top:70px"><a class="score rv" href="../../reviews/"><img class="sbg" src="../../media/condenser-800.webp" alt="" loading="lazy" width="800" height="600"><small>Google rating</small><strong>4.9</strong><p>from 47 reviews on Google. <span class="ul" style="border-color:#fff">read them</span></p></a><div><div class="feat rv"><p class="cap" style="margin-bottom:22px">A customer on air conditioning repair</p><blockquote>“He fixed our air conditioner. He was very nice, very professional and reasonably priced. I recommend him.”</blockquote><cite><b>Emeline Ramos</b> · Google · a year ago</cite></div></div></div>
+  <div class="ask" data-own-cta>
+      <h2 class="rv">Talk it through.<span>Then decide.</span></h2>
+      <div class="acts rv"><a href="tel:+12036751656" data-icr><span class="icw s28 or" data-ic="phone"></span>Call (203) 675-1656</a><a href="../../book/?need=ac-repair" data-icr><span class="icw s28 or" data-ic="cal"></span>Book online</a></div>
     </div>
-    <div class="lead-img appear" style="transition-delay:0.24s"><img src="../../media/svc-ac-repair.webp" width="1376" height="768" alt="A central air conditioner outside a house with service gauges connected and a tool bag beside it" fetchpriority="high"></div>
-  </div>
 </section>
-<section class="sec">
-  <div class="wrap"><p class="say-lg words">Most cooling problems come down to one part or one leak. You get the cause found and shown to you, and a repair where a repair will hold. An older system is not, on its own, a reason to replace it.</p></div>
-</section>
-<section class="sec tight">
-  <div class="wrap split">
-    <div class="side"><p class="eyebrow"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg>On the visit</p><h2>What we check</h2><svg class="ic mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 20-1.25-2.5L6 18"/><path d="M10 4 8.75 6.5 6 6"/><path d="m14 20 1.25-2.5L18 18"/><path d="m14 4 1.25 2.5L18 6"/><path d="m17 21-3-6h-4"/><path d="m17 3-3 6 1.5 3"/><path d="M2 12h6.5L10 9"/><path d="m20 10-1.5 2 1.5 2"/><path d="M22 12h-6.5L14 15"/><path d="m4 10 1.5 2L4 14"/><path d="m7 21 3-6-1.5-3"/><path d="m7 3 3 6h4"/></svg></div>
-    <ol class="main rows">
-      <li class="rise"><span class="idx">01</span>Refrigerant level and pressure</li>
-      <li class="rise"><span class="idx">02</span>Leaks in the coil and the lines</li>
-      <li class="rise"><span class="idx">03</span>The outdoor unit: fan, compressor and electrical parts</li>
-      <li class="rise"><span class="idx">04</span>The indoor coil and its drain</li>
-      <li class="rise"><span class="idx">05</span>Airflow and the filter</li>
-      <li class="rise"><span class="idx">06</span>The thermostat</li>
-    </ol>
-  </div>
-</section>
-<section class="sec" data-theme-target="dark" data-offset="420">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="squares"><i></i><i></i></div>
-      <p class="eyebrow"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg>When to call</p>
-      <h2>Signs you need it</h2>
+
+<section class="blk light" aria-label="Questions">
+  <div class="lbl rv"><b>Questions</b><span>about air conditioning repair</span></div>
+  
+  <div class="faqgrid">
+    <div class="faq rv">
+      <details open><summary><span class="q">Can an older air conditioner still be repaired?</span><i></i></summary><p>Often, yes. Age alone does not decide it. The fault is found first, then you hear whether a repair will hold.</p></details>
+      <details><summary><span class="q">What happens on the first visit?</span><i></i></summary><p>The system is tested to find the fault. You hear what is wrong and what it takes to fix before anything is taken apart.</p></details>
+      <details><summary><span class="q">Do you repair leaks, or only top up the refrigerant?</span><i></i></summary><p>We look for the leak. A system that is only topped up loses its charge again, so the leak is repaired where it can be, then tested.</p></details>
+      <details><summary><span class="q">Do you work on ductless units as well as central air?</span><i></i></summary><p>Yes. Central air conditioners, heat pumps and ductless mini-splits.</p></details>
     </div>
-    <ul class="signs">
-      <li class="rise"><span class="idx">01</span><p>Warm air from the vents</p></li>
-      <li class="rise"><span class="idx">02</span><p>The outdoor unit runs but the house stays hot</p></li>
-      <li class="rise"><span class="idx">03</span><p>Ice on the lines or the coil</p></li>
-      <li class="rise"><span class="idx">04</span><p>Water around the indoor unit</p></li>
-    </ul>
+    <a class="askcard rv zoom" href="../../gallery/#cooling"><img src="../../media/six-condensers-800.webp" srcset="../../media/six-condensers-800.webp 800w, ../../media/six-condensers-1600.webp 1600w" sizes="(max-width:809px) 100vw, 440px" width="1600" height="1200" alt="Six outdoor condensers in a row on a concrete curb beside a building, each with a shut-off box on the wall" loading="lazy" decoding="async"><h4>Real jobs, before you book air conditioning repair.</h4><span class="tlink" style="color:#fff">see cooling and heat pumps</span></a>
   </div>
 </section>
-<section class="sec" data-theme-target="light" data-offset="240">
-  <div class="wrap">
-    <div class="pair">
-      <div class="getp rise"><div><p class="eyebrow"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg>After the visit</p><h2>What you get</h2></div>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>The cause, in plain words, before any work starts</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>A repair first, wherever the system can be repaired</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>The repair tested before we leave</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>A straight answer if the unit is near its end</li>
-        </ul></div>
-      <figure class="sayp rise"><p class="lab">A customer on this kind of job</p>
-        <blockquote class="quote">"He fixed our air conditioner. He was very nice, very professional and reasonably priced. I recommend him."</blockquote>
-        <figcaption class="who">Emeline Ramos<b>Google review</b></figcaption></figure>
-    </div>
-    <div class="after"><p class="small">Photos of real AirMax jobs like this one are in the gallery.</p><a class="tlink" href="../../gallery/#cooling">See cooling and heat pumps <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></div>
-  </div>
+<section class="blk light" aria-label="More services" style="padding-top:160px">
+  <p class="more-h rv" aria-hidden="true" style="padding-left:0;padding-right:0">More services</p>
 </section>
-<section class="faq">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="squares"><i></i><i></i></div>
-      <p class="eyebrow"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg>FAQ</p>
-      <h2>Questions about air conditioning repair</h2>
-    </div>
-    <ul class="faq-list">
-      <li><button class="qb" type="button" aria-expanded="false">Can an older air conditioner still be repaired?<span class="pm" aria-hidden="true"></span></button><div class="fold"><div><p>Often, yes. Age alone does not decide it. The fault is found first, then you hear whether a repair will hold.</p></div></div></li>
-      <li><button class="qb" type="button" aria-expanded="false">What happens on the first visit?<span class="pm" aria-hidden="true"></span></button><div class="fold"><div><p>The system is tested to find the fault. You hear what is wrong and what it takes to fix before anything is taken apart.</p></div></div></li>
-      <li><button class="qb" type="button" aria-expanded="false">Do you repair leaks, or only top up the refrigerant?<span class="pm" aria-hidden="true"></span></button><div class="fold"><div><p>We look for the leak. A system that is only topped up loses its charge again, so the leak is repaired where it can be, then tested.</p></div></div></li>
-      <li><button class="qb" type="button" aria-expanded="false">Do you work on ductless units as well as central air?<span class="pm" aria-hidden="true"></span></button><div class="fold"><div><p>Yes. Central air conditioners, heat pumps and ductless mini-splits.</p></div></div></li>
-    </ul>
-  </div>
+<section class="stack" aria-label="More services">
+  <a class="card noimg" href="../heating-repair-and-tune-ups/">
+    <div class="bigic" aria-hidden="true"><span class="icw s120 or" data-ic="flame"></span></div>
+    <div class="meta"><div class="row"><h3>Heating repair and tune-ups</h3><span class="line"></span><span class="client"><span class="icw s24 wh" data-ic="flame"></span>Service 02</span></div></div>
+    <span class="go">see this service</span><span class="idx">{01}</span>
+  </a>
+  <a class="card noimg" href="../heat-pumps-and-mini-splits/">
+    <div class="bigic" aria-hidden="true"><span class="icw s120 or" data-ic="heatpump"></span></div>
+    <div class="meta"><div class="row"><h3>Heat pumps and mini-splits</h3><span class="line"></span><span class="client"><span class="icw s24 wh" data-ic="heatpump"></span>Service 03</span></div></div>
+    <span class="go">see this service</span><span class="idx">{02}</span>
+  </a>
 </section>
 </main>
 
 <!--FOOTER-->
-<footer class="site-footer">
-  <div class="top"><p class="name">AirMax Solutions</p><span>Milford, Connecticut</span></div>
-  <div class="cols">
-    <div><img src="../../media/logo-white.png" width="600" height="489" loading="lazy" alt="AirMax Solutions"></div>
-    <div><b>Site</b><a href="../../services/">Services</a><a href="../../gallery/">Work</a><a href="../../reviews/">Reviews</a><a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../book/">Book online</a></div>
-    <div><b>Contact</b><a class="li" href="tel:+12036751656"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>(203) 675-1656</a><a class="li" href="mailto:info@airmax-solutions.com"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>info@airmax-solutions.com</a><span class="li"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Milford, Connecticut</span></div>
-    <div><b>Hours</b><span class="li up"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Monday to Friday<br>8:00 AM – 4:30 PM</span></span></div>
-  </div>
-</footer>
+<div class="end">
+  <section class="contact" aria-label="Contact" data-own-cta>
+    <!-- generated scene, atmosphere only -->
+    <img class="bgimg" src="../../media/hero-night-1280.webp" srcset="../../media/hero-night-800.webp 800w, ../../media/hero-night-1280.webp 1280w, ../../media/hero-night-2400.webp 2400w" sizes="100vw" width="2400" height="1350" alt="" loading="lazy" style="--pd:70% 50%">
+    <img class="lg" src="../../media/logo-white.png" alt="AirMax Solutions logo" width="600" height="489" loading="lazy">
+    <h2>Fixed with care.<span>Your comfort is next.</span></h2>
+    <div class="ctas"><a href="tel:+12036751656" data-icr><span class="icw s28 wh" data-ic="phone"></span>call (203) 675-1656</a><a href="../../book/?need=ac-repair" data-icr><span class="icw s28 wh" data-ic="cal"></span>book online</a></div>
+  </section>
+  <footer class="footer site-footer">
+    <div class="ftop">
+      <div><div class="fwm"><svg id="fwm" viewBox="0 0 3300 1000" aria-label="AirMax"><text x="0" y="0" font-size="1000">AirMax</text></svg></div>
+        <p class="serif"><span>Heating</span><span>&amp; Air—</span></p></div>
+      <div><p class="based">We are based in <em>Milford</em> and speak Spanish &amp; English.</p><div class="clock fline" data-icr><span class="icw s40 or" data-ic="clock"></span>8:00–4:30</div><small>Monday to Friday</small></div>
+    </div>
+    <div class="fmid">
+      <div><nav aria-label="Footer"><a href="../../services/">Services</a><a href="../../gallery/">Work</a><a href="../../reviews/">Reviews</a><a href="../../about/">About</a></nav></div>
+      <div><nav aria-label="Contact"><a href="../../book/?need=ac-repair">Book online</a><a href="tel:+12036751656">Call</a><a href="mailto:info@airmax-solutions.com">Email</a><a href="../../contact/">Contact</a></nav></div>
+      <div class="cta-col"><h4>Stay comfortable.</h4><p>Call (203) 675-1656 or write to info@airmax-solutions.com. We answer Monday to Friday, 8:00 AM – 4:30 PM.</p></div>
+    </div>
+    <div class="fbot">
+      <div><p class="fline" data-icr><span class="icw s24 or" data-ic="pin"></span><span><b>AirMax Solutions</b> · Milford, Connecticut</span></p><a class="ph" href="tel:+12036751656">(203) 675-1656</a></div>
+      <p>Family owned. Homes and businesses.</p>
+      <img src="../../media/logo-navy-small.png" alt="AirMax Solutions logo" width="180" height="141" loading="lazy">
+    </div>
+  </footer>
+</div>
 <!--/FOOTER-->
 
 <!--ACTIONBAR-->
-<nav class="actionbar" aria-label="Call or book">
-  <a class="btn call" href="tel:+12036751656"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 2.5h2.6l1.2 3-1.6 1.1a7 7 0 0 0 4.2 4.2l1.1-1.6 3 1.2V13a1 1 0 0 1-1 1A10.5 10.5 0 0 1 2 3.5a1 1 0 0 1 1-1Z"/></svg>Call</a>
-  <a class="btn dark" href="../../book/?need=ac-repair">Book online <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
-</nav>
+<!-- No separate phone bar: the header's CALL and BOOK stay on screen at every width. -->
 <!--/ACTIONBAR-->
 
+<script src="../../assets/icons.js" defer></script>
+<script src="../../assets/lenis.js" defer></script>
 <!--chat-->
 <div class="assist" data-api="https://airmax-solutions-assistant-production.up.railway.app" data-base="../../">
   <button type="button" class="assist-fab" aria-controls="assist-panel" aria-expanded="false" aria-label="Ask AirMax a question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg><span>Ask AirMax</span></button>
@@ -158,7 +176,7 @@
     <div class="assist-log" aria-live="polite"></div>
     <div class="assist-chips" aria-label="Suggested questions"></div>
     <form class="assist-form"><label class="assist-sr" for="assist-q">Your question</label><textarea id="assist-q" rows="1" maxlength="1000" placeholder="Ask about your heating or cooling&hellip;" enterkeyhint="send"></textarea><button type="submit" aria-label="Send question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button></form>
-    <div class="assist-acts"><a class="call" href="tel:+12036751656">Call</a><a href="mailto:info@airmax-solutions.com">Email</a><a class="bk" href="../../book/">Book online</a></div>
+    <div class="assist-acts"><a class="call" href="tel:+12036751656">Call</a><a href="mailto:info@airmax-solutions.com">Email</a><a class="bk" href="../../book/?need=ac-repair">Book online</a></div>
   </section>
 </div>
 <script src="../../assets/assist.js" defer></script>

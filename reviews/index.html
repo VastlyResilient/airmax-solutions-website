@@ -27,10 +27,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HVACBusiness", "@id": "https://vastlyresilient.github.io/airmax-solutions-website/#business", "name": "AirMax Solutions", "legalName": "Airmax Solutions Heating and Air Conditioning LLC", "url": "https://vastlyresilient.github.io/airmax-solutions-website/", "telephone": "+1-203-675-1656", "email": "info@airmax-solutions.com", "image": "https://vastlyresilient.github.io/airmax-solutions-website/og-image.jpg", "logo": "https://vastlyresilient.github.io/airmax-solutions-website/media/logo-navy-small.png", "address": {"@type": "PostalAddress", "addressLocality": "Milford", "addressRegion": "CT", "postalCode": "06460", "addressCountry": "US"}, "founder": {"@type": "Person", "name": "Victor Rios Jr."}, "knowsLanguage": ["en", "es"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "16:30"}]}, {"@type": "WebSite", "@id": "https://vastlyresilient.github.io/airmax-solutions-website/#website", "name": "AirMax Solutions", "url": "https://vastlyresilient.github.io/airmax-solutions-website/", "inLanguage": "en-US", "publisher": {"@id": "https://vastlyresilient.github.io/airmax-solutions-website/#business"}}, {"@type": "WebPage", "@id": "https://vastlyresilient.github.io/airmax-solutions-website/reviews/#page", "url": "https://vastlyresilient.github.io/airmax-solutions-website/reviews/", "name": "AirMax Solutions Reviews | 4.9 on Google, Milford CT", "description": "Google reviews of AirMax Solutions in Milford, Connecticut, copied word for word. Rated 4.9 from 47 reviews, checked 3 December 2026.", "isPartOf": {"@id": "https://vastlyresilient.github.io/airmax-solutions-website/#website"}, "about": {"@id": "https://vastlyresilient.github.io/airmax-solutions-website/#business"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://vastlyresilient.github.io/airmax-solutions-website/"}, {"@type": "ListItem", "position": 2, "name": "What customers wrote on Google", "item": "https://vastlyresilient.github.io/airmax-solutions-website/reviews/"}]}]}</script>
 <!--/SEO-->
 <link rel="icon" type="image/png" href="../media/favicon.png">
-<link rel="preload" href="../assets/fonts/tasa-orbiter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/geist-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="../assets/pages.css">
 <script>document.documentElement.className='js'</script>
 <link rel="preconnect" href="https://airmax-solutions-assistant-production.up.railway.app" crossorigin>
 </head>
@@ -38,86 +36,118 @@
 <!-- Written by build.py from content.json. Edit the words there, not here. -->
 
 <!--HEADER-->
-<header class="site-header">
-  <div class="bar">
-    <a class="logo" href="../" aria-label="AirMax Solutions, home"><img class="n" src="../media/logo-navy-small.png" width="180" height="141" alt="AirMax Solutions"><img class="w" src="../media/logo-white.png" width="600" height="489" alt=""></a>
-    <nav class="links" aria-label="Main"><a href="../services/">Services</a><a href="../gallery/">Work</a><a href="../reviews/" aria-current="page">Reviews</a><a href="../about/">About</a></nav>
-    <div class="cta">
-      <a class="btn call" href="tel:+12036751656"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 2.5h2.6l1.2 3-1.6 1.1a7 7 0 0 0 4.2 4.2l1.1-1.6 3 1.2V13a1 1 0 0 1-1 1A10.5 10.5 0 0 1 2 3.5a1 1 0 0 1 1-1Z"/></svg>Call (203) 675-1656</a>
-      <a class="btn dark" href="../book/">Book online <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
-    </div>
-    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mpanel"><i></i></button>
-  </div>
-  <nav class="mpanel" id="mpanel" aria-label="Menu"><a href="../services/">Services</a><a href="../gallery/">Work</a><a href="../reviews/" aria-current="page">Reviews</a><a href="../about/">About</a></nav>
+<header class="hdr">
+  <nav class="links" aria-label="Quick links">
+    <a href="tel:+12036751656" data-cta="call">Call (203) 675-1656</a>
+    <a href="../book/" data-cta="book">Book online</a>
+    <a href="../services/">Services</a>
+    <a href="../reviews/" aria-current="page">Reviews</a>
+  </nav>
+  <nav class="mlinks" aria-label="Call or book">
+    <a href="tel:+12036751656" data-cta="call">Call</a>
+    <a href="../book/" data-cta="book">Book</a>
+  </nav>
+  <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 </header>
+<div class="blurstrip" id="blurstrip"></div>
+<a id="logo" href="../" aria-label="AirMax Solutions, home"><svg id="wm" viewBox="0 0 3300 1000" aria-hidden="true"><text x="0" y="0" font-size="1000">AirMax</text></svg></a>
+<div id="cursor" aria-hidden="true"><span>VIEW</span></div>
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="l">
+    <img src="../media/logo-white.png" alt="AirMax Solutions logo" width="600" height="489">
+    <h3>We are based in <em>Milford</em> and speak Spanish &amp; English.</h3>
+    <div class="clock">8:00–4:30</div>
+    <small>Monday to Friday · (203) 675-1656</small>
+  </div>
+  <nav aria-label="Menu">
+    <a href="../">Home</a>
+    <a href="../services/">Services</a>
+    <a href="../gallery/">Work</a>
+    <a href="../reviews/" aria-current="page">Reviews</a>
+    <a href="../about/">About</a>
+    <a href="../contact/">Contact</a>
+    <a class="s" href="tel:+12036751656">Call (203) 675-1656</a>
+    <a class="s" href="../book/">Book online</a>
+  </nav>
+</div>
 <!--/HEADER-->
 
-<main>
-<section class="phead" data-theme-target="light" data-offset="0">
-  <div class="wrap">
-    <div class="row">
-      <div>
-        <p class="eyebrow appear"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg>Reviews</p>
-        <h1 class="appear" style="transition-delay:0.08s">What customers wrote on Google</h1>
-        <p class="sub appear" style="transition-delay:0.16s">Copied word for word, spelling and all.</p>
-      </div>
-    </div>
-    <div class="figrow">
-      <div class="met appear" style="transition-delay:0.24s"><p class="fig">4.9</p><p class="l">Google rating</p></div>
-      <div class="met appear" style="transition-delay:0.32s"><p class="fig">47</p><p class="l">Google reviews</p></div>
-      <div class="met appear" style="transition-delay:0.4s"><p class="fig">A+</p><p class="l">BBB rating</p></div>
-    </div>
-    <p class="small checked appear" style="transition-delay:0.48s">Ratings checked 3 December 2026. Review dates are as Google showed them that day.</p>
-  </div>
+<main id="top">
+<section class="ihero phead" aria-label="What customers wrote on Google">
+  <div class="ih-media"><div class="ih-img"><img src="../media/cine-living-1280.webp" srcset="../media/cine-living-800.webp 800w, ../media/cine-living-1280.webp 1280w, ../media/cine-living-2400.webp 2400w" sizes="100vw" width="2400" height="1350" alt="A sunlit living room in winter: a linen sofa, snow outside the windows, a round thermostat on the wall and a floor vent" style="--pd:50% 45%;--pp:50% 50%" fetchpriority="high"></div></div>
+  <div class="plusbars" aria-hidden="true"></div>
+  <div class="ih-top"><p class="crumb">Reviews</p><div class="ih-serif"><p class="serif"><span>Winter light—</span></p></div></div>
+  <div class="ih-bot"><h1 class="ih-h1">What customers wrote on Google</h1><p class="ih-sub"><span class="motif" aria-hidden="true"></span><span>Copied word for word, spelling and all.</span></p></div>
 </section>
-<section class="cine-sec">
-  <div class="wrap">
-    <figure class="cine band"><div class="cine-f"><div class="cine-d"><img src="../media/cine-living-1280.webp" srcset="../media/cine-living-800.webp 800w, ../media/cine-living-1280.webp 1280w, ../media/cine-living-2400.webp 2400w" sizes="(max-width:809px) calc(100vw - 32px), min(1360px, calc(100vw - 80px))" width="2400" height="1350" alt="A sunlit living room in winter: a linen sofa, snow outside the windows, a round thermostat on the wall and a floor vent" style="--pd:50% 45%;--pp:50% 50%" loading="lazy" decoding="async"></div></div>
-      <figcaption class="cine-c cine-t"><p class="eyebrow"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg>Winter light</p><p class="small">A warm room on a cold day.</p></figcaption></figure>
+<section class="blk end-pad" aria-label="The ratings">
+  <div class="lbl rv"><b>Our record</b><span>ratings</span></div>
+  <div class="stats rv" style="--n:3;margin-top:100px">
+    <div data-icr><small><span class="icw s20 or" data-ic="star"></span>Google rating</small><strong>4.9</strong></div>
+    <div data-icr><small><span class="icw s20 or" data-ic="quote"></span>Google reviews</small><strong>47</strong></div>
+    <div data-icr><small><span class="icw s20 or" data-ic="aplus"></span>BBB rating</small><strong>A+</strong></div>
   </div>
+  <p class="cap rv" style="margin-top:60px;text-align:center">Ratings checked 3 December 2026. Review dates are as Google showed them that day.</p>
 </section>
-<section class="sec last">
-  <div class="wrap">
-    <ul class="feed">
-      <li class="rise"><div class="by"><b>Paul Ambrose</b><p class="lab">Google review · a month ago</p></div><p>Airmax service my burner for winter seasons today . The Technicians where very courtesy and professional , they did a thorough job in a timely manner, and I feel very assured that my unit will perform perfect this winter. Great job Airmax techs Oxford , ct</p></li>
-      <li class="rise"><div class="by"><b>Craig Chang</b><p class="lab">Google review · Edited a month ago</p></div><p>Victor spent full hours checking furnace and heating systems including clean, wash and adjusting to the desired level. Victor conducted a very professional services and reasonable in his charge. Highly recommended.</p></li>
-      <li class="rise"><div class="by"><b>Maritza Palacios</b><p class="lab">Google review · 2 months ago</p></div><p>Great experience with Airmax! They fixed my heating system quickly and did a great job. Very nice and professional, with a great price. Highly recommend!</p></li>
-      <li class="rise"><div class="by"><b>Fallon Bevino</b><p class="lab">Google review · 3 months ago</p></div><p>If I could give them 10 stars - I would! It is SO hard to come across genuine service professionals that have your best interest in-mind. Not only were they an absolute pleasure to work with - but they took their time &amp; were so thorough in their work. They went as far to identify an issue caused by a previously company - communicated it to me &amp; fixed it. I cannot recommend them enough, they have our business forever!</p></li>
-      <li class="rise"><div class="by"><b>Vahide Kamberi</b><p class="lab">Google review · 5 months ago</p></div><p>Airmax did a great job installing mini splits. Highly recommend them.</p></li>
-      <li class="rise"><div class="by"><b>Mary Beth Gilmore</b><p class="lab">Google review · 7 months ago</p></div><p>Five star hands down. Vic is a great guy with excellent knowledge in his field. Highly recommend this business</p></li>
-      <li class="rise"><div class="by"><b>J Hart</b><p class="lab">Google review · 8 months ago</p></div><p>Arrived on time explained what needed to be done professional and price was very fair highly recommend!!</p></li>
-      <li class="rise"><div class="by"><b>Carla Larracuente</b><p class="lab">Google review · 9 months ago</p></div><p>Highly recommend Air Max Solutions HVAC! Victor is very smart, thorough, and very professional. He diagnosed and fixed a long-running issue that other companies couldn’t resolve, and his pricing was affordable. Great experience from start to finish. I would highly recommend! Thank you !!</p></li>
-      <li class="rise"><div class="by"><b>Tania Sierra</b><p class="lab">Google review · 11 months ago</p></div><p>Great experience! Victor the HVAC technician arrived on time and was professional. Everything was explained clearly, and the job was done. I really appreciate the punctuality. Highly recommend!</p></li>
-      <li class="rise"><div class="by"><b>Richard Gregory</b><p class="lab">Google review · a year ago</p></div><p>We had such a fantastic experience with Victor. He was absolutely wonderful to work with—professional, kind, and incredibly honest. He took the time to explain everything clearly during the maintenance service and went above and beyond to help resolve a venting issue we were struggling with. It’s rare to find someone so knowledgeable and genuinely helpful, and we really appreciated his patience and thoroughness. I feel confident and have a peace of mind knowing everything was done right. If you’re looking for an HVAC company that delivers excellent service with trustworthy people, I can’t recommend him enough. Victor deserves 10 stars!</p></li>
-      <li class="rise"><div class="by"><b>Marcelo Macario</b><p class="lab">Google review · a year ago</p></div><p>Highly recommended. Victor did maintenance on our furnace and heat pump. Got everything working efficiently and did a great job finding and fixing all the issues we were having.</p></li>
-      <li class="rise"><div class="by"><b>Laura B</b><p class="lab">Google review · a year ago</p></div><p>Victor came out to our house immediately after finding out our heating issue. He is not only prompt but is extremely knowledgeable and personable. I highly recommend him!</p></li>
-      <li class="rise"><div class="by"><b>Myra Rodriguez</b><p class="lab">Google review · a year ago</p></div><p>Victor is highly knowledgeable and completes his work efficiently. He is honest, professional, and provides fair pricing. I’m very satisfied with his service and would definitely recommend him to others.</p></li>
-      <li class="rise"><div class="by"><b>MLou C</b><p class="lab">Google review · 2 years ago</p></div><p>I highly recommend Airmax Solutions. Victor and his staff are very knowledgeable in their field. They offer excellent quality service and excellent customer service. Very professional, on time and pricing was very good as well. Victor went the extra mile to meet all my needs. I will use their services again without any hesitation. Trustworthy company. Thank you Victor and staff for providing us excellent service!</p></li>
-      <li class="rise"><div class="by"><b>Jennie Williams</b><p class="lab">Google review · 2 years ago</p></div><p>Victor is very knowledgeable in his field. Honest and affordable. He is one of the best out there! I would recommend him 100 percent!</p></li>
-    </ul>
-  </div>
+<section class="bloom" aria-label="word for word">
+  <div class="dotclip" aria-hidden="true"><div class="dot"></div></div>
+  <div class="bh"><h2 class="fit">word for word</h2></div><p class="bp">15 reviews, each in full.</p>
+</section>
+<section class="blk light tight end-pad" aria-label="Reviews">
+  <ul class="feed cols">
+    <li class="rv"><p>“Airmax service my burner for winter seasons today . The Technicians where very courtesy and professional , they did a thorough job in a timely manner, and I feel very assured that my unit will perform perfect this winter. Great job Airmax techs Oxford , ct”</p><cite><b>Paul Ambrose</b> · Google · a month ago</cite></li>
+    <li class="rv"><p>“Victor spent full hours checking furnace and heating systems including clean, wash and adjusting to the desired level. Victor conducted a very professional services and reasonable in his charge. Highly recommended.”</p><cite><b>Craig Chang</b> · Google · Edited a month ago</cite></li>
+    <li class="rv"><p>“Great experience with Airmax! They fixed my heating system quickly and did a great job. Very nice and professional, with a great price. Highly recommend!”</p><cite><b>Maritza Palacios</b> · Google · 2 months ago</cite></li>
+    <li class="rv"><p>“If I could give them 10 stars - I would! It is SO hard to come across genuine service professionals that have your best interest in-mind. Not only were they an absolute pleasure to work with - but they took their time &amp; were so thorough in their work. They went as far to identify an issue caused by a previously company - communicated it to me &amp; fixed it. I cannot recommend them enough, they have our business forever!”</p><cite><b>Fallon Bevino</b> · Google · 3 months ago</cite></li>
+    <li class="rv"><p>“Airmax did a great job installing mini splits. Highly recommend them.”</p><cite><b>Vahide Kamberi</b> · Google · 5 months ago</cite></li>
+    <li class="rv"><p>“Five star hands down. Vic is a great guy with excellent knowledge in his field. Highly recommend this business”</p><cite><b>Mary Beth Gilmore</b> · Google · 7 months ago</cite></li>
+    <li class="rv"><p>“Arrived on time explained what needed to be done professional and price was very fair highly recommend!!”</p><cite><b>J Hart</b> · Google · 8 months ago</cite></li>
+    <li class="rv"><p>“Highly recommend Air Max Solutions HVAC! Victor is very smart, thorough, and very professional. He diagnosed and fixed a long-running issue that other companies couldn’t resolve, and his pricing was affordable. Great experience from start to finish. I would highly recommend! Thank you !!”</p><cite><b>Carla Larracuente</b> · Google · 9 months ago</cite></li>
+    <li class="rv"><p>“Great experience! Victor the HVAC technician arrived on time and was professional. Everything was explained clearly, and the job was done. I really appreciate the punctuality. Highly recommend!”</p><cite><b>Tania Sierra</b> · Google · 11 months ago</cite></li>
+    <li class="rv"><p>“We had such a fantastic experience with Victor. He was absolutely wonderful to work with—professional, kind, and incredibly honest. He took the time to explain everything clearly during the maintenance service and went above and beyond to help resolve a venting issue we were struggling with. It’s rare to find someone so knowledgeable and genuinely helpful, and we really appreciated his patience and thoroughness. I feel confident and have a peace of mind knowing everything was done right. If you’re looking for an HVAC company that delivers excellent service with trustworthy people, I can’t recommend him enough. Victor deserves 10 stars!”</p><cite><b>Richard Gregory</b> · Google · a year ago</cite></li>
+    <li class="rv"><p>“Highly recommended. Victor did maintenance on our furnace and heat pump. Got everything working efficiently and did a great job finding and fixing all the issues we were having.”</p><cite><b>Marcelo Macario</b> · Google · a year ago</cite></li>
+    <li class="rv"><p>“Victor came out to our house immediately after finding out our heating issue. He is not only prompt but is extremely knowledgeable and personable. I highly recommend him!”</p><cite><b>Laura B</b> · Google · a year ago</cite></li>
+    <li class="rv"><p>“Victor is highly knowledgeable and completes his work efficiently. He is honest, professional, and provides fair pricing. I’m very satisfied with his service and would definitely recommend him to others.”</p><cite><b>Myra Rodriguez</b> · Google · a year ago</cite></li>
+    <li class="rv"><p>“I highly recommend Airmax Solutions. Victor and his staff are very knowledgeable in their field. They offer excellent quality service and excellent customer service. Very professional, on time and pricing was very good as well. Victor went the extra mile to meet all my needs. I will use their services again without any hesitation. Trustworthy company. Thank you Victor and staff for providing us excellent service!”</p><cite><b>MLou C</b> · Google · 2 years ago</cite></li>
+    <li class="rv"><p>“Victor is very knowledgeable in his field. Honest and affordable. He is one of the best out there! I would recommend him 100 percent!”</p><cite><b>Jennie Williams</b> · Google · 2 years ago</cite></li>
+  </ul>
 </section>
 </main>
 
 <!--FOOTER-->
-<footer class="site-footer">
-  <div class="top"><p class="name">AirMax Solutions</p><span>Milford, Connecticut</span></div>
-  <div class="cols">
-    <div><img src="../media/logo-white.png" width="600" height="489" loading="lazy" alt="AirMax Solutions"></div>
-    <div><b>Site</b><a href="../services/">Services</a><a href="../gallery/">Work</a><a href="../reviews/">Reviews</a><a href="../about/">About</a><a href="../contact/">Contact</a><a href="../book/">Book online</a></div>
-    <div><b>Contact</b><a class="li" href="tel:+12036751656"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>(203) 675-1656</a><a class="li" href="mailto:info@airmax-solutions.com"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>info@airmax-solutions.com</a><span class="li"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Milford, Connecticut</span></div>
-    <div><b>Hours</b><span class="li up"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Monday to Friday<br>8:00 AM – 4:30 PM</span></span></div>
-  </div>
-</footer>
+<div class="end">
+  <section class="contact" aria-label="Contact" data-own-cta>
+    <!-- generated scene, atmosphere only -->
+    <img class="bgimg" src="../media/hero-night-1280.webp" srcset="../media/hero-night-800.webp 800w, ../media/hero-night-1280.webp 1280w, ../media/hero-night-2400.webp 2400w" sizes="100vw" width="2400" height="1350" alt="" loading="lazy" style="--pd:70% 50%">
+    <img class="lg" src="../media/logo-white.png" alt="AirMax Solutions logo" width="600" height="489" loading="lazy">
+    <h2>Fixed with care.<span>Your comfort is next.</span></h2>
+    <div class="ctas"><a href="tel:+12036751656" data-icr><span class="icw s28 wh" data-ic="phone"></span>call (203) 675-1656</a><a href="../book/" data-icr><span class="icw s28 wh" data-ic="cal"></span>book online</a></div>
+  </section>
+  <footer class="footer site-footer">
+    <div class="ftop">
+      <div><div class="fwm"><svg id="fwm" viewBox="0 0 3300 1000" aria-label="AirMax"><text x="0" y="0" font-size="1000">AirMax</text></svg></div>
+        <p class="serif"><span>Heating</span><span>&amp; Air—</span></p></div>
+      <div><p class="based">We are based in <em>Milford</em> and speak Spanish &amp; English.</p><div class="clock fline" data-icr><span class="icw s40 or" data-ic="clock"></span>8:00–4:30</div><small>Monday to Friday</small></div>
+    </div>
+    <div class="fmid">
+      <div><nav aria-label="Footer"><a href="../services/">Services</a><a href="../gallery/">Work</a><a href="../reviews/">Reviews</a><a href="../about/">About</a></nav></div>
+      <div><nav aria-label="Contact"><a href="../book/">Book online</a><a href="tel:+12036751656">Call</a><a href="mailto:info@airmax-solutions.com">Email</a><a href="../contact/">Contact</a></nav></div>
+      <div class="cta-col"><h4>Stay comfortable.</h4><p>Call (203) 675-1656 or write to info@airmax-solutions.com. We answer Monday to Friday, 8:00 AM – 4:30 PM.</p></div>
+    </div>
+    <div class="fbot">
+      <div><p class="fline" data-icr><span class="icw s24 or" data-ic="pin"></span><span><b>AirMax Solutions</b> · Milford, Connecticut</span></p><a class="ph" href="tel:+12036751656">(203) 675-1656</a></div>
+      <p>Family owned. Homes and businesses.</p>
+      <img src="../media/logo-navy-small.png" alt="AirMax Solutions logo" width="180" height="141" loading="lazy">
+    </div>
+  </footer>
+</div>
 <!--/FOOTER-->
 
 <!--ACTIONBAR-->
-<nav class="actionbar" aria-label="Call or book">
-  <a class="btn call" href="tel:+12036751656"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 2.5h2.6l1.2 3-1.6 1.1a7 7 0 0 0 4.2 4.2l1.1-1.6 3 1.2V13a1 1 0 0 1-1 1A10.5 10.5 0 0 1 2 3.5a1 1 0 0 1 1-1Z"/></svg>Call</a>
-  <a class="btn dark" href="../book/">Book online <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
-</nav>
+<!-- No separate phone bar: the header's CALL and BOOK stay on screen at every width. -->
 <!--/ACTIONBAR-->
 
+<script src="../assets/icons.js" defer></script>
+<script src="../assets/lenis.js" defer></script>
 <!--chat-->
 <div class="assist" data-api="https://airmax-solutions-assistant-production.up.railway.app" data-base="../">
   <button type="button" class="assist-fab" aria-controls="assist-panel" aria-expanded="false" aria-label="Ask AirMax a question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg><span>Ask AirMax</span></button>

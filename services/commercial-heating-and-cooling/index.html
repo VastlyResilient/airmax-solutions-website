@@ -27,10 +27,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HVACBusiness", "@id": "https://vastlyresilient.github.io/airmax-solutions-website/#business", "name": "AirMax Solutions", "legalName": "Airmax Solutions Heating and Air Conditioning LLC", "url": "https://vastlyresilient.github.io/airmax-solutions-website/", "telephone": "+1-203-675-1656", "email": "info@airmax-solutions.com", "image": "https://vastlyresilient.github.io/airmax-solutions-website/og-image.jpg", "logo": "https://vastlyresilient.github.io/airmax-solutions-website/media/logo-navy-small.png", "address": {"@type": "PostalAddress", "addressLocality": "Milford", "addressRegion": "CT", "postalCode": "06460", "addressCountry": "US"}, "founder": {"@type": "Person", "name": "Victor Rios Jr."}, "knowsLanguage": ["en", "es"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "16:30"}]}, {"@type": "WebSite", "@id": "https://vastlyresilient.github.io/airmax-solutions-website/#website", "name": "AirMax Solutions", "url": "https://vastlyresilient.github.io/airmax-solutions-website/", "inLanguage": "en-US", "publisher": {"@id": "https://vastlyresilient.github.io/airmax-solutions-website/#business"}}, {"@type": "WebPage", "@id": "https://vastlyresilient.github.io/airmax-solutions-website/services/commercial-heating-and-cooling/#page", "url": "https://vastlyresilient.github.io/airmax-solutions-website/services/commercial-heating-and-cooling/", "name": "Commercial Heating and Cooling in Milford, CT | AirMax Solutions", "description": "Rooftop units and commercial ductwork from AirMax Solutions in Milford, Connecticut, for shops, restaurants and offices. Planned with you before a date is set.", "isPartOf": {"@id": "https://vastlyresilient.github.io/airmax-solutions-website/#website"}, "about": {"@id": "https://vastlyresilient.github.io/airmax-solutions-website/#business"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://vastlyresilient.github.io/airmax-solutions-website/"}, {"@type": "ListItem", "position": 2, "name": "Services", "item": "https://vastlyresilient.github.io/airmax-solutions-website/services/"}, {"@type": "ListItem", "position": 3, "name": "Commercial heating and cooling", "item": "https://vastlyresilient.github.io/airmax-solutions-website/services/commercial-heating-and-cooling/"}]}, {"@type": "Service", "name": "Commercial heating and cooling", "description": "Rooftop units and commercial ductwork from AirMax Solutions in Milford, Connecticut, for shops, restaurants and offices. Planned with you before a date is set.", "url": "https://vastlyresilient.github.io/airmax-solutions-website/services/commercial-heating-and-cooling/", "serviceType": "Commercial heating and cooling", "provider": {"@id": "https://vastlyresilient.github.io/airmax-solutions-website/#business"}, "areaServed": {"@type": "State", "name": "Connecticut"}}]}</script>
 <!--/SEO-->
 <link rel="icon" type="image/png" href="../../media/favicon.png">
-<link rel="preload" href="../../assets/fonts/tasa-orbiter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../../assets/fonts/geist-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css">
-<link rel="stylesheet" href="../../assets/pages.css">
 <script>document.documentElement.className='js'</script>
 <link rel="preconnect" href="https://airmax-solutions-assistant-production.up.railway.app" crossorigin>
 </head>
@@ -38,126 +36,146 @@
 <!-- Written by build.py from content.json. Edit the words there, not here. -->
 
 <!--HEADER-->
-<header class="site-header">
-  <div class="bar">
-    <a class="logo" href="../../" aria-label="AirMax Solutions, home"><img class="n" src="../../media/logo-navy-small.png" width="180" height="141" alt="AirMax Solutions"><img class="w" src="../../media/logo-white.png" width="600" height="489" alt=""></a>
-    <nav class="links" aria-label="Main"><a href="../../services/" aria-current="page">Services</a><a href="../../gallery/">Work</a><a href="../../reviews/">Reviews</a><a href="../../about/">About</a></nav>
-    <div class="cta">
-      <a class="btn call" href="tel:+12036751656"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 2.5h2.6l1.2 3-1.6 1.1a7 7 0 0 0 4.2 4.2l1.1-1.6 3 1.2V13a1 1 0 0 1-1 1A10.5 10.5 0 0 1 2 3.5a1 1 0 0 1 1-1Z"/></svg>Call (203) 675-1656</a>
-      <a class="btn dark" href="../../book/?need=commercial-heating-and-cooling">Book online <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
-    </div>
-    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mpanel"><i></i></button>
-  </div>
-  <nav class="mpanel" id="mpanel" aria-label="Menu"><a href="../../services/" aria-current="page">Services</a><a href="../../gallery/">Work</a><a href="../../reviews/">Reviews</a><a href="../../about/">About</a></nav>
+<header class="hdr">
+  <nav class="links" aria-label="Quick links">
+    <a href="tel:+12036751656" data-cta="call">Call (203) 675-1656</a>
+    <a href="../../book/?need=commercial-heating-and-cooling" data-cta="book">Book online</a>
+    <a href="../../services/" aria-current="page">Services</a>
+    <a href="../../reviews/">Reviews</a>
+  </nav>
+  <nav class="mlinks" aria-label="Call or book">
+    <a href="tel:+12036751656" data-cta="call">Call</a>
+    <a href="../../book/?need=commercial-heating-and-cooling" data-cta="book">Book</a>
+  </nav>
+  <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 </header>
+<div class="blurstrip" id="blurstrip"></div>
+<a id="logo" href="../../" aria-label="AirMax Solutions, home"><svg id="wm" viewBox="0 0 3300 1000" aria-hidden="true"><text x="0" y="0" font-size="1000">AirMax</text></svg></a>
+<div id="cursor" aria-hidden="true"><span>VIEW</span></div>
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="l">
+    <img src="../../media/logo-white.png" alt="AirMax Solutions logo" width="600" height="489">
+    <h3>We are based in <em>Milford</em> and speak Spanish &amp; English.</h3>
+    <div class="clock">8:00–4:30</div>
+    <small>Monday to Friday · (203) 675-1656</small>
+  </div>
+  <nav aria-label="Menu">
+    <a href="../../">Home</a>
+    <a href="../../services/" aria-current="page">Services</a>
+    <a href="../../gallery/">Work</a>
+    <a href="../../reviews/">Reviews</a>
+    <a href="../../about/">About</a>
+    <a href="../../contact/">Contact</a>
+    <a class="s" href="tel:+12036751656">Call (203) 675-1656</a>
+    <a class="s" href="../../book/?need=commercial-heating-and-cooling">Book online</a>
+  </nav>
+</div>
 <!--/HEADER-->
 
-<main>
-<section class="phead" data-theme-target="light" data-offset="0">
-  <div class="wrap">
-    <div class="row">
-      <div>
-        <p class="eyebrow appear"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg><a href="../">Services</a> · 06 / 06</p>
-        <h1 class="appear" style="transition-delay:0.08s">Commercial heating and cooling</h1>
-        <p class="sub appear" style="transition-delay:0.16s">Heating and cooling for the places people work, eat and shop.</p>
-      </div>
-      <a class="tlink appear" style="transition-delay:0.16s" href="../">All services <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
+<main id="top">
+<section class="ihero phead" aria-label="Commercial heating and cooling">
+  <div class="ih-media"><div class="ih-img"><img src="../../media/svc-commercial-heating-and-cooling.webp" width="1376" height="768" alt="Two packaged rooftop units with round ductwork on a flat commercial roof in evening light" fetchpriority="high"></div></div>
+  <div class="plusbars" aria-hidden="true"></div>
+  <div class="ih-top"><p class="crumb"><a href="../">Services</a><span class="sep">/</span><span>06 of 06</span></p><div class="ih-serif"><p class="serif"><span>Service</span><span>No. 06—</span></p></div></div>
+  <div class="ih-bot"><h1 class="ih-h1">Commercial heating and cooling</h1><p class="ih-sub"><span class="motif" aria-hidden="true"></span><span>Heating and cooling for the places people work, eat and shop.</span></p></div>
+</section>
+<section class="blk" aria-label="Overview">
+  <div class="ed rv"><div class="ed-l"><span class="cap">Overview</span><h2>In plain words</h2></div><div class="ed-r"><p class="big">Commercial work happens on roofs and above ceilings, around your customers and your trading day. Rooftop units are set and connected, ductwork is run where the space allows, and the dates are agreed with you first.</p></div></div>
+  <div class="ed"><div class="ed-l rv"><span class="cap">After the visit</span><h2>What you get</h2></div><div class="ed-r"><ul class="nrows sm"><li class="rv" data-icr><em><span class="icw s20 or" data-ic="check"></span></em><p>One contractor for the unit and the ductwork</p></li><li class="rv" data-icr><em><span class="icw s20 or" data-ic="check"></span></em><p>Duct runs that suit the room, exposed or hidden</p></li><li class="rv" data-icr><em><span class="icw s20 or" data-ic="check"></span></em><p>Roof openings sealed against the weather</p></li><li class="rv" data-icr><em><span class="icw s20 or" data-ic="check"></span></em><p>Work timed around your trading hours</p></li></ul></div></div>
+  <div class="endpad" style="height:160px"></div>
+</section>
+<section class="blk flush cine-sec" aria-label="Early morning">
+  <figure class="cine wide"><div class="cine-f"><div class="cine-d"><img src="../../media/cine-commercial-1280.webp" srcset="../../media/cine-commercial-800.webp 800w, ../../media/cine-commercial-1280.webp 1280w, ../../media/cine-commercial-2400.webp 2400w" sizes="100vw" width="2400" height="1350" alt="The AirMax Solutions van parked beside a red-brick main-street building at sunrise, rooftop units on the roof above" style="--pd:10% 50%;--pp:5% 50%" loading="lazy" decoding="async"></div></div>
+    <figcaption class="cine-c cine-t"><span class="cap"><b>Early morning</b></span><span class="line">The AirMax van on a main street at sunrise.</span></figcaption></figure>
+</section>
+<section class="bloom" aria-label="what we check">
+  <div class="dotclip" aria-hidden="true"><div class="dot"></div></div>
+  <div class="bh"><h2 class="fit">what we check</h2></div><p class="bp">Five things, looked at on every commercial heating and cooling visit.</p>
+</section>
+<section class="blk light tight" aria-label="The detail">
+  <div class="ed"><div class="ed-l rv"><span class="cap">On the visit</span><h2>What it covers</h2><span class="icw s56 or" data-ic="rooftop"></span></div><div class="ed-r"><ol class="nrows"><li class="rv"><em>{01}</em><p>The rooftop unit: fans, coils, belts and controls</p></li><li class="rv"><em>{02}</em><p>The curb and the roof seal around it</p></li><li class="rv"><em>{03}</em><p>Gas and electrical connections</p></li><li class="rv"><em>{04}</em><p>Ductwork and where the air is delivered</p></li><li class="rv"><em>{05}</em><p>Thermostats and zones</p></li></ol></div></div>
+  <div class="ed"><div class="ed-l rv"><span class="cap">When to call</span><h2>Signs you need it</h2></div><div class="ed-r"><ol class="nrows"><li class="rv"><em>{01}</em><p>Hot and cold spots across the floor</p></li><li class="rv"><em>{02}</em><p>A rooftop unit that trips or keeps cycling</p></li><li class="rv"><em>{03}</em><p>A new space, patio or fit-out that needs air</p></li><li class="rv"><em>{04}</em><p>Customers or staff telling you it is uncomfortable</p></li></ol></div></div>
+  <div class="ed"><div class="ed-l rv"><span class="cap">Three steps</span><h2>How it works</h2></div><div class="ed-r"><ol class="nrows steps"><li class="rv"><em>{01}</em><p>Tell us your hours<small>When you open, when you close and when you are busiest.</small></p></li><li class="rv"><em>{02}</em><p>A plan for the roof and the room<small>Units, duct routes and roof openings worked out with you.</small></p></li><li class="rv"><em>{03}</em><p>Work on agreed dates<small>The job is scheduled around your trading day, not the other way round.</small></p></li></ol></div></div>
+  <div class="ed"><div class="ed-l rv"><span class="cap">Worth knowing</span><h2>Good to know</h2></div><div class="ed-r"><ul class="nrows sm"><li class="rv"><em>—</em><p>Duct can be carried out to a covered patio or other outdoor seating, as on one restaurant job.</p></li><li class="rv"><em>—</em><p>Exposed spiral duct can be part of the look of a room, not just hidden above a ceiling.</p></li></ul></div></div>
+</section>
+<section class="blk light" aria-label="Reviews and booking">
+  <div class="lbl rv"><b>Client stories</b><span>Google reviews</span></div>
+  <div class="stories" style="margin-top:70px"><a class="score rv" href="../../reviews/"><img class="sbg" src="../../media/rooftop-unit-800.webp" alt="" loading="lazy" width="800" height="600"><small>Google rating</small><strong>4.9</strong><p>from 47 reviews on Google. <span class="ul" style="border-color:#fff">read them</span></p></a><div><div class="feat rv"><p class="cap" style="margin-bottom:22px">Reviews</p><blockquote>No Google review mentions commercial heating and cooling yet, so none is quoted here.</blockquote><cite><a class="ul" href="../../reviews/"><b>Read every review</b></a></cite></div></div></div>
+  <div class="ask" data-own-cta>
+      <h2 class="rv">Talk it through.<span>Then decide.</span></h2>
+      <div class="acts rv"><a href="tel:+12036751656" data-icr><span class="icw s28 or" data-ic="phone"></span>Call (203) 675-1656</a><a href="../../book/?need=commercial-heating-and-cooling" data-icr><span class="icw s28 or" data-ic="cal"></span>Book online</a></div>
     </div>
-    <div class="lead-img appear" style="transition-delay:0.24s"><img src="../../media/svc-commercial-heating-and-cooling.webp" width="1376" height="768" alt="Two packaged rooftop units with round ductwork on a flat commercial roof in evening light" fetchpriority="high"></div>
-  </div>
 </section>
-<section class="sec">
-  <div class="wrap"><p class="say-lg words">Commercial work happens on roofs and above ceilings, around your customers and your trading day. Rooftop units are set and connected, ductwork is run where the space allows, and the dates are agreed with you first.</p></div>
+<section class="blk flush cine-sec" aria-label="Sunrise">
+  <figure class="cine wide"><div class="cine-f"><div class="cine-d"><img src="../../media/cine-rooftop-1280.webp" srcset="../../media/cine-rooftop-800.webp 800w, ../../media/cine-rooftop-1280.webp 1280w, ../../media/cine-rooftop-2400.webp 2400w" sizes="100vw" width="2400" height="1350" alt="Three packaged rooftop units on a gravel flat roof at sunrise, with church steeples and autumn trees beyond" style="--pd:50% 100%;--pp:45% 50%" loading="lazy" decoding="async"></div></div>
+    <figcaption class="cine-c cine-t"><span class="cap"><b>Sunrise</b></span><span class="line">Rooftop units above a town in autumn.</span></figcaption></figure>
 </section>
-<section class="sec tight">
-  <div class="wrap split">
-    <div class="side"><p class="eyebrow"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg>On the visit</p><h2>What we check</h2><svg class="ic mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></div>
-    <ol class="main rows">
-      <li class="rise"><span class="idx">01</span>The rooftop unit: fans, coils, belts and controls</li>
-      <li class="rise"><span class="idx">02</span>The curb and the roof seal around it</li>
-      <li class="rise"><span class="idx">03</span>Gas and electrical connections</li>
-      <li class="rise"><span class="idx">04</span>Ductwork and where the air is delivered</li>
-      <li class="rise"><span class="idx">05</span>Thermostats and zones</li>
-    </ol>
-  </div>
-</section>
-<section class="sec tight">
-  <div class="wrap split">
-    <div class="side cine-t"><p class="eyebrow"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg>Early morning</p><p class="cine-line">The AirMax van on a main street at sunrise.</p></div>
-    <figure class="main cine"><div class="cine-f"><div class="cine-d"><img src="../../media/cine-commercial-1280.webp" srcset="../../media/cine-commercial-800.webp 800w, ../../media/cine-commercial-1280.webp 1280w, ../../media/cine-commercial-2400.webp 2400w" sizes="(max-width:809px) calc(100vw - 32px), (max-width:1199px) calc(100vw - 80px), 851px" width="2400" height="1350" alt="The AirMax Solutions van parked beside a red-brick main-street building at sunrise, rooftop units on the roof above" style="--pd:10% 50%;--pp:5% 50%" loading="lazy" decoding="async"></div></div></figure>
-  </div>
-</section>
-<section class="sec" data-theme-target="dark" data-offset="420">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="squares"><i></i><i></i></div>
-      <p class="eyebrow"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg>When to call</p>
-      <h2>Signs you need it</h2>
+
+<section class="blk light" aria-label="Questions">
+  <div class="lbl rv"><b>Questions</b><span>about commercial heating and cooling</span></div>
+  
+  <div class="faqgrid">
+    <div class="faq rv">
+      <details open><summary><span class="q">What kinds of businesses do you work with?</span><i></i></summary><p>Shops, restaurants and offices. Recent work includes a rooftop unit and duct runs over a restaurant patio.</p></details>
+      <details><summary><span class="q">Do you install the ductwork as well as the equipment?</span><i></i></summary><p>Yes. Spiral duct, the openings through the roof and the connections to the unit.</p></details>
+      <details><summary><span class="q">Can the work be planned around our opening hours?</span><i></i></summary><p>Tell us when you are open and when you are busiest. The plan is agreed with you before a date is set.</p></details>
+      <details><summary><span class="q">Can you look after several units on one building?</span><i></i></summary><p>Yes. One recent job was six outdoor units installed in a row along a single building.</p></details>
     </div>
-    <ul class="signs">
-      <li class="rise"><span class="idx">01</span><p>Hot and cold spots across the floor</p></li>
-      <li class="rise"><span class="idx">02</span><p>A rooftop unit that trips or keeps cycling</p></li>
-      <li class="rise"><span class="idx">03</span><p>A new space, patio or fit-out that needs air</p></li>
-      <li class="rise"><span class="idx">04</span><p>Customers or staff telling you it is uncomfortable</p></li>
-    </ul>
+    <a class="askcard rv zoom" href="../../gallery/#commercial"><img src="../../media/patio-duct-800.webp" srcset="../../media/patio-duct-800.webp 800w, ../../media/patio-duct-1600.webp 1600w" sizes="(max-width:809px) 100vw, 440px" width="1600" height="1200" alt="Spiral metal duct running under a timber pergola above a restaurant bar" loading="lazy" decoding="async"><h4>Real jobs, before you book commercial heating and cooling.</h4><span class="tlink" style="color:#fff">see shops and restaurants</span></a>
   </div>
 </section>
-<section class="sec" data-theme-target="light" data-offset="240">
-  <div class="wrap">
-    <div class="pair solo">
-      <div class="getp rise"><div><p class="eyebrow"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg>After the visit</p><h2>What you get</h2></div>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>One contractor for the unit and the ductwork</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Duct runs that suit the room, exposed or hidden</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Roof openings sealed against the weather</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Work timed around your trading hours</li>
-        </ul></div>
-    </div>
-    <div class="after"><p class="small">Photos of real AirMax jobs like this one are in the gallery.</p><a class="tlink" href="../../gallery/#commercial">See shops and restaurants <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></div>
-  </div>
+<section class="blk light" aria-label="More services" style="padding-top:160px">
+  <p class="more-h rv" aria-hidden="true" style="padding-left:0;padding-right:0">More services</p>
 </section>
-<section class="cine-sec flush">
-  <div class="wrap">
-    <figure class="cine band"><div class="cine-f"><div class="cine-d"><img src="../../media/cine-rooftop-1280.webp" srcset="../../media/cine-rooftop-800.webp 800w, ../../media/cine-rooftop-1280.webp 1280w, ../../media/cine-rooftop-2400.webp 2400w" sizes="(max-width:809px) calc(100vw - 32px), min(1360px, calc(100vw - 80px))" width="2400" height="1350" alt="Three packaged rooftop units on a gravel flat roof at sunrise, with church steeples and autumn trees beyond" style="--pd:50% 100%;--pp:45% 50%" loading="lazy" decoding="async"></div></div>
-      <figcaption class="cine-c cine-t"><p class="eyebrow"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg>Sunrise</p><p class="small">Rooftop units above a town in autumn.</p></figcaption></figure>
-  </div>
-</section>
-<section class="faq">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="squares"><i></i><i></i></div>
-      <p class="eyebrow"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg>FAQ</p>
-      <h2>Questions about commercial heating and cooling</h2>
-    </div>
-    <ul class="faq-list">
-      <li><button class="qb" type="button" aria-expanded="false">What kinds of businesses do you work with?<span class="pm" aria-hidden="true"></span></button><div class="fold"><div><p>Shops, restaurants and offices. Recent work includes a rooftop unit and duct runs over a restaurant patio.</p></div></div></li>
-      <li><button class="qb" type="button" aria-expanded="false">Do you install the ductwork as well as the equipment?<span class="pm" aria-hidden="true"></span></button><div class="fold"><div><p>Yes. Spiral duct, the openings through the roof and the connections to the unit.</p></div></div></li>
-      <li><button class="qb" type="button" aria-expanded="false">Can the work be planned around our opening hours?<span class="pm" aria-hidden="true"></span></button><div class="fold"><div><p>Tell us when you are open and when you are busiest. The plan is agreed with you before a date is set.</p></div></div></li>
-      <li><button class="qb" type="button" aria-expanded="false">Can you look after several units on one building?<span class="pm" aria-hidden="true"></span></button><div class="fold"><div><p>Yes. One recent job was six outdoor units installed in a row along a single building.</p></div></div></li>
-    </ul>
-  </div>
+<section class="stack" aria-label="More services">
+  <a class="card noimg" href="../ac-repair/">
+    <div class="bigic" aria-hidden="true"><span class="icw s120 or" data-ic="snow"></span></div>
+    <div class="meta"><div class="row"><h3>Air conditioning repair</h3><span class="line"></span><span class="client"><span class="icw s24 wh" data-ic="snow"></span>Service 01</span></div></div>
+    <span class="go">see this service</span><span class="idx">{01}</span>
+  </a>
+  <a class="card noimg" href="../heating-repair-and-tune-ups/">
+    <div class="bigic" aria-hidden="true"><span class="icw s120 or" data-ic="flame"></span></div>
+    <div class="meta"><div class="row"><h3>Heating repair and tune-ups</h3><span class="line"></span><span class="client"><span class="icw s24 wh" data-ic="flame"></span>Service 02</span></div></div>
+    <span class="go">see this service</span><span class="idx">{02}</span>
+  </a>
 </section>
 </main>
 
 <!--FOOTER-->
-<footer class="site-footer">
-  <div class="top"><p class="name">AirMax Solutions</p><span>Milford, Connecticut</span></div>
-  <div class="cols">
-    <div><img src="../../media/logo-white.png" width="600" height="489" loading="lazy" alt="AirMax Solutions"></div>
-    <div><b>Site</b><a href="../../services/">Services</a><a href="../../gallery/">Work</a><a href="../../reviews/">Reviews</a><a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../book/">Book online</a></div>
-    <div><b>Contact</b><a class="li" href="tel:+12036751656"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>(203) 675-1656</a><a class="li" href="mailto:info@airmax-solutions.com"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>info@airmax-solutions.com</a><span class="li"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Milford, Connecticut</span></div>
-    <div><b>Hours</b><span class="li up"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Monday to Friday<br>8:00 AM – 4:30 PM</span></span></div>
-  </div>
-</footer>
+<div class="end">
+  <section class="contact" aria-label="Contact" data-own-cta>
+    <!-- generated scene, atmosphere only -->
+    <img class="bgimg" src="../../media/hero-night-1280.webp" srcset="../../media/hero-night-800.webp 800w, ../../media/hero-night-1280.webp 1280w, ../../media/hero-night-2400.webp 2400w" sizes="100vw" width="2400" height="1350" alt="" loading="lazy" style="--pd:70% 50%">
+    <img class="lg" src="../../media/logo-white.png" alt="AirMax Solutions logo" width="600" height="489" loading="lazy">
+    <h2>Fixed with care.<span>Your comfort is next.</span></h2>
+    <div class="ctas"><a href="tel:+12036751656" data-icr><span class="icw s28 wh" data-ic="phone"></span>call (203) 675-1656</a><a href="../../book/?need=commercial-heating-and-cooling" data-icr><span class="icw s28 wh" data-ic="cal"></span>book online</a></div>
+  </section>
+  <footer class="footer site-footer">
+    <div class="ftop">
+      <div><div class="fwm"><svg id="fwm" viewBox="0 0 3300 1000" aria-label="AirMax"><text x="0" y="0" font-size="1000">AirMax</text></svg></div>
+        <p class="serif"><span>Heating</span><span>&amp; Air—</span></p></div>
+      <div><p class="based">We are based in <em>Milford</em> and speak Spanish &amp; English.</p><div class="clock fline" data-icr><span class="icw s40 or" data-ic="clock"></span>8:00–4:30</div><small>Monday to Friday</small></div>
+    </div>
+    <div class="fmid">
+      <div><nav aria-label="Footer"><a href="../../services/">Services</a><a href="../../gallery/">Work</a><a href="../../reviews/">Reviews</a><a href="../../about/">About</a></nav></div>
+      <div><nav aria-label="Contact"><a href="../../book/?need=commercial-heating-and-cooling">Book online</a><a href="tel:+12036751656">Call</a><a href="mailto:info@airmax-solutions.com">Email</a><a href="../../contact/">Contact</a></nav></div>
+      <div class="cta-col"><h4>Stay comfortable.</h4><p>Call (203) 675-1656 or write to info@airmax-solutions.com. We answer Monday to Friday, 8:00 AM – 4:30 PM.</p></div>
+    </div>
+    <div class="fbot">
+      <div><p class="fline" data-icr><span class="icw s24 or" data-ic="pin"></span><span><b>AirMax Solutions</b> · Milford, Connecticut</span></p><a class="ph" href="tel:+12036751656">(203) 675-1656</a></div>
+      <p>Family owned. Homes and businesses.</p>
+      <img src="../../media/logo-navy-small.png" alt="AirMax Solutions logo" width="180" height="141" loading="lazy">
+    </div>
+  </footer>
+</div>
 <!--/FOOTER-->
 
 <!--ACTIONBAR-->
-<nav class="actionbar" aria-label="Call or book">
-  <a class="btn call" href="tel:+12036751656"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 2.5h2.6l1.2 3-1.6 1.1a7 7 0 0 0 4.2 4.2l1.1-1.6 3 1.2V13a1 1 0 0 1-1 1A10.5 10.5 0 0 1 2 3.5a1 1 0 0 1 1-1Z"/></svg>Call</a>
-  <a class="btn dark" href="../../book/?need=commercial-heating-and-cooling">Book online <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
-</nav>
+<!-- No separate phone bar: the header's CALL and BOOK stay on screen at every width. -->
 <!--/ACTIONBAR-->
 
+<script src="../../assets/icons.js" defer></script>
+<script src="../../assets/lenis.js" defer></script>
 <!--chat-->
 <div class="assist" data-api="https://airmax-solutions-assistant-production.up.railway.app" data-base="../../">
   <button type="button" class="assist-fab" aria-controls="assist-panel" aria-expanded="false" aria-label="Ask AirMax a question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg><span>Ask AirMax</span></button>
@@ -166,7 +184,7 @@
     <div class="assist-log" aria-live="polite"></div>
     <div class="assist-chips" aria-label="Suggested questions"></div>
     <form class="assist-form"><label class="assist-sr" for="assist-q">Your question</label><textarea id="assist-q" rows="1" maxlength="1000" placeholder="Ask about your heating or cooling&hellip;" enterkeyhint="send"></textarea><button type="submit" aria-label="Send question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button></form>
-    <div class="assist-acts"><a class="call" href="tel:+12036751656">Call</a><a href="mailto:info@airmax-solutions.com">Email</a><a class="bk" href="../../book/">Book online</a></div>
+    <div class="assist-acts"><a class="call" href="tel:+12036751656">Call</a><a href="mailto:info@airmax-solutions.com">Email</a><a class="bk" href="../../book/?need=commercial-heating-and-cooling">Book online</a></div>
   </section>
 </div>
 <script src="../../assets/assist.js" defer></script>

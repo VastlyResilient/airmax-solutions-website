@@ -27,10 +27,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HVACBusiness", "@id": "https://vastlyresilient.github.io/airmax-solutions-website/#business", "name": "AirMax Solutions", "legalName": "Airmax Solutions Heating and Air Conditioning LLC", "url": "https://vastlyresilient.github.io/airmax-solutions-website/", "telephone": "+1-203-675-1656", "email": "info@airmax-solutions.com", "image": "https://vastlyresilient.github.io/airmax-solutions-website/og-image.jpg", "logo": "https://vastlyresilient.github.io/airmax-solutions-website/media/logo-navy-small.png", "address": {"@type": "PostalAddress", "addressLocality": "Milford", "addressRegion": "CT", "postalCode": "06460", "addressCountry": "US"}, "founder": {"@type": "Person", "name": "Victor Rios Jr."}, "knowsLanguage": ["en", "es"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "16:30"}]}, {"@type": "WebSite", "@id": "https://vastlyresilient.github.io/airmax-solutions-website/#website", "name": "AirMax Solutions", "url": "https://vastlyresilient.github.io/airmax-solutions-website/", "inLanguage": "en-US", "publisher": {"@id": "https://vastlyresilient.github.io/airmax-solutions-website/#business"}}, {"@type": "WebPage", "@id": "https://vastlyresilient.github.io/airmax-solutions-website/services/new-systems-and-replacements/#page", "url": "https://vastlyresilient.github.io/airmax-solutions-website/services/new-systems-and-replacements/", "name": "New Heating and Cooling Systems in Milford, CT | AirMax Solutions", "description": "New central air, gas heating and ductwork from AirMax Solutions in Milford, Connecticut. Replacement comes after a diagnosis, never before it.", "isPartOf": {"@id": "https://vastlyresilient.github.io/airmax-solutions-website/#website"}, "about": {"@id": "https://vastlyresilient.github.io/airmax-solutions-website/#business"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://vastlyresilient.github.io/airmax-solutions-website/"}, {"@type": "ListItem", "position": 2, "name": "Services", "item": "https://vastlyresilient.github.io/airmax-solutions-website/services/"}, {"@type": "ListItem", "position": 3, "name": "New systems and replacements", "item": "https://vastlyresilient.github.io/airmax-solutions-website/services/new-systems-and-replacements/"}]}, {"@type": "Service", "name": "New systems and replacements", "description": "New central air, gas heating and ductwork from AirMax Solutions in Milford, Connecticut. Replacement comes after a diagnosis, never before it.", "url": "https://vastlyresilient.github.io/airmax-solutions-website/services/new-systems-and-replacements/", "serviceType": "New systems and replacements", "provider": {"@id": "https://vastlyresilient.github.io/airmax-solutions-website/#business"}, "areaServed": {"@type": "State", "name": "Connecticut"}}]}</script>
 <!--/SEO-->
 <link rel="icon" type="image/png" href="../../media/favicon.png">
-<link rel="preload" href="../../assets/fonts/tasa-orbiter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../../assets/fonts/geist-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css">
-<link rel="stylesheet" href="../../assets/pages.css">
 <script>document.documentElement.className='js'</script>
 <link rel="preconnect" href="https://airmax-solutions-assistant-production.up.railway.app" crossorigin>
 </head>
@@ -38,117 +36,138 @@
 <!-- Written by build.py from content.json. Edit the words there, not here. -->
 
 <!--HEADER-->
-<header class="site-header">
-  <div class="bar">
-    <a class="logo" href="../../" aria-label="AirMax Solutions, home"><img class="n" src="../../media/logo-navy-small.png" width="180" height="141" alt="AirMax Solutions"><img class="w" src="../../media/logo-white.png" width="600" height="489" alt=""></a>
-    <nav class="links" aria-label="Main"><a href="../../services/" aria-current="page">Services</a><a href="../../gallery/">Work</a><a href="../../reviews/">Reviews</a><a href="../../about/">About</a></nav>
-    <div class="cta">
-      <a class="btn call" href="tel:+12036751656"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 2.5h2.6l1.2 3-1.6 1.1a7 7 0 0 0 4.2 4.2l1.1-1.6 3 1.2V13a1 1 0 0 1-1 1A10.5 10.5 0 0 1 2 3.5a1 1 0 0 1 1-1Z"/></svg>Call (203) 675-1656</a>
-      <a class="btn dark" href="../../book/?need=new-systems-and-replacements">Book online <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
-    </div>
-    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mpanel"><i></i></button>
-  </div>
-  <nav class="mpanel" id="mpanel" aria-label="Menu"><a href="../../services/" aria-current="page">Services</a><a href="../../gallery/">Work</a><a href="../../reviews/">Reviews</a><a href="../../about/">About</a></nav>
+<header class="hdr">
+  <nav class="links" aria-label="Quick links">
+    <a href="tel:+12036751656" data-cta="call">Call (203) 675-1656</a>
+    <a href="../../book/?need=new-systems-and-replacements" data-cta="book">Book online</a>
+    <a href="../../services/" aria-current="page">Services</a>
+    <a href="../../reviews/">Reviews</a>
+  </nav>
+  <nav class="mlinks" aria-label="Call or book">
+    <a href="tel:+12036751656" data-cta="call">Call</a>
+    <a href="../../book/?need=new-systems-and-replacements" data-cta="book">Book</a>
+  </nav>
+  <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 </header>
+<div class="blurstrip" id="blurstrip"></div>
+<a id="logo" href="../../" aria-label="AirMax Solutions, home"><svg id="wm" viewBox="0 0 3300 1000" aria-hidden="true"><text x="0" y="0" font-size="1000">AirMax</text></svg></a>
+<div id="cursor" aria-hidden="true"><span>VIEW</span></div>
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="l">
+    <img src="../../media/logo-white.png" alt="AirMax Solutions logo" width="600" height="489">
+    <h3>We are based in <em>Milford</em> and speak Spanish &amp; English.</h3>
+    <div class="clock">8:00–4:30</div>
+    <small>Monday to Friday · (203) 675-1656</small>
+  </div>
+  <nav aria-label="Menu">
+    <a href="../../">Home</a>
+    <a href="../../services/" aria-current="page">Services</a>
+    <a href="../../gallery/">Work</a>
+    <a href="../../reviews/">Reviews</a>
+    <a href="../../about/">About</a>
+    <a href="../../contact/">Contact</a>
+    <a class="s" href="tel:+12036751656">Call (203) 675-1656</a>
+    <a class="s" href="../../book/?need=new-systems-and-replacements">Book online</a>
+  </nav>
+</div>
 <!--/HEADER-->
 
-<main>
-<section class="phead" data-theme-target="light" data-offset="0">
-  <div class="wrap">
-    <div class="row">
-      <div>
-        <p class="eyebrow appear"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg><a href="../">Services</a> · 04 / 06</p>
-        <h1 class="appear" style="transition-delay:0.08s">New systems and replacements</h1>
-        <p class="sub appear" style="transition-delay:0.16s">If a system does need replacing, you should know exactly why, and what is going in.</p>
-      </div>
-      <a class="tlink appear" style="transition-delay:0.16s" href="../">All services <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
+<main id="top">
+<section class="ihero phead" aria-label="New systems and replacements">
+  <div class="ih-media"><div class="ih-img"><img src="../../media/svc-new-systems-and-replacements.webp" width="1376" height="768" alt="A newly installed furnace and sheet-metal ductwork in a clean basement, a level and a drill left on the floor" fetchpriority="high"></div></div>
+  <div class="plusbars" aria-hidden="true"></div>
+  <div class="ih-top"><p class="crumb"><a href="../">Services</a><span class="sep">/</span><span>04 of 06</span></p><div class="ih-serif"><p class="serif"><span>Service</span><span>No. 04—</span></p></div></div>
+  <div class="ih-bot"><h1 class="ih-h1">New systems and replacements</h1><p class="ih-sub"><span class="motif" aria-hidden="true"></span><span>If a system does need replacing, you should know exactly why, and what is going in.</span></p></div>
+</section>
+<section class="blk" aria-label="Overview">
+  <div class="ed rv"><div class="ed-l"><span class="cap">Overview</span><h2>In plain words</h2></div><div class="ed-r"><p class="big">Replacement comes after diagnosis, not before it. If the old system can be repaired safely, you hear that first. When it cannot, the new one is matched to the house: central air, gas heat, the coil and the ductwork that ties them together.</p></div></div>
+  <div class="ed"><div class="ed-l rv"><span class="cap">After the visit</span><h2>What you get</h2></div><div class="ed-r"><ul class="nrows sm"><li class="rv" data-icr><em><span class="icw s20 or" data-ic="check"></span></em><p>A clear account of what is being replaced and why</p></li><li class="rv" data-icr><em><span class="icw s20 or" data-ic="check"></span></em><p>Equipment sized for your home, not the biggest on the list</p></li><li class="rv" data-icr><em><span class="icw s20 or" data-ic="check"></span></em><p>Ductwork sealed and insulated where it needs it</p></li><li class="rv" data-icr><em><span class="icw s20 or" data-ic="check"></span></em><p>A clean job site when the work is done</p></li></ul></div></div>
+  <div class="endpad" style="height:160px"></div>
+</section>
+<section class="bloom" aria-label="what we check">
+  <div class="dotclip" aria-hidden="true"><div class="dot"></div></div>
+  <div class="bh"><h2 class="fit">what we check</h2></div><p class="bp">Five things, looked at on every new systems and replacements visit.</p>
+</section>
+<section class="blk light tight" aria-label="The detail">
+  <div class="ed"><div class="ed-l rv"><span class="cap">On the visit</span><h2>What it covers</h2><span class="icw s56 or" data-ic="airflow"></span></div><div class="ed-r"><ol class="nrows"><li class="rv"><em>{01}</em><p>Whether the old system can still be repaired</p></li><li class="rv"><em>{02}</em><p>The size of the house and how well it holds heat</p></li><li class="rv"><em>{03}</em><p>The ductwork: what stays and what changes</p></li><li class="rv"><em>{04}</em><p>Gas, electrical and venting connections</p></li><li class="rv"><em>{05}</em><p>Where the indoor and outdoor units will sit</p></li></ol></div></div>
+  <div class="ed"><div class="ed-l rv"><span class="cap">When to call</span><h2>Signs you need it</h2></div><div class="ed-r"><ol class="nrows"><li class="rv"><em>{01}</em><p>Repairs keep coming, closer together</p></li><li class="rv"><em>{02}</em><p>A major part has failed and fixing it no longer makes sense</p></li><li class="rv"><em>{03}</em><p>The system cannot keep up on the hottest and coldest days</p></li><li class="rv"><em>{04}</em><p>You are adding central air to a house that never had it</p></li></ol></div></div>
+  <div class="ed"><div class="ed-l rv"><span class="cap">Three steps</span><h2>How it works</h2></div><div class="ed-r"><ol class="nrows steps"><li class="rv"><em>{01}</em><p>Repair is ruled out first<small>A replacement is only talked about once a safe repair is off the table.</small></p></li><li class="rv"><em>{02}</em><p>You see what goes in<small>Which equipment, which ducts stay, and why each choice was made.</small></p></li><li class="rv"><em>{03}</em><p>The swap<small>Old equipment out, new equipment in, connected and tested.</small></p></li></ol></div></div>
+  <div class="ed"><div class="ed-l rv"><span class="cap">Worth knowing</span><h2>Good to know</h2></div><div class="ed-r"><ul class="nrows sm"><li class="rv"><em>—</em><p>The indoor coil and the outdoor unit are a matched pair, which is why they are often replaced together.</p></li><li class="rv"><em>—</em><p>Central air can be added to a house that has warm-air heat, using its existing ducts where they suit.</p></li></ul></div></div>
+</section>
+<section class="blk light" aria-label="Reviews and booking">
+  <div class="lbl rv"><b>Client stories</b><span>Google reviews</span></div>
+  <div class="stories" style="margin-top:70px"><a class="score rv" href="../../reviews/"><img class="sbg" src="../../media/condenser-800.webp" alt="" loading="lazy" width="800" height="600"><small>Google rating</small><strong>4.9</strong><p>from 47 reviews on Google. <span class="ul" style="border-color:#fff">read them</span></p></a><div><div class="feat rv"><p class="cap" style="margin-bottom:22px">A customer on new systems and replacements</p><blockquote>“We replaced our AC unit and coil. They were prompt, knowledgeable and friendly.”</blockquote><cite><b>Shannon G.</b> · Google · a year ago</cite></div></div></div>
+  <div class="ask" data-own-cta>
+      <h2 class="rv">Talk it through.<span>Then decide.</span></h2>
+      <div class="acts rv"><a href="tel:+12036751656" data-icr><span class="icw s28 or" data-ic="phone"></span>Call (203) 675-1656</a><a href="../../book/?need=new-systems-and-replacements" data-icr><span class="icw s28 or" data-ic="cal"></span>Book online</a></div>
     </div>
-    <div class="lead-img appear" style="transition-delay:0.24s"><img src="../../media/svc-new-systems-and-replacements.webp" width="1376" height="768" alt="A newly installed furnace and sheet-metal ductwork in a clean basement, a level and a drill left on the floor" fetchpriority="high"></div>
-  </div>
 </section>
-<section class="sec">
-  <div class="wrap"><p class="say-lg words">Replacement comes after diagnosis, not before it. If the old system can be repaired safely, you hear that first. When it cannot, the new one is matched to the house: central air, gas heat, the coil and the ductwork that ties them together.</p></div>
-</section>
-<section class="sec tight">
-  <div class="wrap split">
-    <div class="side"><p class="eyebrow"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg>On the visit</p><h2>What we check</h2><svg class="ic mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 17.5a2.5 2.5 0 1 1-4 2.03V12"/><path d="M6 12H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 8h12"/><path d="M6.6 15.572A2 2 0 1 0 10 17v-5"/></svg></div>
-    <ol class="main rows">
-      <li class="rise"><span class="idx">01</span>Whether the old system can still be repaired</li>
-      <li class="rise"><span class="idx">02</span>The size of the house and how well it holds heat</li>
-      <li class="rise"><span class="idx">03</span>The ductwork: what stays and what changes</li>
-      <li class="rise"><span class="idx">04</span>Gas, electrical and venting connections</li>
-      <li class="rise"><span class="idx">05</span>Where the indoor and outdoor units will sit</li>
-    </ol>
-  </div>
-</section>
-<section class="sec" data-theme-target="dark" data-offset="420">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="squares"><i></i><i></i></div>
-      <p class="eyebrow"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg>When to call</p>
-      <h2>Signs you need it</h2>
+
+<section class="blk light" aria-label="Questions">
+  <div class="lbl rv"><b>Questions</b><span>about new systems and replacements</span></div>
+  
+  <div class="faqgrid">
+    <div class="faq rv">
+      <details open><summary><span class="q">How do I know it is time to replace?</span><i></i></summary><p>Start with a diagnosis. If a safe repair will hold, that is the first choice. Replacement is for systems that cannot be fixed well.</p></details>
+      <details><summary><span class="q">Can you replace just the outdoor unit?</span><i></i></summary><p>Sometimes. The outdoor unit and the indoor coil work as a pair, so they are often replaced together. You are told which applies to yours.</p></details>
+      <details><summary><span class="q">Do you install gas heating as well as central air?</span><i></i></summary><p>Yes. Central air and gas heat, with the ductwork.</p></details>
+      <details><summary><span class="q">Will my existing ducts work with a new system?</span><i></i></summary><p>Often they do. They are checked first and changed only where they would hold the new system back.</p></details>
     </div>
-    <ul class="signs">
-      <li class="rise"><span class="idx">01</span><p>Repairs keep coming, closer together</p></li>
-      <li class="rise"><span class="idx">02</span><p>A major part has failed and fixing it no longer makes sense</p></li>
-      <li class="rise"><span class="idx">03</span><p>The system cannot keep up on the hottest and coldest days</p></li>
-      <li class="rise"><span class="idx">04</span><p>You are adding central air to a house that never had it</p></li>
-    </ul>
+    <a class="askcard rv zoom" href="../../gallery/#cooling"><img src="../../media/six-condensers-800.webp" srcset="../../media/six-condensers-800.webp 800w, ../../media/six-condensers-1600.webp 1600w" sizes="(max-width:809px) 100vw, 440px" width="1600" height="1200" alt="Six outdoor condensers in a row on a concrete curb beside a building, each with a shut-off box on the wall" loading="lazy" decoding="async"><h4>Real jobs, before you book new systems and replacements.</h4><span class="tlink" style="color:#fff">see cooling and heat pumps</span></a>
   </div>
 </section>
-<section class="sec" data-theme-target="light" data-offset="240">
-  <div class="wrap">
-    <div class="pair">
-      <div class="getp rise"><div><p class="eyebrow"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg>After the visit</p><h2>What you get</h2></div>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>A clear account of what is being replaced and why</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Equipment sized for your home, not the biggest on the list</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ductwork sealed and insulated where it needs it</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>A clean job site when the work is done</li>
-        </ul></div>
-      <figure class="sayp rise"><p class="lab">A customer on this kind of job</p>
-        <blockquote class="quote">"We replaced our AC unit and coil. They were prompt, knowledgeable and friendly."</blockquote>
-        <figcaption class="who">Shannon G.<b>Google review</b></figcaption></figure>
-    </div>
-    <div class="after"><p class="small">Photos of real AirMax jobs like this one are in the gallery.</p><a class="tlink" href="../../gallery/#cooling">See cooling and heat pumps <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></div>
-  </div>
+<section class="blk light" aria-label="More services" style="padding-top:160px">
+  <p class="more-h rv" aria-hidden="true" style="padding-left:0;padding-right:0">More services</p>
 </section>
-<section class="faq">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="squares"><i></i><i></i></div>
-      <p class="eyebrow"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg>FAQ</p>
-      <h2>Questions about new systems and replacements</h2>
-    </div>
-    <ul class="faq-list">
-      <li><button class="qb" type="button" aria-expanded="false">How do I know it is time to replace?<span class="pm" aria-hidden="true"></span></button><div class="fold"><div><p>Start with a diagnosis. If a safe repair will hold, that is the first choice. Replacement is for systems that cannot be fixed well.</p></div></div></li>
-      <li><button class="qb" type="button" aria-expanded="false">Can you replace just the outdoor unit?<span class="pm" aria-hidden="true"></span></button><div class="fold"><div><p>Sometimes. The outdoor unit and the indoor coil work as a pair, so they are often replaced together. You are told which applies to yours.</p></div></div></li>
-      <li><button class="qb" type="button" aria-expanded="false">Do you install gas heating as well as central air?<span class="pm" aria-hidden="true"></span></button><div class="fold"><div><p>Yes. Central air and gas heat, with the ductwork.</p></div></div></li>
-      <li><button class="qb" type="button" aria-expanded="false">Will my existing ducts work with a new system?<span class="pm" aria-hidden="true"></span></button><div class="fold"><div><p>Often they do. They are checked first and changed only where they would hold the new system back.</p></div></div></li>
-    </ul>
-  </div>
+<section class="stack" aria-label="More services">
+  <a class="card noimg" href="../water-heaters/">
+    <div class="bigic" aria-hidden="true"><span class="icw s120 or" data-ic="tank"></span></div>
+    <div class="meta"><div class="row"><h3>Water heaters</h3><span class="line"></span><span class="client"><span class="icw s24 wh" data-ic="tank"></span>Service 05</span></div></div>
+    <span class="go">see this service</span><span class="idx">{01}</span>
+  </a>
+  <a class="card noimg" href="../commercial-heating-and-cooling/">
+    <div class="bigic" aria-hidden="true"><span class="icw s120 or" data-ic="rooftop"></span></div>
+    <div class="meta"><div class="row"><h3>Commercial heating and cooling</h3><span class="line"></span><span class="client"><span class="icw s24 wh" data-ic="rooftop"></span>Service 06</span></div></div>
+    <span class="go">see this service</span><span class="idx">{02}</span>
+  </a>
 </section>
 </main>
 
 <!--FOOTER-->
-<footer class="site-footer">
-  <div class="top"><p class="name">AirMax Solutions</p><span>Milford, Connecticut</span></div>
-  <div class="cols">
-    <div><img src="../../media/logo-white.png" width="600" height="489" loading="lazy" alt="AirMax Solutions"></div>
-    <div><b>Site</b><a href="../../services/">Services</a><a href="../../gallery/">Work</a><a href="../../reviews/">Reviews</a><a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../book/">Book online</a></div>
-    <div><b>Contact</b><a class="li" href="tel:+12036751656"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>(203) 675-1656</a><a class="li" href="mailto:info@airmax-solutions.com"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>info@airmax-solutions.com</a><span class="li"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Milford, Connecticut</span></div>
-    <div><b>Hours</b><span class="li up"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Monday to Friday<br>8:00 AM – 4:30 PM</span></span></div>
-  </div>
-</footer>
+<div class="end">
+  <section class="contact" aria-label="Contact" data-own-cta>
+    <!-- generated scene, atmosphere only -->
+    <img class="bgimg" src="../../media/hero-night-1280.webp" srcset="../../media/hero-night-800.webp 800w, ../../media/hero-night-1280.webp 1280w, ../../media/hero-night-2400.webp 2400w" sizes="100vw" width="2400" height="1350" alt="" loading="lazy" style="--pd:70% 50%">
+    <img class="lg" src="../../media/logo-white.png" alt="AirMax Solutions logo" width="600" height="489" loading="lazy">
+    <h2>Fixed with care.<span>Your comfort is next.</span></h2>
+    <div class="ctas"><a href="tel:+12036751656" data-icr><span class="icw s28 wh" data-ic="phone"></span>call (203) 675-1656</a><a href="../../book/?need=new-systems-and-replacements" data-icr><span class="icw s28 wh" data-ic="cal"></span>book online</a></div>
+  </section>
+  <footer class="footer site-footer">
+    <div class="ftop">
+      <div><div class="fwm"><svg id="fwm" viewBox="0 0 3300 1000" aria-label="AirMax"><text x="0" y="0" font-size="1000">AirMax</text></svg></div>
+        <p class="serif"><span>Heating</span><span>&amp; Air—</span></p></div>
+      <div><p class="based">We are based in <em>Milford</em> and speak Spanish &amp; English.</p><div class="clock fline" data-icr><span class="icw s40 or" data-ic="clock"></span>8:00–4:30</div><small>Monday to Friday</small></div>
+    </div>
+    <div class="fmid">
+      <div><nav aria-label="Footer"><a href="../../services/">Services</a><a href="../../gallery/">Work</a><a href="../../reviews/">Reviews</a><a href="../../about/">About</a></nav></div>
+      <div><nav aria-label="Contact"><a href="../../book/?need=new-systems-and-replacements">Book online</a><a href="tel:+12036751656">Call</a><a href="mailto:info@airmax-solutions.com">Email</a><a href="../../contact/">Contact</a></nav></div>
+      <div class="cta-col"><h4>Stay comfortable.</h4><p>Call (203) 675-1656 or write to info@airmax-solutions.com. We answer Monday to Friday, 8:00 AM – 4:30 PM.</p></div>
+    </div>
+    <div class="fbot">
+      <div><p class="fline" data-icr><span class="icw s24 or" data-ic="pin"></span><span><b>AirMax Solutions</b> · Milford, Connecticut</span></p><a class="ph" href="tel:+12036751656">(203) 675-1656</a></div>
+      <p>Family owned. Homes and businesses.</p>
+      <img src="../../media/logo-navy-small.png" alt="AirMax Solutions logo" width="180" height="141" loading="lazy">
+    </div>
+  </footer>
+</div>
 <!--/FOOTER-->
 
 <!--ACTIONBAR-->
-<nav class="actionbar" aria-label="Call or book">
-  <a class="btn call" href="tel:+12036751656"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 2.5h2.6l1.2 3-1.6 1.1a7 7 0 0 0 4.2 4.2l1.1-1.6 3 1.2V13a1 1 0 0 1-1 1A10.5 10.5 0 0 1 2 3.5a1 1 0 0 1 1-1Z"/></svg>Call</a>
-  <a class="btn dark" href="../../book/?need=new-systems-and-replacements">Book online <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
-</nav>
+<!-- No separate phone bar: the header's CALL and BOOK stay on screen at every width. -->
 <!--/ACTIONBAR-->
 
+<script src="../../assets/icons.js" defer></script>
+<script src="../../assets/lenis.js" defer></script>
 <!--chat-->
 <div class="assist" data-api="https://airmax-solutions-assistant-production.up.railway.app" data-base="../../">
   <button type="button" class="assist-fab" aria-controls="assist-panel" aria-expanded="false" aria-label="Ask AirMax a question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg><span>Ask AirMax</span></button>
@@ -157,7 +176,7 @@
     <div class="assist-log" aria-live="polite"></div>
     <div class="assist-chips" aria-label="Suggested questions"></div>
     <form class="assist-form"><label class="assist-sr" for="assist-q">Your question</label><textarea id="assist-q" rows="1" maxlength="1000" placeholder="Ask about your heating or cooling&hellip;" enterkeyhint="send"></textarea><button type="submit" aria-label="Send question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button></form>
-    <div class="assist-acts"><a class="call" href="tel:+12036751656">Call</a><a href="mailto:info@airmax-solutions.com">Email</a><a class="bk" href="../../book/">Book online</a></div>
+    <div class="assist-acts"><a class="call" href="tel:+12036751656">Call</a><a href="mailto:info@airmax-solutions.com">Email</a><a class="bk" href="../../book/?need=new-systems-and-replacements">Book online</a></div>
   </section>
 </div>
 <script src="../../assets/assist.js" defer></script>

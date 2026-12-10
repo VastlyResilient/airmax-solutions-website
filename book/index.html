@@ -27,10 +27,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HVACBusiness", "@id": "https://vastlyresilient.github.io/airmax-solutions-website/#business", "name": "AirMax Solutions", "legalName": "Airmax Solutions Heating and Air Conditioning LLC", "url": "https://vastlyresilient.github.io/airmax-solutions-website/", "telephone": "+1-203-675-1656", "email": "info@airmax-solutions.com", "image": "https://vastlyresilient.github.io/airmax-solutions-website/og-image.jpg", "logo": "https://vastlyresilient.github.io/airmax-solutions-website/media/logo-navy-small.png", "address": {"@type": "PostalAddress", "addressLocality": "Milford", "addressRegion": "CT", "postalCode": "06460", "addressCountry": "US"}, "founder": {"@type": "Person", "name": "Victor Rios Jr."}, "knowsLanguage": ["en", "es"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "16:30"}]}, {"@type": "WebSite", "@id": "https://vastlyresilient.github.io/airmax-solutions-website/#website", "name": "AirMax Solutions", "url": "https://vastlyresilient.github.io/airmax-solutions-website/", "inLanguage": "en-US", "publisher": {"@id": "https://vastlyresilient.github.io/airmax-solutions-website/#business"}}, {"@type": "WebPage", "@id": "https://vastlyresilient.github.io/airmax-solutions-website/book/#page", "url": "https://vastlyresilient.github.io/airmax-solutions-website/book/", "name": "Book a Visit | AirMax Solutions, Milford CT", "description": "Book a heating or cooling visit with AirMax Solutions in five short steps. This booking page is a demo: no calendar is connected yet and nothing is sent.", "isPartOf": {"@id": "https://vastlyresilient.github.io/airmax-solutions-website/#website"}, "about": {"@id": "https://vastlyresilient.github.io/airmax-solutions-website/#business"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://vastlyresilient.github.io/airmax-solutions-website/"}, {"@type": "ListItem", "position": 2, "name": "Book a visit", "item": "https://vastlyresilient.github.io/airmax-solutions-website/book/"}]}]}</script>
 <!--/SEO-->
 <link rel="icon" type="image/png" href="../media/favicon.png">
-<link rel="preload" href="../assets/fonts/tasa-orbiter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/geist-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="../assets/pages.css">
 <link rel="stylesheet" href="../assets/book.css">
 <script>document.documentElement.className='js'</script>
 <link rel="preconnect" href="https://airmax-solutions-assistant-production.up.railway.app" crossorigin>
@@ -39,64 +37,84 @@
 <!-- Written by build.py from content.json. Edit the words there, not here. -->
 
 <!--HEADER-->
-<header class="site-header">
-  <div class="bar">
-    <a class="logo" href="../" aria-label="AirMax Solutions, home"><img class="n" src="../media/logo-navy-small.png" width="180" height="141" alt="AirMax Solutions"><img class="w" src="../media/logo-white.png" width="600" height="489" alt=""></a>
-    <nav class="links" aria-label="Main"><a href="../services/">Services</a><a href="../gallery/">Work</a><a href="../reviews/">Reviews</a><a href="../about/">About</a></nav>
-    <div class="cta">
-      <a class="btn call" href="tel:+12036751656"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 2.5h2.6l1.2 3-1.6 1.1a7 7 0 0 0 4.2 4.2l1.1-1.6 3 1.2V13a1 1 0 0 1-1 1A10.5 10.5 0 0 1 2 3.5a1 1 0 0 1 1-1Z"/></svg>Call (203) 675-1656</a>
-      <a class="btn dark" href="../book/">Book online <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
-    </div>
-    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mpanel"><i></i></button>
-  </div>
-  <nav class="mpanel" id="mpanel" aria-label="Menu"><a href="../services/">Services</a><a href="../gallery/">Work</a><a href="../reviews/">Reviews</a><a href="../about/">About</a></nav>
+<header class="hdr">
+  <nav class="links" aria-label="Quick links">
+    <a href="tel:+12036751656" data-cta="call">Call (203) 675-1656</a>
+    <a href="../book/" data-cta="book">Book online</a>
+    <a href="../services/">Services</a>
+    <a href="../reviews/">Reviews</a>
+  </nav>
+  <nav class="mlinks" aria-label="Call or book">
+    <a href="tel:+12036751656" data-cta="call">Call</a>
+    <a href="../book/" data-cta="book">Book</a>
+  </nav>
+  <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 </header>
+<div class="blurstrip" id="blurstrip"></div>
+<a id="logo" href="../" aria-label="AirMax Solutions, home"><svg id="wm" viewBox="0 0 3300 1000" aria-hidden="true"><text x="0" y="0" font-size="1000">AirMax</text></svg></a>
+<div id="cursor" aria-hidden="true"><span>VIEW</span></div>
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="l">
+    <img src="../media/logo-white.png" alt="AirMax Solutions logo" width="600" height="489">
+    <h3>We are based in <em>Milford</em> and speak Spanish &amp; English.</h3>
+    <div class="clock">8:00–4:30</div>
+    <small>Monday to Friday · (203) 675-1656</small>
+  </div>
+  <nav aria-label="Menu">
+    <a href="../">Home</a>
+    <a href="../services/">Services</a>
+    <a href="../gallery/">Work</a>
+    <a href="../reviews/">Reviews</a>
+    <a href="../about/">About</a>
+    <a href="../contact/">Contact</a>
+    <a class="s" href="tel:+12036751656">Call (203) 675-1656</a>
+    <a class="s" href="../book/">Book online</a>
+  </nav>
+</div>
 <!--/HEADER-->
 
-<main>
-<section class="phead" data-theme-target="light" data-offset="0">
-  <div class="wrap">
-    <div class="row">
-      <div>
-        <p class="eyebrow appear"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg>Book online · demo</p>
-        <h1 class="appear" style="transition-delay:0.08s">Book a visit</h1>
-        <p class="sub appear" style="transition-delay:0.16s">Five short steps, about a minute. This page is a demo: no calendar is connected yet, so nothing is sent.</p>
-      </div>
-    </div>
-  </div>
+<main id="top">
+<section class="ihero phead short" aria-label="Book a visit">
+  <div class="ih-media"><div class="ih-img"><img src="../media/cine-heatpump-1280.webp" srcset="../media/cine-heatpump-800.webp 800w, ../media/cine-heatpump-1280.webp 1280w, ../media/cine-heatpump-2400.webp 2400w" sizes="100vw" width="2400" height="1350" alt="A heat pump outdoor unit on a raised stand in the snow at dusk, beside a white house with warmly lit windows" style="--pd:50% 50%;--pp:62% 50%" fetchpriority="high"></div></div>
+  <div class="plusbars" aria-hidden="true"></div>
+  <div class="ih-top"><p class="crumb">Book online <span class="sep">/</span> demo</p><div class="ih-serif"><p class="serif"><span>Winter dusk—</span></p></div></div>
+  <div class="ih-bot"><h1 class="ih-h1">Book a visit</h1><p class="ih-sub"><span class="motif" aria-hidden="true"></span><span>Five short steps, about a minute. This page is a demo: no calendar is connected yet, so nothing is sent.</span></p></div>
 </section>
-<section class="bk" aria-label="Book a visit">
-  <div class="wrap">
+<section class="bloom" aria-label="Booking">
+  <div class="dotclip" aria-hidden="true"><div class="dot"></div></div>
+  <div class="bh"><h2 class="fit">five short steps</h2></div>
+</section>
+<section class="bk blk light tight end-pad" aria-label="Book a visit">
   <div class="bk-grid">
-  <form class="bk-panel appear" style="transition-delay:0.24s" novalidate data-towns='[]' data-phone="(203) 675-1656" data-brand="AirMax Solutions" data-windows='[["8–10 AM", 8], ["10 AM–12 PM", 10], ["12–2 PM", 12], ["2–4 PM", 14]]' data-closed='[0, 6]'>
+  <form class="bk-panel rv" novalidate data-towns='[]' data-phone="(203) 675-1656" data-brand="AirMax Solutions" data-windows='[["8–10 AM", 8], ["10 AM–12 PM", 10], ["12–2 PM", 12], ["2–4 PM", 14]]' data-closed='[0, 6]'>
     <!-- data-towns is empty on purpose: there is no confirmed list of towns served, so no "out of area" note is shown.
          data-closed [0,6]: closed Sunday and Saturday. Windows sit inside the published hours, Monday to Friday 8:00 to 4:30. -->
-    <ol class="bk-steps" aria-label="Booking steps"><li class="on"><span>01</span>Service</li><li><span>02</span>System</li><li><span>03</span>Time</li><li><span>04</span>Details</li><li><span>05</span>Review</li></ol>
+    <ol class="bk-steps" aria-label="Booking steps"><li class="on"><span>{01}</span>Service</li><li><span>{02}</span>System</li><li><span>{03}</span>Time</li><li><span>{04}</span>Details</li><li><span>{05}</span>Review</li></ol>
 
     <fieldset class="bk-step" data-step="0"><legend>What do you need?</legend>
       <div class="bk-tiles">
-        <label class="bk-tile"><input type="radio" name="need" value="ac-repair"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 20-1.25-2.5L6 18"/><path d="M10 4 8.75 6.5 6 6"/><path d="m14 20 1.25-2.5L18 18"/><path d="m14 4 1.25 2.5L18 6"/><path d="m17 21-3-6h-4"/><path d="m17 3-3 6 1.5 3"/><path d="M2 12h6.5L10 9"/><path d="m20 10-1.5 2 1.5 2"/><path d="M22 12h-6.5L14 15"/><path d="m4 10 1.5 2L4 14"/><path d="m7 21 3-6-1.5-3"/><path d="m7 3 3 6h4"/></svg></span><span class="tx"><b>Air conditioning repair</b><small>Not cooling as it should</small></span></label>
-        <label class="bk-tile"><input type="radio" name="need" value="heating-repair-and-tune-ups"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg></span><span class="tx"><b>Heating repair or tune-up</b><small>Oil burner or warm-air heat</small></span></label>
-        <label class="bk-tile"><input type="radio" name="need" value="heat-pumps-and-mini-splits"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618l1.45-5.412Z"/><path d="M12 12v.01"/></svg></span><span class="tx"><b>Heat pump or mini-split</b><small>Install, repair or service</small></span></label>
-        <label class="bk-tile"><input type="radio" name="need" value="new-systems-and-replacements"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></span><span class="tx"><b>New system</b><small>A replacement or a first install</small></span></label>
-        <label class="bk-tile"><input type="radio" name="need" value="water-heaters"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></svg></span><span class="tx"><b>Water heater</b><small>Heat-pump water heaters</small></span></label>
-        <label class="bk-tile"><input type="radio" name="need" value="commercial-heating-and-cooling"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></span><span class="tx"><b>Commercial</b><small>Rooftop units and ductwork</small></span></label>
-        <label class="bk-tile"><input type="radio" name="need" value="no-heat-or-no-cooling" data-urgent><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span><span class="tx"><b>No heat or no cooling</b><small>The system has stopped</small></span></label>
-        <label class="bk-tile"><input type="radio" name="need" value="not-sure"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span class="tx"><b>Not sure</b><small>Describe it and we will work it out</small></span></label>
+        <label class="bk-tile" data-icr><input type="radio" name="need" value="ac-repair"><span class="bi"><span class="icw s28 or" data-ic="snow"></span></span><span class="tx"><b>Air conditioning repair</b><small>Not cooling as it should</small></span></label>
+        <label class="bk-tile" data-icr><input type="radio" name="need" value="heating-repair-and-tune-ups"><span class="bi"><span class="icw s28 or" data-ic="flame"></span></span><span class="tx"><b>Heating repair or tune-up</b><small>Oil burner or warm-air heat</small></span></label>
+        <label class="bk-tile" data-icr><input type="radio" name="need" value="heat-pumps-and-mini-splits"><span class="bi"><span class="icw s28 or" data-ic="heatpump"></span></span><span class="tx"><b>Heat pump or mini-split</b><small>Install, repair or service</small></span></label>
+        <label class="bk-tile" data-icr><input type="radio" name="need" value="new-systems-and-replacements"><span class="bi"><span class="icw s28 or" data-ic="clipboard"></span></span><span class="tx"><b>New system</b><small>A replacement or a first install</small></span></label>
+        <label class="bk-tile" data-icr><input type="radio" name="need" value="water-heaters"><span class="bi"><span class="icw s28 or" data-ic="tank"></span></span><span class="tx"><b>Water heater</b><small>Heat-pump water heaters</small></span></label>
+        <label class="bk-tile" data-icr><input type="radio" name="need" value="commercial-heating-and-cooling"><span class="bi"><span class="icw s28 or" data-ic="building"></span></span><span class="tx"><b>Commercial</b><small>Rooftop units and ductwork</small></span></label>
+        <label class="bk-tile" data-icr><input type="radio" name="need" value="no-heat-or-no-cooling" data-urgent><span class="bi"><span class="icw s28 or" data-ic="alert"></span></span><span class="tx"><b>No heat or no cooling</b><small>The system has stopped</small></span></label>
+        <label class="bk-tile" data-icr><input type="radio" name="need" value="not-sure"><span class="bi"><span class="icw s28 or" data-ic="help"></span></span><span class="tx"><b>Not sure</b><small>Describe it and we will work it out</small></span></label>
       </div>
-      <div class="bk-urgent" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><p><b>No heat or no cooling?</b> Calling is fastest. The Call button dials <span class="nw">(203) 675-1656</span>, Monday to Friday, 8:00 AM to 4:30 PM. You can still pick a time here.</p></div>
+      <div class="bk-urgent" hidden><span class="icw s24 or" data-ic="alert"></span><p><b>No heat or no cooling?</b> Calling is fastest. The Call button dials <span class="nw">(203) 675-1656</span>, Monday to Friday, 8:00 AM to 4:30 PM. You can still pick a time here.</p></div>
     </fieldset>
 
     <fieldset class="bk-step" data-step="1" hidden><legend>Which system is it?</legend>
       <div class="bk-list">
-        <label class="bk-row"><input type="radio" name="system" value="Furnace"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 8c2-3-2-3 0-6"/><path d="M15.5 8c2-3-2-3 0-6"/><path d="M6 10h.01"/><path d="M6 14h.01"/><path d="M10 16v-4"/><path d="M14 16v-4"/><path d="M18 16v-4"/><path d="M20 6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"/><path d="M5 20v2"/><path d="M19 20v2"/></svg></span><span class="tx"><b>Furnace</b><small>Warm air through vents</small></span><span class="rd" aria-hidden="true"></span></label>
-        <label class="bk-row"><input type="radio" name="system" value="Central air"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 17.5a2.5 2.5 0 1 1-4 2.03V12"/><path d="M6 12H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 8h12"/><path d="M6.6 15.572A2 2 0 1 0 10 17v-5"/></svg></span><span class="tx"><b>Central air conditioning</b><small>Outdoor unit with a fan on top</small></span><span class="rd" aria-hidden="true"></span></label>
-        <label class="bk-row"><input type="radio" name="system" value="Heat pump or mini-split"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618l1.45-5.412Z"/><path d="M12 12v.01"/></svg></span><span class="tx"><b>Heat pump or mini-split</b><small>Heats and cools, ducted or on the wall</small></span><span class="rd" aria-hidden="true"></span></label>
-        <label class="bk-row"><input type="radio" name="system" value="Water heater"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></svg></span><span class="tx"><b>Water heater</b><small>The hot water tank</small></span><span class="rd" aria-hidden="true"></span></label>
-        <label class="bk-row"><input type="radio" name="system" value="Rooftop unit"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></span><span class="tx"><b>Rooftop unit</b><small>On a shop, restaurant or office</small></span><span class="rd" aria-hidden="true"></span></label>
-        <label class="bk-row"><input type="radio" name="system" value="Ductwork"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg></span><span class="tx"><b>Ductwork and vents</b><small>Airflow or new duct runs</small></span><span class="rd" aria-hidden="true"></span></label>
-        <label class="bk-row"><input type="radio" name="system" value="Humidifier"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span><span class="tx"><b>Humidifier</b><small>Fitted to the heating system</small></span><span class="rd" aria-hidden="true"></span></label>
-        <label class="bk-row"><input type="radio" name="system" value="Not sure"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span class="tx"><b>Not sure</b><small>We will check on the visit</small></span><span class="rd" aria-hidden="true"></span></label>
+        <label class="bk-row" data-icr><input type="radio" name="system" value="Furnace"><span class="bi"><span class="icw s24 or" data-ic="furnace"></span></span><span class="tx"><b>Furnace</b><small>Warm air through vents</small></span><span class="rd" aria-hidden="true"></span></label>
+        <label class="bk-row" data-icr><input type="radio" name="system" value="Central air"><span class="bi"><span class="icw s24 or" data-ic="airflow"></span></span><span class="tx"><b>Central air conditioning</b><small>Outdoor unit with a fan on top</small></span><span class="rd" aria-hidden="true"></span></label>
+        <label class="bk-row" data-icr><input type="radio" name="system" value="Heat pump or mini-split"><span class="bi"><span class="icw s24 or" data-ic="heatpump"></span></span><span class="tx"><b>Heat pump or mini-split</b><small>Heats and cools, ducted or on the wall</small></span><span class="rd" aria-hidden="true"></span></label>
+        <label class="bk-row" data-icr><input type="radio" name="system" value="Water heater"><span class="bi"><span class="icw s24 or" data-ic="tank"></span></span><span class="tx"><b>Water heater</b><small>The hot water tank</small></span><span class="rd" aria-hidden="true"></span></label>
+        <label class="bk-row" data-icr><input type="radio" name="system" value="Rooftop unit"><span class="bi"><span class="icw s24 or" data-ic="building"></span></span><span class="tx"><b>Rooftop unit</b><small>On a shop, restaurant or office</small></span><span class="rd" aria-hidden="true"></span></label>
+        <label class="bk-row" data-icr><input type="radio" name="system" value="Ductwork"><span class="bi"><span class="icw s24 or" data-ic="duct"></span></span><span class="tx"><b>Ductwork and vents</b><small>Airflow or new duct runs</small></span><span class="rd" aria-hidden="true"></span></label>
+        <label class="bk-row" data-icr><input type="radio" name="system" value="Humidifier"><span class="bi"><span class="icw s24 or" data-ic="drop"></span></span><span class="tx"><b>Humidifier</b><small>Fitted to the heating system</small></span><span class="rd" aria-hidden="true"></span></label>
+        <label class="bk-row" data-icr><input type="radio" name="system" value="Not sure"><span class="bi"><span class="icw s24 or" data-ic="help"></span></span><span class="tx"><b>Not sure</b><small>We will check on the visit</small></span><span class="rd" aria-hidden="true"></span></label>
       </div>
       <p class="bk-sub">Fuel, if you know it</p>
       <div class="bk-list four"><label class="bk-row"><input type="radio" name="fuel" value="Gas"><span class="tx"><b>Gas</b></span><span class="rd" aria-hidden="true"></span></label><label class="bk-row"><input type="radio" name="fuel" value="Oil"><span class="tx"><b>Oil</b></span><span class="rd" aria-hidden="true"></span></label><label class="bk-row"><input type="radio" name="fuel" value="Electric"><span class="tx"><b>Electric</b></span><span class="rd" aria-hidden="true"></span></label><label class="bk-row"><input type="radio" name="fuel" value="Not sure"><span class="tx"><b>Not sure</b></span><span class="rd" aria-hidden="true"></span></label></div>
@@ -115,7 +133,7 @@
         <label class="wide">Street address<input name="street" autocomplete="street-address" required></label>
         <div class="bk-f"><label>Town<input name="town" autocomplete="address-level2" required></label><small>Not sure we come out to your town? Call and ask.</small></div>
         <label class="wide"><span>Anything we should know? <span class="opt">(optional)</span></span><textarea name="notes" rows="3" placeholder="Error codes, noises, when it started"></textarea></label>
-        <label class="bk-photo wide"><input type="file" name="photos" accept="image/*" multiple><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></svg>Add photos of the unit or the problem <span class="opt">(optional)</span></span></label>
+        <label class="bk-photo wide"><input type="file" name="photos" accept="image/*" multiple><span><span class="icw s24 or" data-ic="camera"></span>Add photos of the unit or the problem <span class="opt">(optional)</span></span></label>
         <div class="bk-thumbs" aria-live="polite"></div>
       </div>
     </fieldset>
@@ -130,43 +148,58 @@
       <h2>Demo booking complete</h2>
       <p class="bk-when"></p>
       <p><b>Nothing was sent: this is a demo.</b> Once this page is connected to the AirMax Solutions calendar, a booking will reach the office and your arrival window will be confirmed by phone.</p>
-      <div class="acts"><button type="button" class="btn dark bk-ics">Add to calendar</button><button type="button" class="bk-again">Book another visit</button></div>
+      <div class="acts"><button type="button" class="btn bk-ics">Add to calendar</button><button type="button" class="bk-again">Book another visit</button></div>
     </div>
 
     <p class="bk-err" role="alert" hidden></p>
-    <div class="bk-nav"><button type="button" class="bk-back" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Back</button><button type="button" class="btn bk-next">Continue</button></div>
+    <div class="bk-nav"><button type="button" class="bk-back" hidden><span class="icw s20 " data-ic="arrowl"></span>Back</button><button type="button" class="btn bk-next">Continue</button></div>
   </form>
 
-  <aside class="bk-side appear" style="transition-delay:0.32s">
+  <aside class="bk-side rv">
     <h2>Your visit</h2>
     <dl class="bk-sum"><div><dt>Service</dt><dd data-sum="need">Not chosen yet</dd></div><div><dt>System</dt><dd data-sum="system">Not chosen yet</dd></div><div><dt>Arrival</dt><dd data-sum="time">Not chosen yet</dd></div><div><dt>Where</dt><dd data-sum="where">Not entered yet</dd></div></dl>
-    <ul class="bk-trust"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>4.9 on Google from 47 reviews</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>A+ BBB rating</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Hablamos español</li></ul>
+    <ul class="bk-trust"><li data-icr><span class="icw s20 or" data-ic="star"></span>4.9 on Google from 47 reviews</li><li data-icr><span class="icw s20 or" data-ic="aplus"></span>A+ BBB rating</li><li data-icr><span class="icw s20 or" data-ic="speech"></span>Hablamos español</li></ul>
     <p class="bk-talk">Rather talk? The Call button dials <span class="nw">(203) 675-1656</span>.</p>
   </aside>
-  </div>
   </div>
 </section>
 </main>
 
 <!--FOOTER-->
-<footer class="site-footer">
-  <div class="top"><p class="name">AirMax Solutions</p><span>Milford, Connecticut</span></div>
-  <div class="cols">
-    <div><img src="../media/logo-white.png" width="600" height="489" loading="lazy" alt="AirMax Solutions"></div>
-    <div><b>Site</b><a href="../services/">Services</a><a href="../gallery/">Work</a><a href="../reviews/">Reviews</a><a href="../about/">About</a><a href="../contact/">Contact</a><a href="../book/">Book online</a></div>
-    <div><b>Contact</b><a class="li" href="tel:+12036751656"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>(203) 675-1656</a><a class="li" href="mailto:info@airmax-solutions.com"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>info@airmax-solutions.com</a><span class="li"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Milford, Connecticut</span></div>
-    <div><b>Hours</b><span class="li up"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Monday to Friday<br>8:00 AM – 4:30 PM</span></span></div>
-  </div>
-</footer>
+<div class="end">
+  <section class="contact" aria-label="Contact" data-own-cta>
+    <!-- generated scene, atmosphere only -->
+    <img class="bgimg" src="../media/hero-night-1280.webp" srcset="../media/hero-night-800.webp 800w, ../media/hero-night-1280.webp 1280w, ../media/hero-night-2400.webp 2400w" sizes="100vw" width="2400" height="1350" alt="" loading="lazy" style="--pd:70% 50%">
+    <img class="lg" src="../media/logo-white.png" alt="AirMax Solutions logo" width="600" height="489" loading="lazy">
+    <h2>Fixed with care.<span>Your comfort is next.</span></h2>
+    <div class="ctas"><a href="tel:+12036751656" data-icr><span class="icw s28 wh" data-ic="phone"></span>call (203) 675-1656</a><a href="../book/" data-icr><span class="icw s28 wh" data-ic="cal"></span>book online</a></div>
+  </section>
+  <footer class="footer site-footer">
+    <div class="ftop">
+      <div><div class="fwm"><svg id="fwm" viewBox="0 0 3300 1000" aria-label="AirMax"><text x="0" y="0" font-size="1000">AirMax</text></svg></div>
+        <p class="serif"><span>Heating</span><span>&amp; Air—</span></p></div>
+      <div><p class="based">We are based in <em>Milford</em> and speak Spanish &amp; English.</p><div class="clock fline" data-icr><span class="icw s40 or" data-ic="clock"></span>8:00–4:30</div><small>Monday to Friday</small></div>
+    </div>
+    <div class="fmid">
+      <div><nav aria-label="Footer"><a href="../services/">Services</a><a href="../gallery/">Work</a><a href="../reviews/">Reviews</a><a href="../about/">About</a></nav></div>
+      <div><nav aria-label="Contact"><a href="../book/">Book online</a><a href="tel:+12036751656">Call</a><a href="mailto:info@airmax-solutions.com">Email</a><a href="../contact/">Contact</a></nav></div>
+      <div class="cta-col"><h4>Stay comfortable.</h4><p>Call (203) 675-1656 or write to info@airmax-solutions.com. We answer Monday to Friday, 8:00 AM – 4:30 PM.</p></div>
+    </div>
+    <div class="fbot">
+      <div><p class="fline" data-icr><span class="icw s24 or" data-ic="pin"></span><span><b>AirMax Solutions</b> · Milford, Connecticut</span></p><a class="ph" href="tel:+12036751656">(203) 675-1656</a></div>
+      <p>Family owned. Homes and businesses.</p>
+      <img src="../media/logo-navy-small.png" alt="AirMax Solutions logo" width="180" height="141" loading="lazy">
+    </div>
+  </footer>
+</div>
 <!--/FOOTER-->
 
 <!--ACTIONBAR-->
-<nav class="actionbar" aria-label="Call or book">
-  <a class="btn call" href="tel:+12036751656"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 2.5h2.6l1.2 3-1.6 1.1a7 7 0 0 0 4.2 4.2l1.1-1.6 3 1.2V13a1 1 0 0 1-1 1A10.5 10.5 0 0 1 2 3.5a1 1 0 0 1 1-1Z"/></svg>Call</a>
-  <a class="btn dark" href="../book/">Book online <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
-</nav>
+<!-- No separate phone bar: the header's CALL and BOOK stay on screen at every width. -->
 <!--/ACTIONBAR-->
 
+<script src="../assets/icons.js" defer></script>
+<script src="../assets/lenis.js" defer></script>
 <!--chat-->
 <div class="assist" data-api="https://airmax-solutions-assistant-production.up.railway.app" data-base="../">
   <button type="button" class="assist-fab" aria-controls="assist-panel" aria-expanded="false" aria-label="Ask AirMax a question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg><span>Ask AirMax</span></button>

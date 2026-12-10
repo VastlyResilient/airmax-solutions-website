@@ -27,297 +27,242 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HVACBusiness", "@id": "https://vastlyresilient.github.io/airmax-solutions-website/#business", "name": "AirMax Solutions", "legalName": "Airmax Solutions Heating and Air Conditioning LLC", "url": "https://vastlyresilient.github.io/airmax-solutions-website/", "telephone": "+1-203-675-1656", "email": "info@airmax-solutions.com", "image": "https://vastlyresilient.github.io/airmax-solutions-website/og-image.jpg", "logo": "https://vastlyresilient.github.io/airmax-solutions-website/media/logo-navy-small.png", "address": {"@type": "PostalAddress", "addressLocality": "Milford", "addressRegion": "CT", "postalCode": "06460", "addressCountry": "US"}, "founder": {"@type": "Person", "name": "Victor Rios Jr."}, "knowsLanguage": ["en", "es"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "16:30"}]}, {"@type": "WebSite", "@id": "https://vastlyresilient.github.io/airmax-solutions-website/#website", "name": "AirMax Solutions", "url": "https://vastlyresilient.github.io/airmax-solutions-website/", "inLanguage": "en-US", "publisher": {"@id": "https://vastlyresilient.github.io/airmax-solutions-website/#business"}}, {"@type": "WebPage", "@id": "https://vastlyresilient.github.io/airmax-solutions-website/#page", "url": "https://vastlyresilient.github.io/airmax-solutions-website/", "name": "AirMax Solutions | Heating and Air Conditioning in Milford, Connecticut", "description": "AirMax Solutions is a family-owned heating and cooling company in Milford, Connecticut, for homes and businesses. Hablamos español.", "isPartOf": {"@id": "https://vastlyresilient.github.io/airmax-solutions-website/#website"}, "about": {"@id": "https://vastlyresilient.github.io/airmax-solutions-website/#business"}}]}</script>
 <!--/SEO-->
 <link rel="icon" type="image/png" href="media/favicon.png">
-<link rel="preload" href="assets/fonts/tasa-orbiter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/geist-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="media/hero-snow-2400.webp" imagesrcset="media/hero-snow-1280.webp 1280w, media/hero-snow-2400.webp 2400w" imagesizes="100vw" media="(min-width: 810px)">
+<link rel="preload" as="image" href="media/hero-snow-tall-1080.webp" imagesrcset="media/hero-snow-tall-720.webp 720w, media/hero-snow-tall-1080.webp 1080w, media/hero-snow-tall-1530.webp 1530w" imagesizes="100vw" media="(max-width: 809.98px)">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/home.css">
 <script>document.documentElement.className='js'</script>
 <link rel="preconnect" href="https://airmax-solutions-assistant-production.up.railway.app" crossorigin>
 </head>
-<body>
+<body class="home">
+<!-- Home page: hand-made (variation G, Arpeggio). build.py copies the HEADER, ACTIONBAR and FOOTER blocks below into every other page. -->
+<div id="shutter" aria-hidden="true"></div>
 
 <!--HEADER-->
-<header class="site-header">
-  <div class="bar">
-    <a class="logo" href="./" aria-label="AirMax Solutions, home"><img class="n" src="media/logo-navy-small.png" width="180" height="141" alt="AirMax Solutions"><img class="w" src="media/logo-white.png" width="600" height="489" alt=""></a>
-    <nav class="links" aria-label="Main"><a href="services/">Services</a><a href="gallery/">Work</a><a href="reviews/">Reviews</a><a href="about/">About</a></nav>
-    <div class="cta">
-      <a class="btn call" href="tel:+12036751656"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 2.5h2.6l1.2 3-1.6 1.1a7 7 0 0 0 4.2 4.2l1.1-1.6 3 1.2V13a1 1 0 0 1-1 1A10.5 10.5 0 0 1 2 3.5a1 1 0 0 1 1-1Z"/></svg>Call (203) 675-1656</a>
-      <a class="btn dark" href="book/">Book online <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
-    </div>
-    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mpanel"><i></i></button>
-  </div>
-  <nav class="mpanel" id="mpanel" aria-label="Menu"><a href="services/">Services</a><a href="gallery/">Work</a><a href="reviews/">Reviews</a><a href="about/">About</a></nav>
+<header class="hdr">
+  <nav class="links" aria-label="Quick links">
+    <a href="tel:+12036751656" data-cta="call">Call (203) 675-1656</a>
+    <a href="book/" data-cta="book">Book online</a>
+    <a href="services/">Services</a>
+    <a href="reviews/">Reviews</a>
+  </nav>
+  <nav class="mlinks" aria-label="Call or book">
+    <a href="tel:+12036751656" data-cta="call">Call</a>
+    <a href="book/" data-cta="book">Book</a>
+  </nav>
+  <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 </header>
+<div class="blurstrip" id="blurstrip"></div>
+<a id="logo" href="./" aria-label="AirMax Solutions, home"><svg id="wm" viewBox="0 0 3300 1000" aria-hidden="true"><text x="0" y="0" font-size="1000">AirMax</text></svg></a>
+<div id="cursor" aria-hidden="true"><span>VIEW</span></div>
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="l">
+    <img src="media/logo-white.png" alt="AirMax Solutions logo" width="600" height="489">
+    <h3>We are based in <em>Milford</em> and speak Spanish &amp; English.</h3>
+    <div class="clock">8:00–4:30</div>
+    <small>Monday to Friday · (203) 675-1656</small>
+  </div>
+  <nav aria-label="Menu">
+    <a href="./">Home</a>
+    <a href="services/">Services</a>
+    <a href="gallery/">Work</a>
+    <a href="reviews/">Reviews</a>
+    <a href="about/">About</a>
+    <a href="contact/">Contact</a>
+    <a class="s" href="tel:+12036751656">Call (203) 675-1656</a>
+    <a class="s" href="book/">Book online</a>
+  </nav>
+</div>
 <!--/HEADER-->
 
-<main>
-<!-- HERO -->
-<section class="hero" data-theme-target="light" data-offset="0">
-  <div class="wrap">
-    <div class="row">
-      <div>
-        <p class="eyebrow badge appear"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg>Heating and air conditioning · Milford, Connecticut</p>
-        <h1 class="appear" style="transition-delay:.1s">Fixed first. <span class="g">Replaced only when it has to be.</span></h1>
-        <p class="sub appear" style="transition-delay:.2s">A family-owned heating and cooling company for homes and businesses. Hablamos español.</p>
-      </div>
-      <p class="rating appear" style="transition-delay:.2s"><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="m7 .8 1.9 4 4.3.5-3.2 3 .9 4.3L7 10.4l-3.9 2.2.9-4.3-3.2-3 4.3-.5z"/></svg>4.9 on Google from 47 reviews</p>
+<main id="top">
+  <!-- HERO. The landing picture lives in ONE place: this <picture> (desktop 16:9, phone 9:16). Framing: --hero-y / --hero-pos / --hero-pos-p on .hero-pic. -->
+  <section class="hero" aria-label="AirMax Solutions">
+    <div class="hero-inner" id="heroInner">
+      <picture class="hero-pic" style="--hero-y:-12%;--hero-pos:50% 50%;--hero-pos-p:50% 50%">
+        <source media="(max-width: 809.98px)" srcset="media/hero-snow-tall-720.webp 720w, media/hero-snow-tall-1080.webp 1080w, media/hero-snow-tall-1530.webp 1530w" sizes="100vw" width="1080" height="1920">
+        <img id="heroImg" src="media/hero-snow-2400.webp" srcset="media/hero-snow-1280.webp 1280w, media/hero-snow-2400.webp 2400w" sizes="100vw" width="2400" height="1350" alt="The white AirMax Solutions van in the driveway of a white colonial house in the first snow at blue hour, headlights on and the windows lit" fetchpriority="high">
+      </picture>
     </div>
-    <div class="hero-img appear" style="transition-delay:.4s"><img src="media/van-owner-1600.webp" srcset="media/van-owner-800.webp 800w, media/van-owner-1600.webp 1600w" sizes="(max-width:809px) calc(100vw - 32px), min(1360px, calc(100vw - 80px))" width="1600" height="901" alt="The AirMax Solutions van with a man in an AirMax jacket standing beside it" fetchpriority="high"></div>
-  </div>
-</section>
+    <div class="plusbars" id="plusbars" aria-hidden="true"></div>
+    <div class="hc"><div class="headline" id="headline"><h1>Heating and cooling,<br>done honestly.</h1></div></div>
+    <div class="agency" id="agencyPar"><div id="agency"><p class="serif"><span>Milford,</span><span>Connecticut—</span></p></div></div>
+    <div class="subtitle" id="subtitle"><span class="motif" id="motif"></span><p>4.9 on Google from 47 reviews</p></div>
+  </section>
 
-<!-- SERVICES: pinned stage on desktop, tap-to-open list on phones -->
-<section class="product" id="services">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="squares"><i></i><i></i></div>
-      <p class="eyebrow"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg>Services</p>
-      <h2>What we do</h2>
-      <p class="intro">Heating and cooling for homes and businesses.</p>
+  <!-- STATEMENT (pinned) + OUR OWN JOBS (pairs) + RECENT WORK (sticky cards) -->
+  <div class="intro-wrap" id="introWrap">
+    <section class="intro" id="intro" aria-label="What we stand for">
+      <!-- generated scenes, atmosphere only (content.json "cine") -->
+      <div class="promo" id="promo" aria-hidden="true">
+        <img class="on" src="media/cine-living-1280.webp" srcset="media/cine-living-1280.webp 1280w, media/cine-living-2400.webp 2400w" sizes="(max-width:809px) 100vw, 1120px" width="2400" height="1350" alt="">
+        <img src="media/cine-heatpump-1280.webp" srcset="media/cine-heatpump-1280.webp 1280w, media/cine-heatpump-2400.webp 2400w" sizes="(max-width:809px) 100vw, 1120px" width="2400" height="1350" alt="" loading="lazy">
+        <img src="media/cine-mech-1280.webp" srcset="media/cine-mech-1280.webp 1280w, media/cine-mech-2400.webp 2400w" sizes="(max-width:809px) 100vw, 1120px" width="2400" height="1350" alt="" loading="lazy">
+      </div>
+      <div class="statement" id="statement"><p>Warm winters,</p><p>cool summers</p><p>&amp; no pressure</p><p>in between.</p></div>
+    </section>
+    <section class="pairs" id="pairs" aria-label="Our own jobs">
+      <div class="pair"><div class="cell l"><img data-dir="1" src="media/condenser-800.webp" width="800" height="1067" alt="A central air condenser on its pad beside a house" loading="lazy"></div><div class="cell r"><img data-dir="-1" src="media/oil-furnace-800.webp" width="800" height="1067" alt="A red oil furnace with new flue pipe in a basement" loading="lazy"></div></div>
+      <div class="pair"><div class="cell l"><img data-dir="1" src="media/heat-pump-stand-800.webp" width="800" height="600" alt="A heat pump outdoor unit on a raised stand beside a white brick house" loading="lazy" style="object-position:62% 50%"></div><div class="cell r"><img data-dir="-1" src="media/water-heater-800.webp" width="800" height="1067" alt="A heat-pump water heater in a utility closet" loading="lazy"></div></div>
+      <div class="pair"><div class="cell l"><img data-dir="1" src="media/attic-air-handler-800.webp" width="800" height="1067" alt="An air handler with insulated ductwork" loading="lazy"></div><div class="cell r"><img data-dir="-1" src="media/rooftop-duct-800.webp" width="800" height="1067" alt="Spiral duct running from a wall across a flat roof" loading="lazy"></div></div>
+    </section>
+    <section class="stack" id="work" aria-label="Recent work">
+      <a class="card" href="gallery/#cooling">
+        <div class="bg"><img src="media/six-condensers-1600.webp" srcset="media/six-condensers-800.webp 800w, media/six-condensers-1600.webp 1600w" sizes="100vw" width="1600" height="1200" alt="Six condensers installed in a row along a building" loading="lazy"></div>
+        <div class="meta"><div class="row"><h3>Six condensers, one row</h3><span class="line"></span><span class="client">Multi-unit building</span></div><p class="role">Cooling installation</p></div>
+        <span class="go">see the gallery</span><span class="idx">{01}</span>
+      </a>
+      <a class="card" href="gallery/#commercial">
+        <div class="bg"><img src="media/patio-duct-1600.webp" srcset="media/patio-duct-800.webp 800w, media/patio-duct-1600.webp 1600w" sizes="100vw" width="1600" height="1200" alt="Spiral metal duct under a timber pergola over a restaurant bar patio" loading="lazy"></div>
+        <div class="meta"><div class="row"><h3>A restaurant patio, ducted</h3><span class="line"></span><span class="client">Restaurant</span></div><p class="role">Commercial ductwork</p></div>
+        <span class="go">see the gallery</span><span class="idx">{02}</span>
+      </a>
+      <a class="card" href="gallery/#commercial">
+        <div class="bg"><img src="media/rooftop-unit-1600.webp" srcset="media/rooftop-unit-800.webp 800w, media/rooftop-unit-1600.webp 1600w" sizes="100vw" width="1600" height="1200" alt="A large packaged rooftop unit on a commercial flat roof" loading="lazy"></div>
+        <div class="meta"><div class="row"><h3>Up on the roof</h3><span class="line"></span><span class="client">Commercial building</span></div><p class="role">Packaged rooftop unit</p></div>
+        <span class="go">see the gallery</span><span class="idx">{03}</span>
+      </a>
+    </section>
+  </div>
+
+  <!-- OUR RECORD -->
+  <section class="ach" id="about" aria-label="Our record">
+    <div class="lbl rv"><b>Our record</b><span>who you get</span></div>
+    <h2 class="h2 split">Behind every rating is a home that feels right again.</h2>
+    <p class="sub rv">Family owned, for homes and businesses, and happy to explain everything twice.</p>
+    <div class="reel">
+      <figure class="rv zoom"><img src="media/van-owner-1600.webp" srcset="media/van-owner-800.webp 800w, media/van-owner-1600.webp 1600w" sizes="(max-width:809px) 100vw, 680px" width="1600" height="901" alt="The white AirMax Solutions van with the logo on its side, and a man in an AirMax jacket standing beside it" loading="lazy" style="object-position:50% 30%"><figcaption>the van in your driveway</figcaption></figure>
+      <div class="t rv">
+        <small>About AirMax</small>
+        <h3>AirMax Solutions is Victor Rios Jr.'s family company in Milford.</h3>
+        <p>Customers say the same thing again and again: he shows up when he said he would, finds the real problem, and explains it before any work starts.</p>
+        <a class="tlink" href="about/">more about us</a>
+      </div>
     </div>
-    <div class="svc-track" style="--steps:6">
-      <div class="svc-stage">
-        <ol class="svc-list">
-          <li class="svc-i active"><button type="button"><span class="idx">01</span><span class="t">Air conditioning repair</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 20-1.25-2.5L6 18"/><path d="M10 4 8.75 6.5 6 6"/><path d="m14 20 1.25-2.5L18 18"/><path d="m14 4 1.25 2.5L18 6"/><path d="m17 21-3-6h-4"/><path d="m17 3-3 6 1.5 3"/><path d="M2 12h6.5L10 9"/><path d="m20 10-1.5 2 1.5 2"/><path d="M22 12h-6.5L14 15"/><path d="m4 10 1.5 2L4 14"/><path d="m7 21 3-6-1.5-3"/><path d="m7 3 3 6h4"/></svg></button><div class="more"><a class="tlink" href="services/ac-repair/">See this service <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></div></li>
-          <li class="svc-i"><button type="button"><span class="idx">02</span><span class="t">Heating repair and tune-ups</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg></button><div class="more"><a class="tlink" href="services/heating-repair-and-tune-ups/">See this service <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></div></li>
-          <li class="svc-i"><button type="button"><span class="idx">03</span><span class="t">Heat pumps and mini-splits</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618l1.45-5.412Z"/><path d="M12 12v.01"/></svg></button><div class="more"><a class="tlink" href="services/heat-pumps-and-mini-splits/">See this service <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></div></li>
-          <li class="svc-i"><button type="button"><span class="idx">04</span><span class="t">New systems and replacements</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 17.5a2.5 2.5 0 1 1-4 2.03V12"/><path d="M6 12H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 8h12"/><path d="M6.6 15.572A2 2 0 1 0 10 17v-5"/></svg></button><div class="more"><a class="tlink" href="services/new-systems-and-replacements/">See this service <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></div></li>
-          <li class="svc-i"><button type="button"><span class="idx">05</span><span class="t">Water heaters</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></svg></button><div class="more"><a class="tlink" href="services/water-heaters/">See this service <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></div></li>
-          <li class="svc-i"><button type="button"><span class="idx">06</span><span class="t">Commercial heating and cooling</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></button><div class="more"><a class="tlink" href="services/commercial-heating-and-cooling/">See this service <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></div></li>
-        </ol>
-        <div class="svc-card">
-          <article class="svc on open" id="ac-repair">
-            <button class="chead" type="button" aria-expanded="true"><span class="idx">01</span><span class="t">Air conditioning repair</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 20-1.25-2.5L6 18"/><path d="M10 4 8.75 6.5 6 6"/><path d="m14 20 1.25-2.5L18 18"/><path d="m14 4 1.25 2.5L18 6"/><path d="m17 21-3-6h-4"/><path d="m17 3-3 6 1.5 3"/><path d="M2 12h6.5L10 9"/><path d="m20 10-1.5 2 1.5 2"/><path d="M22 12h-6.5L14 15"/><path d="m4 10 1.5 2L4 14"/><path d="m7 21 3-6-1.5-3"/><path d="m7 3 3 6h4"/></svg><i class="pm"></i></button>
-            <div class="fold"><div><div class="cin">
-              <div class="shot"><img src="media/condenser-1350.webp" srcset="media/condenser-800.webp 800w, media/condenser-1350.webp 1350w" sizes="(max-width:809px) calc(100vw - 32px), 480px" width="1350" height="1800" alt="A central air condenser on a pad beside a house" loading="lazy" decoding="async" style="--pd:50% 50%;--pp:50% 42%"></div>
-              <div class="tx"><span class="idx">01</span><svg class="ic mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 20-1.25-2.5L6 18"/><path d="M10 4 8.75 6.5 6 6"/><path d="m14 20 1.25-2.5L18 18"/><path d="m14 4 1.25 2.5L18 6"/><path d="m17 21-3-6h-4"/><path d="m17 3-3 6 1.5 3"/><path d="M2 12h6.5L10 9"/><path d="m20 10-1.5 2 1.5 2"/><path d="M22 12h-6.5L14 15"/><path d="m4 10 1.5 2L4 14"/><path d="m7 21 3-6-1.5-3"/><path d="m7 3 3 6h4"/></svg><h3>Air conditioning repair</h3><p>Leaks found, fixed and tested before anyone talks about a new system.</p><div class="more"><a class="tlink" href="services/ac-repair/">See this service <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></div></div>
-            </div></div></div>
-          </article>
-          <article class="svc" id="heating-repair-and-tune-ups">
-            <button class="chead" type="button" aria-expanded="false"><span class="idx">02</span><span class="t">Heating repair and tune-ups</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg><i class="pm"></i></button>
-            <div class="fold"><div><div class="cin">
-              <div class="shot"><img src="media/oil-furnace-1350.webp" srcset="media/oil-furnace-800.webp 800w, media/oil-furnace-1350.webp 1350w" sizes="(max-width:809px) calc(100vw - 32px), 480px" width="1350" height="1800" alt="A red oil furnace with new flue pipe in a basement" loading="lazy" decoding="async" style="--pd:50% 60%;--pp:50% 62%"></div>
-              <div class="tx"><span class="idx">02</span><svg class="ic mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg><h3>Heating repair and tune-ups</h3><p>Furnaces and oil burners cleaned, checked and ready for winter.</p><div class="more"><a class="tlink" href="services/heating-repair-and-tune-ups/">See this service <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></div></div>
-            </div></div></div>
-          </article>
-          <article class="svc" id="heat-pumps-and-mini-splits">
-            <button class="chead" type="button" aria-expanded="false"><span class="idx">03</span><span class="t">Heat pumps and mini-splits</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618l1.45-5.412Z"/><path d="M12 12v.01"/></svg><i class="pm"></i></button>
-            <div class="fold"><div><div class="cin">
-              <div class="shot"><img src="media/heat-pump-stand-1600.webp" srcset="media/heat-pump-stand-800.webp 800w, media/heat-pump-stand-1600.webp 1600w" sizes="(max-width:809px) calc(100vw - 32px), 480px" width="1600" height="1200" alt="A heat pump outdoor unit on a raised stand beside a white brick house" loading="lazy" decoding="async" style="--pd:46% 50%;--pp:50% 45%"></div>
-              <div class="tx"><span class="idx">03</span><svg class="ic mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618l1.45-5.412Z"/><path d="M12 12v.01"/></svg><h3>Heat pumps and mini-splits</h3><p>One room or the whole house, heated and cooled by the same system.</p><div class="more"><a class="tlink" href="services/heat-pumps-and-mini-splits/">See this service <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></div></div>
-            </div></div></div>
-          </article>
-          <article class="svc" id="new-systems-and-replacements">
-            <button class="chead" type="button" aria-expanded="false"><span class="idx">04</span><span class="t">New systems and replacements</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 17.5a2.5 2.5 0 1 1-4 2.03V12"/><path d="M6 12H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 8h12"/><path d="M6.6 15.572A2 2 0 1 0 10 17v-5"/></svg><i class="pm"></i></button>
-            <div class="fold"><div><div class="cin">
-              <div class="shot"><img src="media/attic-air-handler-1350.webp" srcset="media/attic-air-handler-800.webp 800w, media/attic-air-handler-1350.webp 1350w" sizes="(max-width:809px) calc(100vw - 32px), 480px" width="1350" height="1800" alt="An air handler with insulated ductwork" loading="lazy" decoding="async" style="--pd:50% 50%;--pp:50% 50%"></div>
-              <div class="tx"><span class="idx">04</span><svg class="ic mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 17.5a2.5 2.5 0 1 1-4 2.03V12"/><path d="M6 12H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 8h12"/><path d="M6.6 15.572A2 2 0 1 0 10 17v-5"/></svg><h3>New systems and replacements</h3><p>Central air, gas heat and ductwork, sized for your home and installed cleanly.</p><div class="more"><a class="tlink" href="services/new-systems-and-replacements/">See this service <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></div></div>
-            </div></div></div>
-          </article>
-          <article class="svc" id="water-heaters">
-            <button class="chead" type="button" aria-expanded="false"><span class="idx">05</span><span class="t">Water heaters</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></svg><i class="pm"></i></button>
-            <div class="fold"><div><div class="cin">
-              <div class="shot"><img src="media/water-heater-1350.webp" srcset="media/water-heater-800.webp 800w, media/water-heater-1350.webp 1350w" sizes="(max-width:809px) calc(100vw - 32px), 480px" width="1350" height="1800" alt="A heat-pump water heater in a utility closet" loading="lazy" decoding="async" style="--pd:50% 60%;--pp:50% 68%"></div>
-              <div class="tx"><span class="idx">05</span><svg class="ic mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></svg><h3>Water heaters</h3><p>Heat-pump water heaters that use far less electricity to do the same job.</p><div class="more"><a class="tlink" href="services/water-heaters/">See this service <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></div></div>
-            </div></div></div>
-          </article>
-          <article class="svc" id="commercial-heating-and-cooling">
-            <button class="chead" type="button" aria-expanded="false"><span class="idx">06</span><span class="t">Commercial heating and cooling</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg><i class="pm"></i></button>
-            <div class="fold"><div><div class="cin">
-              <div class="shot"><img src="media/rooftop-unit-1600.webp" srcset="media/rooftop-unit-800.webp 800w, media/rooftop-unit-1600.webp 1600w" sizes="(max-width:809px) calc(100vw - 32px), 480px" width="1600" height="1200" alt="A large packaged rooftop unit on a commercial flat roof" loading="lazy" decoding="async" style="--pd:52% 50%;--pp:50% 40%"></div>
-              <div class="tx"><span class="idx">06</span><svg class="ic mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg><h3>Commercial heating and cooling</h3><p>Rooftop units and ductwork for shops, restaurants and offices.</p><div class="more"><a class="tlink" href="services/commercial-heating-and-cooling/">See this service <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></div></div>
-            </div></div></div>
-          </article>
+    <div class="stats rv" style="--n:3">
+      <div data-icr><small><span class="icw s20 or" data-ic="aplus"></span>BBB rating</small><strong>A+</strong></div>
+      <div data-icr><small><span class="icw s20 or" data-ic="speech"></span>Languages spoken</small><strong>ES·EN</strong></div>
+      <div data-icr><small><span class="icw s20 or" data-ic="flame"></span>Furnaces we service</small><strong>Oil·Gas</strong></div>
+    </div>
+  </section>
+
+  <!-- SERVICES: the white dot blooms, then six compact rows, each opening its page -->
+  <section class="bloom" id="services" aria-label="Services">
+    <div class="dotclip" aria-hidden="true"><div class="dot"></div></div>
+    <div class="bh"><h2 class="fit">what we fix</h2></div>
+    <p class="bp">Six jobs, each explained in plain words before any work starts.</p>
+  </section>
+  <section class="blk light tight" aria-label="The six services">
+    <div class="svc">
+      <a class="r rv" href="services/ac-repair/" data-icr><div class="t"><span class="icw s40 or" data-ic="snow"></span><em>{01}</em><b>Cooling repair —</b></div><p class="d">Leaks found, brazed and pressure-tested before anyone talks about a new system.</p><ul><li>Central air</li><li>Older R-22 systems</li><li>Coils</li></ul></a>
+      <a class="r rv" href="services/heating-repair-and-tune-ups/" data-icr><div class="t"><span class="icw s40 or" data-ic="flame"></span><em>{02}</em><b>Heating &amp; tune-ups —</b></div><p class="d">Furnaces and oil burners cleaned, checked and ready before the first cold night.</p><ul><li>Furnaces</li><li>Oil burners</li><li>Humidifiers</li></ul></a>
+      <a class="r rv" href="services/heat-pumps-and-mini-splits/" data-icr><div class="t"><span class="icw s40 or" data-ic="heatpump"></span><em>{03}</em><b>Heat pumps —</b></div><p class="d">One room or the whole house, heated and cooled by the same system.</p><ul><li>Whole-home heat pumps</li><li>Ductless mini-splits</li></ul></a>
+      <a class="r rv" href="services/new-systems-and-replacements/" data-icr><div class="t"><span class="icw s40 or" data-ic="airflow"></span><em>{04}</em><b>New systems —</b></div><p class="d">Central air, gas heat and ductwork, sized for your home and installed cleanly.</p><ul><li>Central air</li><li>Gas heating</li><li>Ductwork</li></ul></a>
+      <a class="r rv" href="services/water-heaters/" data-icr><div class="t"><span class="icw s40 or" data-ic="tank"></span><em>{05}</em><b>Water heaters —</b></div><p class="d">Heat-pump water heaters, fitted into the closet or basement you already have.</p><ul><li>Heat-pump water heaters</li></ul></a>
+      <a class="r rv" href="services/commercial-heating-and-cooling/" data-icr><div class="t"><span class="icw s40 or" data-ic="rooftop"></span><em>{06}</em><b>Commercial —</b></div><p class="d">Rooftop units and ductwork for shops, restaurants and offices.</p><ul><li>Rooftop units</li><li>Commercial ductwork</li></ul></a>
+      <p class="more rv" data-icr><span class="icw s24 or" data-ic="thermo"></span><span class="icw s24 or" data-ic="drop"></span><span>Something else? Thermostats, air quality, boilers: call and ask. <a class="ul" href="services/">all services</a></span></p>
+    </div>
+  </section>
+
+  <!-- WHY CALL US (bento) -->
+  <section class="blk light" aria-label="Homes and businesses">
+    <div class="lbl rv"><b>Why call us</b><span>homes &amp; businesses</span></div>
+    <h2 class="h2 split">A neighbour with a van, not a sales pitch.</h2>
+    <p class="sub rv">Whether it's your house or your shop, you hear what's wrong and what it takes. Then you decide.</p>
+    <div class="bento">
+      <div class="bx o rv" data-icr><img class="obg" src="media/van-side-800.webp" alt="" width="800" height="600" loading="lazy"><span class="icw s120 wh" data-ic="speech"></span><small>For everyone</small><h4>Hablamos español.</h4><p>Call and book in Spanish or English. Same people, same plain answers.</p></div>
+      <!-- generated scene, atmosphere only (content.json "cine") -->
+      <div class="bx ph tall rv zoom"><img src="media/cine-gold-800.webp" srcset="media/cine-gold-800.webp 800w, media/cine-gold-1280.webp 1280w" sizes="(max-width:809px) 50vw, 25vw" width="2400" height="1350" alt="The AirMax Solutions van parked at the curb of a tree-lined street in autumn evening light, a white house behind it" loading="lazy" style="object-position:62% 50%"><span>The AirMax van on a tree-lined street.</span></div>
+      <a class="bx rv" href="services/" data-icr><div class="hd"><small>Homes</small><span class="icw s32 or" data-ic="house"></span></div><p>Repairs, yearly tune-ups and new systems, explained in plain words before any work starts.</p><h4>For your house.</h4></a>
+      <a class="bx rv" href="services/commercial-heating-and-cooling/" data-icr><div class="hd"><small>Businesses</small><span class="icw s32 or" data-ic="building"></span></div><p>Rooftop units and ductwork for shops, restaurants and offices, planned around your opening hours.</p><h4>For your shop.</h4></a>
+      <div class="bx wide rv" data-icr><div class="hd"><small>The rule</small><span class="icw s32 or" data-ic="wrench"></span></div><div class="big or">Fixed first.</div><p>Replaced only when it has to be.</p></div>
+      <div class="bx rv"><small>Heat pumps</small><div class="big">Ducted</div><p>or ductless, one room or all of them</p></div>
+      <div class="bx rv"><small>Water heaters</small><div class="big">Heat-pump</div><p>tanks that use far less electricity</p></div>
+    </div>
+  </section>
+
+  <!-- REVIEWS (word for word, research/google-reviews.json; home uses J Pequot, Dellon Singh, Jennifer Hillgen-Santa, Temy Mancusi-Ungaro) -->
+  <section class="blk light" id="reviews" aria-label="Reviews">
+    <div class="lbl rv"><b>Client stories</b><span>Google reviews</span></div>
+    <h2 class="h2 split">In their own words.</h2>
+    <div class="stories" style="margin-top:90px">
+      <a class="score rv" href="reviews/"><img class="sbg" src="media/patio-duct-2-800.webp" alt="" width="800" height="600" loading="lazy"><small>Google reviews</small><span class="q" aria-hidden="true">“</span><p>Every word copied as it was written. <span class="ul" style="border-color:#fff">read them all</span></p></a>
+      <div>
+        <div class="feat rv"><blockquote>“Rather than walking in looking to sell me a new system, he took the time to diagnose the problem.”</blockquote><cite><b>J Pequot</b> · Google · 3 months ago</cite></div>
+        <div class="cols">
+          <div class="rv"><p>“I am grateful to have met Victor because he didn't tell me to replace my 25 year old furnace to drain my pockets. That is someone you can Trust.”</p><cite><b>Dellon Singh</b> · Google · a year ago</cite></div>
+          <div class="rv"><p>“We had a problem that a "big local company" couldn't solve and he came out promptly and fixed the issues and installed a new system ASAP. His work was clean, he was pleasant to deal with and prices fair.”</p><cite><b>Jennifer Hillgen-Santa</b> · Google · a year ago</cite></div>
+          <div class="rv"><p>“He install 4 new heat pumps for me. His service and pricing were top notch. And he did everything he said he would do when he said so.”</p><cite><b>Temy Mancusi-Ungaro</b> · Google · 2 years ago</cite></div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- CINEMATIC BAND (generated scene, atmosphere only: not an AirMax job, customer or place (words and alt text come from content.json "cine")) -->
-<section class="cine-sec home-band">
-  <div class="wrap">
-    <figure class="cine band"><div class="cine-f"><div class="cine-d"><img src="media/cine-gold-1280.webp" srcset="media/cine-gold-800.webp 800w, media/cine-gold-1280.webp 1280w, media/cine-gold-2400.webp 2400w" sizes="(max-width:809px) calc(100vw - 32px), min(1360px, calc(100vw - 80px))" width="2400" height="1350" alt="The AirMax Solutions van parked at the curb of a tree-lined street in autumn evening light, a white house behind it" style="--pd:50% 100%;--pp:92% 50%" loading="lazy" decoding="async"></div></div>
-      <figcaption class="cine-c cine-t"><p class="eyebrow"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg>Golden hour</p><p class="small">The AirMax van on a tree-lined street.</p></figcaption></figure>
-  </div>
-</section>
+  <!-- WHERE WE WORK: service-area map (service-map contract; home.js draws it from assets/map.json) -->
+  <section class="blk light" id="where" aria-label="Where we work">
+    <div class="lbl rv"><b>Where we work</b><span>Connecticut</span></div>
+    <h2 class="h2 split">Based in Milford, Connecticut.</h2>
+    <div class="where">
+      <div class="mapcard rv"><div class="amap" data-map="assets/map.json" data-dark="media/map-dark.jpg" data-lit="media/map-lit.jpg" data-alt="Satellite view of Connecticut with Milford marked"></div><span>Connecticut</span></div>
+      <div class="wcard rv" data-icr><div class="hd"><h4>Not sure we reach you?</h4><span class="icw s32 or" data-ic="pin"></span></div><p>Call (203) 675-1656 and ask. If it's a fit, we'll book you in. If not, we'll say so.</p></div>
+      <div class="wcard rv" data-icr><div class="hd"><h4>Homes and businesses.</h4><span class="icw s32 or" data-ic="clock"></span></div><p>Houses, shops, restaurants and offices. Monday to Friday, 8:00 AM to 4:30 PM.</p></div>
+    </div>
+  </section>
 
-<!-- PROOF: theme flips to dark when this section's top passes 100px -->
-<section class="feature" id="proof" data-theme-target="dark" data-offset="100">
-  <div class="wrap">
-    <div class="sec-head flip-head" data-on="dark">
-      <div class="squares"><i></i><i></i></div>
-      <p class="eyebrow"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg>Proof</p>
-      <h2>Rated by our customers</h2>
-      <p class="intro">4.9 on Google from 47 reviews.</p>
-    </div>
-    <div class="bento">
-      <div class="wide say fade" style="transition-delay:.1s">
-        <p class="lab"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg>Google review</p>
-        <p class="quote words">"It's refreshing to find a skilled local tradesman who diagnoses the problem first and sells you only what you actually need."</p>
-        <p class="who">J Pequot<b>Google review</b></p>
+  <!-- QUESTIONS: the home page ends with four, directly above the footer -->
+  <section class="blk light" id="faq" aria-label="Questions">
+    <div class="lbl rv"><b>Popular questions</b><span>plain answers</span></div>
+    <h2 class="h2 split">Quick and clear answers to what people ask first.</h2>
+    <div class="faqgrid">
+      <div class="faq rv">
+        <details open><summary data-icr><span class="q"><span class="icw s28 or" data-ic="wrench"></span>Will you try to fix it first?</span><i></i></summary><p>Yes. We look for the repair first. If a system can be fixed safely, we fix it, and we tell you plainly when it can't.</p></details>
+        <details><summary data-icr><span class="q"><span class="icw s28 or" data-ic="building"></span>Do you work on businesses too?</span><i></i></summary><p>Yes. Rooftop units and ductwork for shops, restaurants and offices, as well as homes.</p></details>
+        <details><summary data-icr><span class="q"><span class="icw s28 or" data-ic="speech"></span>¿Hablan español?</span><i></i></summary><p>Sí. You can call and book in Spanish or English.</p></details>
+        <details><summary data-icr><span class="q"><span class="icw s28 or" data-ic="clock"></span>When can I reach you?</span><i></i></summary><p>Monday to Friday, 8:00 AM to 4:30 PM, on (203) 675-1656. Or book online.</p></details>
       </div>
-      <div class="sq photo fade" style="transition-delay:.2s"><img src="media/rooftop-duct-1350.webp" srcset="media/rooftop-duct-800.webp 800w, media/rooftop-duct-1350.webp 1350w" sizes="(max-width:809px) calc(100vw - 32px), 33vw" width="1350" height="1800" alt="Spiral duct coming out of a wall across a flat roof" loading="lazy" decoding="async" style="object-position:50% 72%"></div>
-      <div class="sq figs fade" style="transition-delay:.3s">
-        <div class="met"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><span class="idx">01</span><div><p class="fig words">4.9</p><p class="l">Google rating</p></div></div>
-        <div class="met"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14a2 2 0 0 0 2-2V8h-2"/><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M8 14a2 2 0 0 0 2-2V8H8"/></svg><span class="idx">02</span><div><p class="fig words">47</p><p class="l">Google reviews</p></div></div>
-      </div>
-      <div class="wide figs row fade" style="transition-delay:.4s">
-        <span class="pairm" aria-hidden="true"><svg class="ic mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 20-1.25-2.5L6 18"/><path d="M10 4 8.75 6.5 6 6"/><path d="m14 20 1.25-2.5L18 18"/><path d="m14 4 1.25 2.5L18 6"/><path d="m17 21-3-6h-4"/><path d="m17 3-3 6 1.5 3"/><path d="M2 12h6.5L10 9"/><path d="m20 10-1.5 2 1.5 2"/><path d="M22 12h-6.5L14 15"/><path d="m4 10 1.5 2L4 14"/><path d="m7 21 3-6-1.5-3"/><path d="m7 3 3 6h4"/></svg><svg class="ic mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg></span>
-        <div class="met"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76"/><path d="m16 9-5.5 5.5L8 12"/></svg><span class="idx">03</span><div><p class="fig words">A+</p><p class="l">BBB rating</p></div></div>
-        <div class="met"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="idx">04</span><div><p class="fig sm words">Family owned</p><p class="l">Milford, Connecticut</p></div></div>
-      </div>
+      <!-- generated scene, atmosphere only (content.json "cine") -->
+      <div class="askcard rv zoom"><img src="media/cine-dusk-800.webp" srcset="media/cine-dusk-800.webp 800w, media/cine-dusk-1280.webp 1280w" sizes="(max-width:809px) 100vw, 440px" width="2400" height="1350" alt="The AirMax Solutions van seen side-on in a wet driveway at dusk, beside a shingled house with lit windows" loading="lazy" style="object-position:22% 50%"><h4>Still wondering about that noise?</h4><a class="tlink" href="tel:+12036751656">call (203) 675-1656</a></div>
     </div>
-  </div>
-</section>
-
-<!-- HOMES / BUSINESSES -->
-<section class="solutions on-dark" id="who">
-  <div class="wrap">
-    <div class="sec-head on-dark">
-      <div class="squares"><i></i><i></i></div>
-      <p class="eyebrow"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg>Who we work for</p>
-      <h2>Homes and businesses</h2>
-    </div>
-    <div class="stabs" role="tablist">
-      <button class="stab active" type="button" role="tab" id="t-homes" aria-selected="true" aria-controls="p-homes"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Homes</span><b class="bar"><i></i></b></button>
-      <button class="stab" type="button" role="tab" id="t-biz" aria-selected="false" aria-controls="p-biz"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>Businesses</span><b class="bar"><i></i></b></button>
-    </div>
-    <div class="scols">
-      <div class="sdesc">
-        <div class="on" id="p-homes" role="tabpanel" aria-labelledby="t-homes"><svg class="ic mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><h3>Homes</h3><p>Repairs, yearly tune-ups and new systems, explained in plain words before any work starts.</p></div>
-        <div id="p-biz" role="tabpanel" aria-labelledby="t-biz"><svg class="ic mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg><h3>Businesses</h3><p>Rooftop units and ductwork planned around your opening hours.</p></div>
-      </div>
-      <div class="simg">
-        <div class="on"><img src="media/six-condensers-1600.webp" srcset="media/six-condensers-800.webp 800w, media/six-condensers-1600.webp 1600w" sizes="(max-width:809px) calc(100vw - 32px), 660px" width="1600" height="1200" alt="Six condensers installed in a row along a building" loading="lazy" decoding="async" style="object-position:50% 60%"></div>
-        <div><img src="media/patio-duct-1600.webp" srcset="media/patio-duct-800.webp 800w, media/patio-duct-1600.webp 1600w" sizes="(max-width:809px) calc(100vw - 32px), 660px" width="1600" height="1200" alt="Spiral metal duct run under a timber pergola over a restaurant bar patio" loading="lazy" decoding="async" style="object-position:50% 35%"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- REVIEWS: theme flips back to paper when this top passes 60px -->
-<section class="customers" id="reviews" data-theme-target="light" data-offset="60">
-  <div class="wrap">
-    <div class="sec-head flip-head" data-on="light">
-      <div class="squares"><i></i><i></i></div>
-      <p class="eyebrow"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg>Reviews</p>
-      <h2>In our customers' words</h2>
-      <a class="tlink" href="reviews/">Read all reviews <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
-    </div>
-    <div class="tcards">
-      <figure class="tcard wide c1"><p class="lab">Google review</p><span class="mark" aria-hidden="true">”</span>
-        <blockquote class="quote">"He didn't tell me to replace my 25 year old furnace to drain my pockets. That is someone you can Trust."</blockquote>
-        <figcaption class="who">Dellon Singh<b>Google</b></figcaption></figure>
-      <figure class="tcard c2"><p class="lab">Google review</p>
-        <blockquote class="quote">"We had a problem that a 'big local company' couldn't solve and he came out promptly and fixed the issues and installed a new system ASAP. His work was clean, he was pleasant to deal with and prices fair."</blockquote>
-        <figcaption class="who">Jennifer Hillgen-Santa<b>Google</b></figcaption></figure>
-      <figure class="tcard c3"><p class="lab">Google review</p>
-        <blockquote class="quote">"He install 4 new heat pumps for me. His service and pricing were top notch. And he did everything he said he would do when he said so."</blockquote>
-        <figcaption class="who">Temy Mancusi-Ungaro<b>Google</b></figcaption></figure>
-    </div>
-    <!-- generated scene, atmosphere only: not an AirMax job, customer or place (words and alt text come from content.json "cine") -->
-    <figure class="cine band under"><div class="cine-f"><div class="cine-d"><img src="media/cine-living-1280.webp" srcset="media/cine-living-800.webp 800w, media/cine-living-1280.webp 1280w, media/cine-living-2400.webp 2400w" sizes="(max-width:809px) calc(100vw - 32px), min(1360px, calc(100vw - 80px))" width="2400" height="1350" alt="A sunlit living room in winter: a linen sofa, snow outside the windows, a round thermostat on the wall and a floor vent" style="--pd:50% 45%;--pp:50% 50%" loading="lazy" decoding="async"></div></div>
-      <figcaption class="cine-c cine-t"><p class="eyebrow"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg>Winter light</p><p class="small">A warm room on a cold day.</p></figcaption></figure>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section class="about" id="about">
-  <div class="wrap">
-    <div class="rule"></div>
-    <div class="grid">
-      <div class="side">
-        <p class="eyebrow"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg>About</p>
-        <div class="ph rise"><img src="media/van-side-1600.webp" srcset="media/van-side-800.webp 800w, media/van-side-1600.webp 1600w" sizes="(max-width:809px) calc(100vw - 32px), 33vw" width="1600" height="1200" alt="The AirMax van from the side, ladder on the roof" loading="lazy" decoding="async" style="object-position:50% 55%"></div>
-      </div>
-      <div class="acol">
-        <p class="big words">AirMax Solutions is Victor Rios Jr.'s family company in Milford. Customers describe the same thing again and again: he arrives when he said he would, finds the real problem, and explains it before any work starts.</p>
-        <!-- generated scene, atmosphere only: not an AirMax job, customer or place (words and alt text come from content.json "cine"); the logo on the door is the real one -->
-        <figure class="cine"><div class="cine-f"><div class="cine-d"><img src="media/cine-logo-1280.webp" srcset="media/cine-logo-800.webp 800w, media/cine-logo-1280.webp 1280w, media/cine-logo-2400.webp 2400w" sizes="(max-width:809px) calc(100vw - 32px), (max-width:1199px) 60vw, 851px" width="2400" height="1350" alt="Close-up of the van door with the AirMax Solutions logo and the words Heating &amp; Air Conditioning" style="--pd:50% 50%;--pp:50% 50%" loading="lazy" decoding="async"></div></div>
-        <figcaption class="cine-c cine-t"><p class="eyebrow"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg>On the door</p><p class="small">The AirMax name, as it appears on the van.</p></figcaption></figure>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- WORK TEASER -->
-<section class="work" id="work">
-  <div class="wrap">
-    <div class="testi rise">
-      <div class="l">
-        <p class="eyebrow"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg>Work</p>
-        <h2>Recent work</h2>
-        <p>Homes, shops and restaurants. Every photo in the gallery is our own job.</p>
-        <a class="btn dark" href="gallery/">See the gallery <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
-      </div>
-      <div class="ph"><img src="media/patio-duct-2-1600.webp" srcset="media/patio-duct-2-800.webp 800w, media/patio-duct-2-1600.webp 1600w" sizes="(max-width:809px) calc(100vw - 80px), 480px" width="1600" height="1200" alt="Spiral duct running under a timber pergola above a restaurant bar" loading="lazy" decoding="async"></div>
-    </div>
-  </div>
-</section>
-
-<!-- SERVICE-AREA MAP
-     Until the map files exist, .amap stays empty and shows as a clean frame.
-     When media/map-lit.jpg, media/map-dark.jpg and assets/map.json are in place, add data-map="assets/map.json" to .amap;
-     home.js then builds the map (service-map contract) and plays the sequence once. Each place in the list carries data-town. -->
-<section class="area" id="area">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="squares"><i></i><i></i></div>
-      <p class="eyebrow"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg>Service area</p>
-      <h2>Where we work</h2>
-      <p class="intro">Based in Milford, Connecticut.</p>
-    </div>
-    <div class="area-grid">
-      <div class="area-l">
-      <ol class="places"><li data-town="Milford"><span class="idx">01</span>Milford<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></li></ol>
-      <!-- generated scene, atmosphere only: not an AirMax job, customer or place (words and alt text come from content.json "cine"). The caption says so, because it sits beside the real map. -->
-      <figure class="cine sm"><div class="cine-f"><div class="cine-d"><img src="media/cine-aerial-1280.webp" srcset="media/cine-aerial-800.webp 800w, media/cine-aerial-1280.webp 1280w, media/cine-aerial-2400.webp 2400w" sizes="(max-width:809px) calc(100vw - 32px), 33vw" width="2400" height="1350" alt="Illustration: a shoreline town seen from the air at golden hour, with a small harbor, a beach and shingled houses among trees" style="--pd:50% 50%;--pp:50% 50%" loading="lazy" decoding="async"></div></div>
-      <figcaption class="cine-c cine-t"><p class="eyebrow"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg>Illustration</p><p class="small">A shoreline town at golden hour. Not a particular place.</p></figcaption></figure>
-      </div>
-      <div class="amap" data-map="assets/map.json" data-dark="media/map-dark.jpg" data-lit="media/map-lit.jpg" data-alt="Satellite view of Connecticut with Milford marked"></div>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="faq" id="faq">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="squares"><i></i><i></i></div>
-      <p class="eyebrow"><svg class="dots" viewBox="0 0 10 10" aria-hidden="true"><circle cx="2" cy="2" r="1" fill="currentColor"/><circle cx="5" cy="5" r="1" fill="currentColor"/><circle cx="2" cy="8" r="1" fill="currentColor"/></svg>FAQ</p>
-      <h2>Questions, answered</h2>
-    </div>
-    <ul class="faq-list">
-      <li><button class="qb" type="button" aria-expanded="false">Do you repair, or do you only replace?<i class="pm"></i></button><div class="fold"><div><p>We look for the repair first. If a system can be fixed safely, we fix it, and we tell you plainly when it can't.</p></div></div></li>
-      <li><button class="qb" type="button" aria-expanded="false">Do you work on businesses as well as homes?<i class="pm"></i></button><div class="fold"><div><p>Yes. Rooftop units and ductwork for shops, restaurants and offices, as well as houses.</p></div></div></li>
-      <li><button class="qb" type="button" aria-expanded="false">¿Hablan español?<i class="pm"></i></button><div class="fold"><div><p>Sí. You can call and book in Spanish or English.</p></div></div></li>
-      <li><button class="qb" type="button" aria-expanded="false">When are you open?<i class="pm"></i></button><div class="fold"><div><p>Monday to Friday, 8:00 AM to 4:30 PM. For anything urgent, call (203) 675-1656.</p></div></div></li>
-    </ul>
-  </div>
-</section>
+    <div class="endpad"></div>
+  </section>
 </main>
 
 <!--FOOTER-->
-<footer class="site-footer">
-  <div class="top"><p class="name">AirMax Solutions</p><span>Milford, Connecticut</span></div>
-  <div class="cols">
-    <div><img src="media/logo-white.png" width="600" height="489" loading="lazy" alt="AirMax Solutions"></div>
-    <div><b>Site</b><a href="services/">Services</a><a href="gallery/">Work</a><a href="reviews/">Reviews</a><a href="about/">About</a><a href="contact/">Contact</a><a href="book/">Book online</a></div>
-    <div><b>Contact</b><a class="li" href="tel:+12036751656"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>(203) 675-1656</a><a class="li" href="mailto:info@airmax-solutions.com"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>info@airmax-solutions.com</a><span class="li"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Milford, Connecticut</span></div>
-    <div><b>Hours</b><span class="li up"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Monday to Friday<br>8:00 AM – 4:30 PM</span></span></div>
-  </div>
-</footer>
+<div class="end">
+  <section class="contact" aria-label="Contact" data-own-cta>
+    <!-- generated scene, atmosphere only -->
+    <img class="bgimg" src="media/hero-night-1280.webp" srcset="media/hero-night-800.webp 800w, media/hero-night-1280.webp 1280w, media/hero-night-2400.webp 2400w" sizes="100vw" width="2400" height="1350" alt="" loading="lazy" style="--pd:70% 50%">
+    <img class="lg" src="media/logo-white.png" alt="AirMax Solutions logo" width="600" height="489" loading="lazy">
+    <h2>Fixed with care.<span>Your comfort is next.</span></h2>
+    <div class="ctas"><a href="tel:+12036751656" data-icr><span class="icw s28 wh" data-ic="phone"></span>call (203) 675-1656</a><a href="book/" data-icr><span class="icw s28 wh" data-ic="cal"></span>book online</a></div>
+  </section>
+  <footer class="footer site-footer">
+    <div class="ftop">
+      <div><div class="fwm"><svg id="fwm" viewBox="0 0 3300 1000" aria-label="AirMax"><text x="0" y="0" font-size="1000">AirMax</text></svg></div>
+        <p class="serif"><span>Heating</span><span>&amp; Air—</span></p></div>
+      <div><p class="based">We are based in <em>Milford</em> and speak Spanish &amp; English.</p><div class="clock fline" data-icr><span class="icw s40 or" data-ic="clock"></span>8:00–4:30</div><small>Monday to Friday</small></div>
+    </div>
+    <div class="fmid">
+      <div><nav aria-label="Footer"><a href="services/">Services</a><a href="gallery/">Work</a><a href="reviews/">Reviews</a><a href="about/">About</a></nav></div>
+      <div><nav aria-label="Contact"><a href="book/">Book online</a><a href="tel:+12036751656">Call</a><a href="mailto:info@airmax-solutions.com">Email</a><a href="contact/">Contact</a></nav></div>
+      <div class="cta-col"><h4>Stay comfortable.</h4><p>Call (203) 675-1656 or write to info@airmax-solutions.com. We answer Monday to Friday, 8:00 AM – 4:30 PM.</p></div>
+    </div>
+    <div class="fbot">
+      <div><p class="fline" data-icr><span class="icw s24 or" data-ic="pin"></span><span><b>AirMax Solutions</b> · Milford, Connecticut</span></p><a class="ph" href="tel:+12036751656">(203) 675-1656</a></div>
+      <p>Family owned. Homes and businesses.</p>
+      <img src="media/logo-navy-small.png" alt="AirMax Solutions logo" width="180" height="141" loading="lazy">
+    </div>
+  </footer>
+</div>
 <!--/FOOTER-->
 
 <!--ACTIONBAR-->
-<nav class="actionbar" aria-label="Call or book">
-  <a class="btn call" href="tel:+12036751656"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 2.5h2.6l1.2 3-1.6 1.1a7 7 0 0 0 4.2 4.2l1.1-1.6 3 1.2V13a1 1 0 0 1-1 1A10.5 10.5 0 0 1 2 3.5a1 1 0 0 1 1-1Z"/></svg>Call</a>
-  <a class="btn dark" href="book/">Book online <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
-</nav>
+<!-- No separate phone bar: the header's CALL and BOOK stay on screen at every width. -->
 <!--/ACTIONBAR-->
 
+<script src="assets/icons.js" defer></script>
+<script src="assets/lenis.js" defer></script>
 <!--chat-->
 <div class="assist" data-api="https://airmax-solutions-assistant-production.up.railway.app" data-base="./">
   <button type="button" class="assist-fab" aria-controls="assist-panel" aria-expanded="false" aria-label="Ask AirMax a question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg><span>Ask AirMax</span></button>
