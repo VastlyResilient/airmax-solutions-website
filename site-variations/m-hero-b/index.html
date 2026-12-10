@@ -520,6 +520,40 @@ footer .cols li .ic{width:20px;height:20px}
 footer .cols .lg img{height:64px;width:auto}
 footer .base{display:flex;justify-content:space-between;margin-top:80px;color:#8a8a8a;gap:16px;flex-wrap:wrap}
 @media (max-width:809.98px){footer{padding:120px var(--pad) 90px}footer .big{font-size:34px;letter-spacing:-1.2px}footer .cols{grid-template-columns:1fr 1fr;row-gap:34px;margin-top:70px}footer .base{margin-top:40px}}
+
+/* ---------- footer: engraved black-and-white (Sequel-style) ---------- */
+footer.eng{--paper:#E9E5DA;--ink:#0B0B0B;background:var(--ink);color:var(--paper);padding:170px 0 0;overflow:hidden}
+footer.eng::after{content:"";position:absolute;inset:0;background:url(media/grain.png);opacity:.4;pointer-events:none;z-index:3}
+footer.eng>.container{position:relative;padding:0 var(--pad)}
+footer.eng .big{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-1px;font-size:62px;max-width:1000px}
+footer.eng .fgrid{display:grid;grid-template-columns:1.35fr .8fr .8fr .7fr 1.15fr;gap:40px;margin-top:110px;font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+footer.eng .fbrand img{height:74px;width:auto;display:block}
+footer.eng .ftag{font-style:italic;font-size:19px;line-height:1.5;margin:22px 0 22px;max-width:330px;color:var(--paper);letter-spacing:.2px}
+footer.eng .fct{list-style:none;margin:0;padding:0}
+footer.eng .fct li{display:flex;align-items:center;gap:14px;font-size:17px;margin-bottom:12px;letter-spacing:.3px}
+footer.eng .fi{width:20px;height:20px;fill:none;stroke:var(--paper);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+footer.eng .fbadge{display:flex;gap:22px;margin-top:22px;flex-wrap:wrap}
+footer.eng .fbadge a{font-size:15px;letter-spacing:.4px;display:flex;gap:7px;align-items:baseline}
+footer.eng .fbadge b{font-weight:600;font-size:18px}footer.eng .fbadge i{opacity:.75}
+footer.eng .fcol h3{font-size:15px;font-weight:400;text-transform:uppercase;letter-spacing:.22em;color:var(--paper);margin:0 0 24px;padding-bottom:18px;position:relative}
+footer.eng .fcol h3::after{content:"";position:absolute;left:0;bottom:0;width:42px;height:1px;background:var(--paper)}
+footer.eng .fcol ul{list-style:none;margin:0;padding:0}
+footer.eng .fcol li{font-size:18px;letter-spacing:.4px;margin-bottom:14px;line-height:1.3}
+footer.eng a{color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s}
+footer.eng a:hover{background-size:100% 1px}
+footer.eng .fbadge a,footer.eng .fin{background:none}
+footer.eng .fbook p{font-style:italic;font-size:18px;line-height:1.5;margin:0 0 20px;max-width:300px}
+footer.eng .fin{display:flex;align-items:stretch;border:1px solid var(--paper);height:52px;max-width:320px}
+footer.eng .fin span{flex:1;display:flex;align-items:center;padding:0 20px;font-style:italic;font-size:17px;letter-spacing:.3px}
+footer.eng .fin b{width:52px;display:grid;place-items:center;background:var(--paper);transition:width .3s}
+footer.eng .fin b svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+footer.eng .fin:hover b{width:64px}
+footer.eng .flegal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:70px;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-style:italic;font-size:15px;letter-spacing:.3px;opacity:.8}
+footer.eng .fart{position:relative;margin-top:10px;line-height:0}
+footer.eng .fart img{display:block;width:100%;height:auto}
+footer.eng .skyline{margin-top:0;padding:0 var(--pad) 40px}
+@media (max-width:1199.98px){footer.eng .fgrid{grid-template-columns:1fr 1fr 1fr;row-gap:50px}footer.eng .fbrand{grid-column:1/-1}footer.eng .fbook{grid-column:1/-1}}
+@media (max-width:809.98px){footer.eng{padding:110px 0 0}footer.eng .big{font-size:36px;letter-spacing:-.5px}footer.eng .fgrid{grid-template-columns:1fr 1fr;gap:40px 24px;margin-top:70px}footer.eng .fcol h3{font-size:13px;margin-bottom:18px;padding-bottom:14px}footer.eng .fcol li{font-size:17px}footer.eng .flegal{margin-top:46px;font-size:13px;flex-direction:column;gap:6px}}
 </style>
 </head>
 <body>
@@ -797,114 +831,52 @@ footer .base{display:flex;justify-content:space-between;margin-top:80px;color:#8
 </main>
 
 <div class="curve dome" aria-hidden="true"><i style="background:#000"></i></div>
-<footer id="contact">
+<footer id="contact" class="eng">
   <div class="container">
     <p class="big" id="fbig">Warm rooms. Straight answers. Let's get yours running.</p>
     <div class="acts">
       <a class="pill light" href="tel:+12036751656"><span class="roll" data-roll>Call (203) 675-1656</span></a>
       <a class="pill ghost" href="https://vastlyresilient.github.io/airmax-solutions-website/book/"><span class="roll" data-roll>Book a visit online</span></a>
     </div>
-    <div class="cols g4">
-      <div class="lg"><img src="media/logo-white.png" width="600" height="489" alt="AirMax Solutions" loading="lazy"></div>
-      <div><h3>(Contact)</h3><ul>
-        <li data-ic-host><span data-icon="phone"></span><a href="tel:+12036751656">(203) 675-1656</a></li>
-        <li data-ic-host><span data-icon="mail"></span><a href="mailto:info@airmax-solutions.com">info@airmax-solutions.com</a></li></ul></div>
-      <div><h3>(Hours)</h3><ul>
-        <li data-ic-host><span data-icon="clock"></span><span>Mon–Fri, 8:00 AM – 4:30 PM</span></li>
-        <li data-ic-host><span data-icon="calendar"></span><span>Sat–Sun closed</span></li></ul></div>
-      <div><h3>(Pages)</h3><ul>
-        <li><a href="https://vastlyresilient.github.io/airmax-solutions-website/services/">Services</a></li>
-        <li><a href="https://vastlyresilient.github.io/airmax-solutions-website/gallery/">Gallery</a></li>
+    <div class="fgrid">
+      <div class="fbrand">
+        <img src="media/logo-mono-paper.png" width="600" height="489" alt="AirMax Solutions" loading="lazy">
+        <p class="ftag">Repair first, explained plainly. Heating and air conditioning for homes and businesses in Milford, Connecticut.</p>
+        <ul class="fct">
+          <li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><a href="tel:+12036751656">(203) 675-1656</a></li>
+          <li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:info@airmax-solutions.com">info@airmax-solutions.com</a></li>
+          <li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Milford, Connecticut</span></li>
+          <li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Mon–Fri, 8:00 AM – 4:30 PM</span></li>
+        </ul>
+        <div class="fbadge"><a href="https://vastlyresilient.github.io/airmax-solutions-website/reviews/"><b>4.9</b> ★★★★★ <i>47 Google reviews</i></a><a href="https://www.bbb.org/us/ct/milford/profile/heating-and-air-conditioning/airmax-solutions-heating-and-air-conditioning-llc-0111-110093088" rel="noopener"><b>A+</b> <i>BBB rating</i></a></div>
+      </div>
+      <div class="fcol"><h3>Services</h3><ul>
+        <li><a href="https://vastlyresilient.github.io/airmax-solutions-website/services/">Air conditioning</a></li>
+        <li><a href="https://vastlyresilient.github.io/airmax-solutions-website/services/">Heating &amp; oil burners</a></li>
+        <li><a href="https://vastlyresilient.github.io/airmax-solutions-website/services/">Heat pumps</a></li>
+        <li><a href="https://vastlyresilient.github.io/airmax-solutions-website/services/">Water heaters</a></li>
+        <li><a href="https://vastlyresilient.github.io/airmax-solutions-website/services/">Commercial</a></li></ul></div>
+      <div class="fcol"><h3>About us</h3><ul>
+        <li><a href="https://vastlyresilient.github.io/airmax-solutions-website/about/">Our story</a></li>
+        <li><a href="https://vastlyresilient.github.io/airmax-solutions-website/gallery/">Our work</a></li>
         <li><a href="https://vastlyresilient.github.io/airmax-solutions-website/reviews/">Reviews</a></li>
-        <li><a href="https://vastlyresilient.github.io/airmax-solutions-website/about/">About</a></li>
-        <li><a href="blog/">Blog</a></li></ul></div>
+        <li><a href="blog/">Blog</a></li>
+        <li><a href="#area">Where we work</a></li></ul></div>
+      <div class="fcol"><h3>Help</h3><ul>
+        <li><a href="#faq">FAQs</a></li>
+        <li><a href="https://vastlyresilient.github.io/airmax-solutions-website/book/">Book a visit</a></li>
+        <li><a href="tel:+12036751656">Call us</a></li>
+        <li><a href="https://vastlyresilient.github.io/airmax-solutions-website/contact/">Contact</a></li></ul></div>
+      <div class="fcol fbook"><h3>Book a visit</h3>
+        <p>Tell us what's going on and pick a time that suits you.</p>
+        <a class="fin" href="https://vastlyresilient.github.io/airmax-solutions-website/book/"><span>Book online</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></b></a></div>
     </div>
-    <div class="skyline"><svg class="sky" viewBox="0 0 1600 246" role="img" aria-label="Line drawing of Milford: Gulf Beach, the harbor boats, the Memorial Bridge tower, the gazebo on the Green, First United and Plymouth church steeples, and Milford Point" xmlns="http://www.w3.org/2000/svg">
-<path class="s" d="M0 200C40 188 78 186 112 194S168 198 196 200" pathLength="1" style="--i:0"/>
-<path class="s" d="M30 196l-5-15M30 196l1-18M30 196l7-13" pathLength="1" style="--i:1"/>
-<path class="s" d="M64 196l-5-15M64 196l1-18M64 196l7-13" pathLength="1" style="--i:2"/>
-<path class="s" d="M98 196l-5-15M98 196l1-18M98 196l7-13" pathLength="1" style="--i:3"/>
-<path class="s" d="M140 196l-5-15M140 196l1-18M140 196l7-13" pathLength="1" style="--i:4"/>
-<path class="s" d="M150 214c14-9 40-9 54 0" pathLength="1" style="--i:5"/>
-<path class="s" d="M196 200H262" pathLength="1" style="--i:6"/>
-<path class="s" d="M214 200l10-6h22l10 6" pathLength="1" style="--i:7"/>
-<path class="s" d="M282 200h58l-8 9h-42z" pathLength="1" style="--i:8"/>
-<path class="s" d="M312 200V108" pathLength="1" style="--i:9"/>
-<path class="s" d="M312 112L336 194H312" pathLength="1" style="--i:10"/>
-<path class="s" d="M310 120L290 194H310" pathLength="1" style="--i:11"/>
-<path class="s" d="M372 200h58l-8 9h-42z" pathLength="1" style="--i:12"/>
-<path class="s" d="M402 200V130" pathLength="1" style="--i:13"/>
-<path class="s" d="M402 134L426 194H402" pathLength="1" style="--i:14"/>
-<path class="s" d="M400 142L380 194H400" pathLength="1" style="--i:15"/>
-<path class="s" d="M462 200h48l-6 8h-38z" pathLength="1" style="--i:16"/>
-<path class="s" d="M474 200v-12h18l6 12" pathLength="1" style="--i:17"/>
-<path class="s" d="M520 200H640" pathLength="1" style="--i:18"/>
-<path class="s" d="M530 200v12M556 200v12M582 200v12M608 200v12M634 200v12" pathLength="1" style="--i:19"/>
-<path class="s" d="M548 200v-6M560 194h-24" pathLength="1" style="--i:20"/>
-<path class="w" d="M262 216c10-4 20-4 30 0s20 4 30 0 20-4 30 0 20 4 30 0 20-4 30 0 20 4 30 0 20-4 30 0 20 4 30 0" pathLength="1" style="--i:21"/>
-<path class="w" d="M277 228c10-4 20-4 30 0s20 4 30 0 20-4 30 0 20 4 30 0 20-4 30 0 20 4 30 0 20-4 30 0" pathLength="1" style="--i:22"/>
-<path class="s" d="M652 200V104h40V200" pathLength="1" style="--i:23"/>
-<path class="s" d="M646 104h52" pathLength="1" style="--i:24"/>
-<path class="s" d="M648 104L672 72l24 32" pathLength="1" style="--i:25"/>
-<path class="s" d="M672 72V62" pathLength="1" style="--i:26"/>
-<path class="s" d="M672 128m-10 0a10 10 0 1 0 20 0a10 10 0 1 0-20 0" pathLength="1" style="--i:27"/>
-<path class="s" d="M672 128v-6M672 128l5 3" pathLength="1" style="--i:28"/>
-<path class="s" d="M664 160h16M664 176h16" pathLength="1" style="--i:29"/>
-<path class="s" d="M692 158H860M692 166H860" pathLength="1" style="--i:30"/>
-<path class="s" d="M700 200a26 26 0 0 1 52 0" pathLength="1" style="--i:31"/>
-<path class="s" d="M754 200a26 26 0 0 1 52 0" pathLength="1" style="--i:32"/>
-<path class="s" d="M808 200a26 26 0 0 1 52 0" pathLength="1" style="--i:33"/>
-<path class="s" d="M700 166v34M752 166v-0M860 166v34" pathLength="1" style="--i:34"/>
-<path class="w" d="M694 214c12-4 24-4 36 0s24 4 36 0 24-4 36 0 24 4 36 0 24-4 36 0" pathLength="1" style="--i:35"/>
-<path class="s" d="M890 200V160" pathLength="1" style="--i:36"/>
-<path class="s" d="M874 160c0-22.4 32 -22.4 32 0c0 14.4-32 14.4-32 0z" pathLength="1" style="--i:37"/>
-<path class="s" d="M930 200V148" pathLength="1" style="--i:38"/>
-<path class="s" d="M910 148c0-28.0 40 -28.0 40 0c0 18.0-40 18.0-40 0z" pathLength="1" style="--i:39"/>
-<path class="s" d="M966 200v-12h100v12" pathLength="1" style="--i:40"/>
-<path class="s" d="M974 188V150M996 188V150M1016 188V150M1036 188V150M1058 188V150" pathLength="1" style="--i:41"/>
-<path class="s" d="M974 174h84" pathLength="1" style="--i:42"/>
-<path class="s" d="M962 150h108" pathLength="1" style="--i:43"/>
-<path class="s" d="M962 150l54-30 54 30" pathLength="1" style="--i:44"/>
-<path class="s" d="M1016 120v-10" pathLength="1" style="--i:45"/>
-<path class="s" d="M1016 106m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0" pathLength="1" style="--i:46"/>
-<path class="s" d="M1100 200V154" pathLength="1" style="--i:47"/>
-<path class="s" d="M1082 154c0-25.2 36 -25.2 36 0c0 16.2-36 16.2-36 0z" pathLength="1" style="--i:48"/>
-<path class="s" d="M1140 200V164" pathLength="1" style="--i:49"/>
-<path class="s" d="M1126 164c0-19.599999999999998 28 -19.599999999999998 28 0c0 12.6-28 12.6-28 0z" pathLength="1" style="--i:50"/>
-<path class="s" d="M868 200H1180" pathLength="1" style="--i:51"/>
-<path class="s" d="M1196 200V142h104V200" pathLength="1" style="--i:52"/>
-<path class="s" d="M1190 142l58-28 58 28" pathLength="1" style="--i:53"/>
-<path class="s" d="M1238 200v-22a10 10 0 0 1 20 0v22" pathLength="1" style="--i:54"/>
-<path class="s" d="M1210 160v18M1222 160v18M1276 160v18M1288 160v18" pathLength="1" style="--i:55"/>
-<path class="s" d="M1234 128V92h28v36" pathLength="1" style="--i:56"/>
-<path class="s" d="M1238 92V68h20v24" pathLength="1" style="--i:57"/>
-<path class="s" d="M1243 86v-12M1253 86v-12" pathLength="1" style="--i:58"/>
-<path class="s" d="M1241 68V56h14v12" pathLength="1" style="--i:59"/>
-<path class="s" d="M1241 56L1248 6l7 50" pathLength="1" style="--i:60"/>
-<path class="s" d="M1248 110m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0" pathLength="1" style="--i:61"/>
-<path class="s" d="M1330 200V152h72V200" pathLength="1" style="--i:62"/>
-<path class="s" d="M1326 152l40-22 40 22" pathLength="1" style="--i:63"/>
-<path class="s" d="M1358 200v-16a8 8 0 0 1 16 0v16" pathLength="1" style="--i:64"/>
-<path class="s" d="M1404 200V104h26V200" pathLength="1" style="--i:65"/>
-<path class="s" d="M1407 104V82h20v22" pathLength="1" style="--i:66"/>
-<path class="s" d="M1412 98v-10M1422 98v-10" pathLength="1" style="--i:67"/>
-<path class="s" d="M1407 82L1417 30l10 52" pathLength="1" style="--i:68"/>
-<path class="s" d="M1300 200H1440" pathLength="1" style="--i:69"/>
-<path class="s" d="M1440 200C1470 190 1500 186 1530 194S1580 198 1600 196" pathLength="1" style="--i:70"/>
-<path class="s" d="M1478 194l-5-14M1478 194l1-17M1478 194l7-12" pathLength="1" style="--i:71"/>
-<path class="s" d="M1520 194l-5-14M1520 194l1-17M1520 194l7-12" pathLength="1" style="--i:72"/>
-<path class="s" d="M1566 194l-5-14M1566 194l1-17M1566 194l7-12" pathLength="1" style="--i:73"/>
-<path class="w" d="M1446 214c12-4 24-4 36 0s24 4 36 0 24-4 36 0 24 4 36 0 24-4 36 0" pathLength="1" style="--i:74"/>
-<text x="130" y="242" text-anchor="middle">Gulf Beach</text>
-<text x="400" y="242" text-anchor="middle">Milford Harbor</text>
-<text x="760" y="242" text-anchor="middle">Memorial Bridge</text>
-<text x="1016" y="242" text-anchor="middle">The Green</text>
-<text x="1248" y="242" text-anchor="middle">First United Church</text>
-<text x="1404" y="242" text-anchor="middle">Plymouth Church</text>
-<text x="1530" y="242" text-anchor="middle">Milford Point</text>
-</svg></div>
-    <div class="base small"><span>© 2026 AirMax Solutions Heating and Air Conditioning LLC</span><span>Milford, Connecticut</span></div>
+    <div class="flegal"><span>© 2026 AirMax Solutions Heating and Air Conditioning LLC</span><span>Milford, Connecticut</span></div>
   </div>
+  <div class="fart"><picture>
+    <source media="(max-width:809.98px)" srcset="media/milford-engraving-m-1080.webp">
+    <img src="media/milford-engraving-1440.webp" srcset="media/milford-engraving-1440.webp 1440w, media/milford-engraving-2560.webp 2560w" sizes="100vw" width="2560" height="821" loading="lazy" alt="Engraving of Milford, Connecticut: Gulf Beach dune grass, Milford Harbor's sailboats, the stone arched Memorial Bridge and its tower, the gazebo on Milford Green, and the First United Church spire">
+  </picture></div>
 </footer>
 
 <script src="assets/lenis.min.js"></script>
